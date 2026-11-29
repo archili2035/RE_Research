@@ -14,6 +14,21 @@ import { createRenderSampler } from './render-sampler.ts';
 import { createFixedLoop, createSimulation } from './simulation.ts';
 import './style.css';
 
+interface FrameSample {
+  tick: number;
+  nowMs: number;
+  fixedSteps: number;
+  simulationMs: number;
+  renderSampleMs: number;
+  actorMs: number;
+  submitMs: number;
+  calls: number;
+  triangles: number;
+}
+
+// Browser benchmarks install a receiver before the entry module loads.
+const receiveFrame = (window as Window & { __web3cFrameSample?: (sample: FrameSample) => void }).__web3cFrameSample;
+
 const researchHome = document.querySelector<HTMLAnchorElement>('#research-home')!;
 researchHome.hidden = new URL('./', document.baseURI).pathname === '/';
 
@@ -156,9 +171,26 @@ async function boot() {
     },
   });
 
-  const loop = createFixedLoop(step, (alpha) => {
+  let tick = initial.tick;
+  let fixedSteps = 0;
+  let simulationMs = 0;
+  let renderSampleMs = 0;
+  let actorMs = 0;
+  let submitMs = 0;
+  const loop = createFixedLoop(receiveFrame ? () => {
+    const start = performance.now();
+    tick = step().tick;
+    simulationMs += performance.now() - start;
+    fixedSteps++;
+  } : step, (alpha) => {
+    const sampleStart = receiveFrame ? performance.now() : 0;
     const { character, actionPose, camera: pose } = render.sample(alpha);
+    const actorStart = receiveFrame ? performance.now() : 0;
     actor.draw(character.position, character.yawRad, actionPose, pose.position);
+    if (receiveFrame) {
+      renderSampleMs = actorStart - sampleStart;
+      actorMs = performance.now() - actorStart;
+    }
     camera.position.set(pose.position.x, pose.position.y, pose.position.z);
     camera.rotation.set(pose.pitchRad, pose.yawRad, 0, 'YXZ');
     const fov = THREE.MathUtils.radToDeg(pose.verticalFovRad);
@@ -168,10 +200,24 @@ async function boot() {
       camera.near = near;
       camera.updateProjectionMatrix();
     }
+    const submitStart = receiveFrame ? performance.now() : 0;
     renderer.render(scene, camera);
+    if (receiveFrame) submitMs = performance.now() - submitStart;
   });
-  document.addEventListener('visibilitychange', () => loop.resetClock());
-  renderer.setAnimationLoop((nowMs) => loop.frame(nowMs));
+  document.addEventListener('visibilitychange', () => {
+    loop.resetClock();
+    hud.resetFrameRate();
+  });
+  renderer.setAnimationLoop((nowMs) => {
+    if (receiveFrame) fixedSteps = simulationMs = 0;
+    loop.frame(nowMs);
+    if (document.hidden) return;
+    hud.frame(nowMs);
+    if (receiveFrame) {
+      const { calls, triangles } = renderer.info.render;
+      receiveFrame({ tick, nowMs, fixedSteps, simulationMs, renderSampleMs, actorMs, submitMs, calls, triangles });
+    }
+  });
   enter.disabled = false;
   status.textContent = '点击进入以锁定鼠标';
 }

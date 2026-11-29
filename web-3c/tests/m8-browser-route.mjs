@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
+import { MAX_LOOK_EVENT_PX } from '../src/input.ts';
 import { testRoomRoute } from './test-room-route.mjs';
 
 const require = createRequire(import.meta.url);
@@ -23,9 +24,21 @@ export async function readFixedRoute() {
 
 // Drive the same control handlers as the playable page, supplying each stage after
 // a published fixed step so frame jitter cannot change the input tick.
-function observe({ mode, route }) {
+function observe({ mode, route, maxLook, profile }) {
   if (window !== window.top) return;
   const m = window.m8 = { frames: [], events: [], points: [], indices: 0, unfocusedFrames: 0 };
+  if (profile) {
+    m.measurements = [];
+    window.__web3cFrameSample = sample => {
+      if (sample.calls && m.firstProfileFrame === undefined &&
+          document.querySelector('#player-appearance').value === (mode === 'leon' ? 'leon' : 'graybox')) {
+        m.firstProfileFrame = performance.now();
+      }
+      if (!m.started || sample.tick <= m.startTick || m.measurementsDone) return;
+      m.measurements.push(sample);
+      if (m.done) m.measurementsDone = true;
+    };
+  }
   // A visible window also receives physical mouse input, including cursor
   // adjustment on pointer-lock acquisition. Keep the scripted ticks isolated.
   for (const type of ['mousemove', 'mousedown', 'mouseup', 'keydown', 'keyup']) {
@@ -55,6 +68,9 @@ function observe({ mode, route }) {
     function button(code, down) {
       document.dispatchEvent(new MouseEvent(down ? 'mousedown' : 'mouseup', { button: code }));
     }
+    key('KeyA', input.moveX === -1, old.moveX === -1);
+    key('KeyD', input.moveX === 1, old.moveX === 1);
+    key('ShiftLeft', Boolean(input.sprintHeld), Boolean(old.sprintHeld));
     key('KeyW', input.moveY === 1, old.moveY === 1);
     key('KeyS', input.moveY === -1, old.moveY === -1);
     if (Boolean(input.aimHeld) !== Boolean(old.aimHeld)) button(2, input.aimHeld);
@@ -62,10 +78,13 @@ function observe({ mode, route }) {
     for (const [pressed, code] of [[input.reloadPressed, 'KeyR'], [input.interactPressed, 'KeyE']]) {
       if (pressed) { key(code, true, false); key(code, false, true); }
     }
-    if (input.lookDeltaX || input.lookDeltaY) {
+    const dx = input.lookDeltaX ?? 0;
+    const dy = input.lookDeltaY ?? 0;
+    const chunks = Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / maxLook);
+    for (let chunk = 0; chunk < chunks; chunk++) {
       const event = new MouseEvent('mousemove');
       Object.defineProperties(event, {
-        movementX: { value: input.lookDeltaX ?? 0 }, movementY: { value: input.lookDeltaY ?? 0 },
+        movementX: { value: dx / chunks }, movementY: { value: dy / chunks },
       });
       document.dispatchEvent(event);
     }
@@ -92,12 +111,13 @@ function observe({ mode, route }) {
         m.start = performance.now();
         next();
       } else if (m.started && !m.done && --remaining === 0) {
-        m.points.push([route[stage - 1][0], value, document.querySelector('#ammo').textContent]);
+        const label = route[stage - 1][0];
+        if (label) m.points.push([label, value, document.querySelector('#ammo').textContent]);
         next();
       }
     },
   });
-  for (const Context of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
+  for (const Context of profile ? [] : [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
     if (!Context) continue;
     const draw = Context.prototype.drawElements;
     Context.prototype.drawElements = function (drawMode, count, ...rest) {
@@ -116,17 +136,18 @@ function observe({ mode, route }) {
   let last;
   function frame(now) {
     const appearance = document.querySelector('#player-appearance');
-    if (mode === 'leon' && appearance && !appearance.options[1].disabled && appearance.value !== 'leon') {
-      appearance.value = 'leon';
+    const target = mode === 'leon' ? 'leon' : 'graybox';
+    if (appearance && !appearance.options[1]?.disabled && appearance.value !== target) {
+      appearance.value = target;
       appearance.dispatchEvent(new Event('change'));
     }
     if (m.started && !m.finished) {
       if (last !== undefined && now > last) {
-        m.frames.push(now - last);
+        if (!profile) m.frames.push(now - last);
         if (!document.hasFocus() || document.visibilityState !== 'visible') m.unfocusedFrames++;
       }
       last = now;
-      if (m.done) m.finished = performance.now();
+      if (m.done && (!profile || m.measurementsDone)) m.finished = performance.now();
     }
     requestAnimationFrame(frame);
   }
@@ -141,39 +162,50 @@ export function formatRouteEvent(event) {
   return (event.tick + '.' + event.order + '  ' + event.type + ' ' + detail).trimEnd();
 }
 
-function details(m, fixed) {
+function details(m, fixed, verifyPoints) {
   const events = m.events.map(line => line.replace(/^\d+/, tick => Number(tick) - m.startTick));
   assert.deepEqual(events, fixed.events.map(formatRouteEvent));
-  const ordered = [...m.frames].sort((a, b) => a - b);
+  const frameMs = m.measurements ? m.measurements.slice(1).map((sample, index) =>
+    sample.nowMs - m.measurements[index].nowMs) : m.frames;
+  const ordered = [...frameMs].sort((a, b) => a - b);
   assert.ok(ordered.length > 60);
   const percentile = (p) => ordered[Math.ceil(ordered.length * p) - 1];
-  const point = name => m.points.find(([label]) => label === name);
+  verifyPoints(m.points);
+  return {
+    loadMs: Math.round(m.firstProfileFrame ?? (m.firstOriginal || m.firstLeon)),
+    renderer: m.mainRenderer, samples: ordered.length, routeMs: Math.round(m.finished - m.start),
+    p50: percentile(0.5), p95: percentile(0.95), max: ordered.at(-1),
+    over50: ordered.filter((delta) => delta > 50).length,
+    over100: ordered.filter((delta) => delta > 100).length,
+    indices: m.indices, unfocusedFrames: m.unfocusedFrames,
+    events, points: m.points, frameMs, measurements: m.measurements,
+  };
+}
+
+function verifyCorridor(points) {
+  const point = name => points.find(([label]) => label === name);
   const positionZ = text => Number(text.match(/坐标 [^,]+, [^,]+, ([\d.-]+)/)[1]);
   const [, approach] = point('door-blocked');
   const [, inside] = point('next-room');
   const [, blocked] = point('return-blocked');
-  const [label, returned, ammo] = m.points.at(-1);
+  const [label, returned, ammo] = points.at(-1);
   assert.equal(label, 'return');
   assert.equal(ammo, '8 / 15');
   assert.ok(Math.abs(positionZ(approach) - 0.44) < 0.06, approach);
   assert.ok(positionZ(inside) < -0.75, inside);
   assert.ok(Math.abs(positionZ(blocked) + 0.44) < 0.06, blocked);
   assert.ok(positionZ(returned) > 0.5, returned);
-  return {
-    loadMs: Math.round(m.firstOriginal || m.firstLeon),
-    renderer: m.mainRenderer, samples: ordered.length, routeMs: Math.round(m.finished - m.start),
-    p50: percentile(0.5), p95: percentile(0.95), max: ordered.at(-1),
-    over50: ordered.filter((delta) => delta > 50).length,
-    over100: ordered.filter((delta) => delta > 100).length,
-    indices: m.indices, unfocusedFrames: m.unfocusedFrames,
-    events, points: m.points, frameMs: m.frames,
-  };
 }
 
-export async function checkRoute(browser, url, mode, fixed, { intercept = false, warmup = 600 } = {}) {
+export async function checkRoute(browser, url, mode, fixed, { intercept = false, warmup = 600, route = testRoomRoute, verifyPoints = verifyCorridor, profile = false } = {}) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
   try {
     const page = await context.newPage();
+    if (profile) {
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: false });
+      await cdp.detach();
+    }
     const network = [];
     const errors = [];
     const consoleErrors = [];
@@ -187,19 +219,29 @@ export async function checkRoute(browser, url, mode, fixed, { intercept = false,
     if (intercept && mode === 'original') {
       await page.route('**/__re9-reference/**', request => request.fulfill({ status: 200, body: '' }));
     }
-    await page.addInitScript(observe, { mode, route: testRoomRoute });
+    await page.addInitScript(observe, { mode, route, maxLook: MAX_LOOK_EVENT_PX, profile });
     await page.goto(url);
-    await page.waitForFunction(mode => {
+    await page.waitForFunction(({ mode, profile }) => {
       const m = window.m8;
-      return !document.querySelector('#enter').disabled &&
-        (mode === 'original' ? m.firstOriginal : m.firstLeon);
-    }, mode);
+      return !document.querySelector('#enter').disabled && (!profile || !document.querySelector('#player-appearance option[value=leon]').disabled) &&
+        (profile ? m.firstProfileFrame : mode === 'original' ? m.firstOriginal : m.firstLeon) &&
+        document.querySelector('#player-appearance').value === (mode === 'leon' ? 'leon' : 'graybox');
+    }, { mode, profile });
     await page.bringToFront();
     if (warmup) await page.waitForTimeout(warmup);
-    const cfg = await page.evaluate(() => {
+    const cfg = await page.evaluate(profile => {
       const canvas = document.querySelector('#viewport canvas');
+      if (profile) {
+        const gl = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
+        const debug = gl.getExtension('WEBGL_debug_renderer_info');
+        window.m8.mainRenderer = gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER);
+      }
       return {
         dpr: devicePixelRatio,
+        buildId: document.querySelector('[data-build-id]')?.textContent,
+        level: document.querySelector('#level-select').value,
+        appearance: document.querySelector('#player-appearance').value,
+        hud: document.querySelector('#frame-rate')?.value,
         viewport: [innerWidth, innerHeight],
         browserWindow: [outerWidth, outerHeight],
         screen: [screen.width, screen.height],
@@ -208,7 +250,7 @@ export async function checkRoute(browser, url, mode, fixed, { intercept = false,
         appearanceText: document.querySelector('#appearance-status').value,
         leonEnabled: !document.querySelector('#player-appearance').options[1].disabled,
       };
-    });
+    }, profile);
     await page.evaluate(() => { window.m8.armed = true; });
     await page.locator('#enter').click();
     await page.waitForFunction(() => window.m8.finished, null, { timeout: 60000 });
@@ -217,7 +259,7 @@ export async function checkRoute(browser, url, mode, fixed, { intercept = false,
     const probeMissing = network.some(([pathname, status]) =>
       pathname.endsWith('/__re9-reference/player/masks.js') && status === 404);
     assert.deepEqual(consoleErrors.filter(error => !(probeMissing && /404 \(File not found\)/.test(error))), []);
-    const result = details(observed, fixed);
+    const result = details(observed, fixed, verifyPoints);
     return { mode, cfg, ...result, network, errors, consoleErrors, warnings };
   } finally { await context.close(); }
 }

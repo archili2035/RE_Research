@@ -39,6 +39,8 @@ canvas { display: block; width: 100%; height: 100%; }
   color: #eef8f9;
 }
 .hud:empty { display: none; }
+#frame-rate { top: 12px; right: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 480px) { #frame-rate { top: 44px; } }
 #ammo { right: 12px; bottom: 12px; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 #scene-feedback, #door-hint { left: 50%; transform: translateX(-50%); font-size: .9rem; text-align: center; }
 #scene-feedback { top: 12px; color: #b6f6e5; }
