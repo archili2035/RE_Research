@@ -24,7 +24,7 @@
 CSV 转换示例（输入路径替换为实际采集文件）：
 
 ```powershell
-node .\runtime\capture_to_csv.cjs "G:\SteamLibrary\steamapps\common\RESIDENT EVIL requiem BIOHAZARD requiem\reframework\data\re9_3c_capture_实际文件名.json"
+node .\runtime\capture_to_csv.cjs "C:\Program Files (x86)\Steam\steamapps\common\RESIDENT EVIL requiem BIOHAZARD requiem\reframework\data\re9_3c_capture_实际文件名.json"
 ```
 
 CSV 默认生成在 JSON 旁边；已有 CSV 时拒绝覆盖。每个动画层占一行，缺失数据保持空白。
