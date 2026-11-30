@@ -1,0 +1,6197 @@
+[
+  {
+    "Path": "/ControlRoot",
+    "Prefab": "Environment/Layout/Edit/RuntimeStaticRoot.pfb",
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          0,
+          0,
+          0
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "app.EnvManagedObject"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          0,
+          0,
+          0
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm24_011_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          0,
+          0,
+          0
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm22_022_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.07,
+          1.7831881,
+          44.64
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_761_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.2000003,
+          1.7825869,
+          50.55
+        ],
+        "Rotation": [
+          0,
+          -0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_761_00_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -7.5000005,
+          1.7825869,
+          41.7
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_761_00_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.2000003,
+          1.7825869,
+          48.55
+        ],
+        "Rotation": [
+          0,
+          -0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_761_00_03",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.8,
+          1.7825869,
+          46.850002
+        ],
+        "Rotation": [
+          0,
+          0.7071069,
+          0,
+          0.7071067
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_761_00_04",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.1,
+          1.7787873,
+          51.15
+        ],
+        "Rotation": [
+          0,
+          0.7071069,
+          0,
+          0.7071067
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_761_00_05",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.1,
+          1.7825869,
+          44.65
+        ],
+        "Rotation": [
+          0,
+          0.7071069,
+          0,
+          0.7071067
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_761_00_06",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.9500003,
+          1.7825869,
+          44.65
+        ],
+        "Rotation": [
+          0,
+          -0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_761_00_07",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -7.9500003,
+          1.7825869,
+          51.95
+        ],
+        "Rotation": [
+          0,
+          1,
+          0,
+          -7.54979E-08
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm50_018_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.9990406,
+          3.0090039,
+          42.473125
+        ],
+        "Rotation": [
+          0.06288169,
+          -0.70430535,
+          -0.10545255,
+          0.6991993
+        ],
+        "Scale": [
+          0.93062806,
+          0.93062806,
+          0.93062806
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm15_234_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.093499,
+          2.1654367,
+          47.506786
+        ],
+        "Rotation": [
+          0,
+          0.953717,
+          0,
+          0.3007058
+        ],
+        "Scale": [
+          1.0000002,
+          1,
+          1.0000002
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_610_00_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.506303,
+          2.9047298,
+          44.391712
+        ],
+        "Rotation": [
+          0,
+          1,
+          0,
+          7.54979E-08
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_610_00_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.926303,
+          2.904691,
+          44.391712
+        ],
+        "Rotation": [
+          0,
+          1,
+          0,
+          7.54979E-08
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_426_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.8,
+          4.7292986,
+          43.270554
+        ],
+        "Rotation": [
+          0,
+          0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_426_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.8,
+          4.7292986,
+          42.835052
+        ],
+        "Rotation": [
+          0,
+          0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_607_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.513271,
+          2.903539,
+          44.97851
+        ],
+        "Rotation": [
+          0,
+          0.40276787,
+          0,
+          0.91530216
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_423_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.755593,
+          2.6614323,
+          44.31525
+        ],
+        "Rotation": [
+          0,
+          1,
+          0,
+          -7.54979E-08
+        ],
+        "Scale": [
+          0.93,
+          0.93,
+          0.93
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_408_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.9897475,
+          2.6394153,
+          43.9815
+        ],
+        "Rotation": [
+          0,
+          -0.8044302,
+          0,
+          0.59404725
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_408_03",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.1797357,
+          2.6392114,
+          43.760403
+        ],
+        "Rotation": [
+          0,
+          -0.740388,
+          0,
+          0.67217976
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_465_03",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.65,
+          1.7817564,
+          45.8
+        ],
+        "Rotation": [
+          0,
+          -0.7071069,
+          0,
+          0.7071067
+        ],
+        "Scale": [
+          0.99999994,
+          1,
+          0.99999994
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_214_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.952908,
+          1.7819991,
+          41.75804
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_193_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.375336,
+          1.7807748,
+          46.89019
+        ],
+        "Rotation": [
+          0,
+          0.41591734,
+          0,
+          0.90940243
+        ],
+        "Scale": [
+          1.0000006,
+          1,
+          1.0000006
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_198_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.4363,
+          1.7814343,
+          47.867085
+        ],
+        "Rotation": [
+          0,
+          0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          1.0000004,
+          1,
+          1.0000004
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_810_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.55,
+          1.7874322,
+          47.68684
+        ],
+        "Rotation": [
+          0,
+          -0.7071069,
+          0,
+          0.7071067
+        ],
+        "Scale": [
+          1.0000008,
+          1,
+          1.0000008
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_598_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -7.0307913,
+          1.778486,
+          49.009872
+        ],
+        "Rotation": [
+          0,
+          -0.019484479,
+          0,
+          0.99981016
+        ],
+        "Scale": [
+          0.95000154,
+          0.95,
+          0.95000154
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_201_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.389433,
+          1.8051813,
+          45.853622
+        ],
+        "Rotation": [
+          0,
+          0.4803966,
+          0,
+          0.87705135
+        ],
+        "Scale": [
+          1.0000004,
+          1,
+          1.0000004
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_425_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.203242,
+          4.26814,
+          45.947903
+        ],
+        "Rotation": [
+          0,
+          0.38152465,
+          0,
+          0.92435867
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_216_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.400001,
+          1.7821171,
+          51.9
+        ],
+        "Rotation": [
+          0,
+          1,
+          0,
+          7.54979E-08
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_216_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -6.55,
+          1.7821171,
+          51.9
+        ],
+        "Rotation": [
+          0,
+          1,
+          0,
+          7.54979E-08
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_140_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.400001,
+          2.7,
+          52.2
+        ],
+        "Rotation": [
+          0,
+          1,
+          0,
+          7.54979E-08
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_140_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -6.55,
+          2.7,
+          52.2
+        ],
+        "Rotation": [
+          0,
+          1,
+          0,
+          7.54979E-08
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_205_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.7699995,
+          1.7812792,
+          43.25
+        ],
+        "Rotation": [
+          0,
+          0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_205_04",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.329509,
+          1.7809296,
+          44.942783
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_205_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.001807,
+          1.7813509,
+          41.76797
+        ],
+        "Rotation": [
+          0,
+          0.38268346,
+          0,
+          0.9238795
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_609_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.63898,
+          4.3526454,
+          42.23027
+        ],
+        "Rotation": [
+          0,
+          0.38268343,
+          0,
+          0.92387956
+        ],
+        "Scale": [
+          0.89,
+          0.89,
+          0.89
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_825_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.397177,
+          1.7608974,
+          51.911873
+        ],
+        "Rotation": [
+          0,
+          1,
+          0,
+          7.54979E-08
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_825_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -6.55,
+          1.7608974,
+          51.911873
+        ],
+        "Rotation": [
+          0,
+          1,
+          0,
+          7.54979E-08
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_610_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.45699,
+          4.007082,
+          42.054977
+        ],
+        "Rotation": [
+          0,
+          0.38268346,
+          0,
+          0.9238795
+        ],
+        "Scale": [
+          0.9,
+          0.9,
+          0.9
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_610_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.703598,
+          4.0063796,
+          42.32419
+        ],
+        "Rotation": [
+          0,
+          0.38268346,
+          0,
+          0.9238795
+        ],
+        "Scale": [
+          0.9,
+          0.9,
+          0.9
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_316_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -7.8454957,
+          1.7812064,
+          44.491898
+        ],
+        "Rotation": [
+          0,
+          0.6087613,
+          0,
+          0.7933534
+        ],
+        "Scale": [
+          0.9499999,
+          0.9499999,
+          0.9499999
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_418_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.9900002,
+          2.6387439,
+          43.372288
+        ],
+        "Rotation": [
+          0,
+          -0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          1.1,
+          1.1,
+          1.1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_127_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.4095187,
+          2.6429048,
+          42.793354
+        ],
+        "Rotation": [
+          0,
+          -0.48440254,
+          0,
+          0.87484527
+        ],
+        "Scale": [
+          0.7128,
+          0.7128,
+          0.7128
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_469_06",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.911725,
+          2.6562285,
+          42.34889
+        ],
+        "Rotation": [
+          0,
+          -0.048644807,
+          0,
+          0.99881613
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_469_06",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.058228,
+          2.1666758,
+          47.957703
+        ],
+        "Rotation": [
+          0,
+          0.16727537,
+          0,
+          0.98591024
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_626_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.783855,
+          5.283299,
+          48
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_465_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.900001,
+          1.75,
+          49.600002
+        ],
+        "Rotation": [
+          0,
+          0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          0.9999999,
+          1,
+          0.9999999
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_465_03_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.900001,
+          1.7814388,
+          49.6
+        ],
+        "Rotation": [
+          0,
+          -0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_621_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.759999,
+          3.04,
+          47.790554
+        ],
+        "Rotation": [
+          0,
+          0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          0.99999994,
+          1,
+          0.99999994
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_465_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.7000003,
+          1.7827702,
+          45.8
+        ],
+        "Rotation": [
+          0,
+          -0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          0.99999994,
+          1,
+          0.99999994
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_465_05",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.5453777,
+          1.7820492,
+          45.8
+        ],
+        "Rotation": [
+          0,
+          0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          0.99999994,
+          1,
+          0.99999994
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm16_030_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -6.451904,
+          1.7811396,
+          42.41993
+        ],
+        "Rotation": [
+          0,
+          0.9999514,
+          0,
+          0.009855546
+        ],
+        "Scale": [
+          0.875,
+          0.875,
+          0.875
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm16_030_00_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.5588794,
+          1.7811396,
+          43.269497
+        ],
+        "Rotation": [
+          0,
+          0.5740827,
+          0,
+          0.81879735
+        ],
+        "Scale": [
+          0.875,
+          0.875,
+          0.875
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_205_06",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.80614,
+          1.7805297,
+          41.99745
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_06_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.54978,
+          2.954015,
+          42.14657
+        ],
+        "Rotation": [
+          0,
+          0.39262983,
+          0,
+          0.91969657
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_06_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.54978,
+          3.6525533,
+          42.14657
+        ],
+        "Rotation": [
+          0,
+          0.39262983,
+          0,
+          0.91969657
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_06_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.616603,
+          3.3064237,
+          42.21634
+        ],
+        "Rotation": [
+          0,
+          0.39262983,
+          0,
+          0.91969657
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_06_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.73739,
+          2.954015,
+          42.342457
+        ],
+        "Rotation": [
+          0,
+          0.39262983,
+          0,
+          0.91969657
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_06_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.73739,
+          3.6525533,
+          42.342457
+        ],
+        "Rotation": [
+          0,
+          0.39262983,
+          0,
+          0.91969657
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_06_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.804213,
+          3.3064237,
+          42.412228
+        ],
+        "Rotation": [
+          0,
+          0.39262983,
+          0,
+          0.91969657
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_06_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.365714,
+          2.954015,
+          41.95438
+        ],
+        "Rotation": [
+          0,
+          0.39262983,
+          0,
+          0.91969657
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_06_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.365714,
+          3.6525533,
+          41.95438
+        ],
+        "Rotation": [
+          0,
+          0.39262983,
+          0,
+          0.91969657
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_06_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.432537,
+          3.3064237,
+          42.02415
+        ],
+        "Rotation": [
+          0,
+          0.39262983,
+          0,
+          0.91969657
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.338005,
+          2.9034116,
+          44.390163
+        ],
+        "Rotation": [
+          0,
+          1,
+          0,
+          4.371139E-08
+        ],
+        "Scale": [
+          1.09,
+          1.09,
+          1.09
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_408_05",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.233881,
+          1.7806692,
+          44.270668
+        ],
+        "Rotation": [
+          0,
+          -0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_093_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.255312,
+          2.166752,
+          48.010117
+        ],
+        "Rotation": [
+          0,
+          0.37704998,
+          0,
+          0.92619294
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_408_04",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.4051824,
+          2.6391807,
+          44.053257
+        ],
+        "Rotation": [
+          0,
+          -0.74221575,
+          0,
+          0.670161
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_417_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -7.444427,
+          1.7805946,
+          42.3
+        ],
+        "Rotation": [
+          0,
+          -0.039635938,
+          0,
+          0.9992142
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_609_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.147999,
+          2.903536,
+          44.855595
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1.1,
+          1.1,
+          1.1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm15_200_08",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.347763,
+          2.2573252,
+          45.033615
+        ],
+        "Rotation": [
+          0,
+          -0.41063252,
+          0,
+          0.9118009
+        ],
+        "Scale": [
+          0.98181725,
+          0.98181725,
+          0.98181725
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_12",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.811518,
+          2.164496,
+          47.83025
+        ],
+        "Rotation": [
+          0,
+          0.98267317,
+          0,
+          -0.18534707
+        ],
+        "Scale": [
+          1.0000001,
+          1,
+          1.0000001
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_11",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.537693,
+          2.168161,
+          47.660984
+        ],
+        "Rotation": [
+          0,
+          0.9875912,
+          0,
+          0.15704708
+        ],
+        "Scale": [
+          1.0000002,
+          1,
+          1.0000002
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_14",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.206738,
+          2.165011,
+          47.77172
+        ],
+        "Rotation": [
+          0,
+          0.72670054,
+          0,
+          0.6869544
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_15",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.789256,
+          2.1664102,
+          47.647064
+        ],
+        "Rotation": [
+          0,
+          0.94710183,
+          0,
+          -0.32093316
+        ],
+        "Scale": [
+          1.0000004,
+          1,
+          1.0000004
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_15",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.4925,
+          1.8081689,
+          47.40476
+        ],
+        "Rotation": [
+          0,
+          -0.8161714,
+          0,
+          0.5778098
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_09",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.31613,
+          2.104219,
+          47.824852
+        ],
+        "Rotation": [
+          0,
+          -0.24794136,
+          0,
+          0.96877503
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.75,
+          4.494884,
+          50.069096
+        ],
+        "Rotation": [
+          -1.2862193E-12,
+          0.70710677,
+          1.2862203E-12,
+          0.7071067
+        ],
+        "Scale": [
+          1.2399999,
+          1.24,
+          1.2399999
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_640_02_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.834998,
+          3.0100093,
+          44.408062
+        ],
+        "Rotation": [
+          0,
+          -0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          0.99999976,
+          1,
+          0.99999976
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_03_01_01_01_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.825877,
+          3.8883405,
+          44.410683
+        ],
+        "Rotation": [
+          -0.5,
+          -0.5,
+          0.5000001,
+          0.5
+        ],
+        "Scale": [
+          1.0000001,
+          1,
+          0.99999994
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_03_01_01_01_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.825877,
+          4.790009,
+          44.410683
+        ],
+        "Rotation": [
+          -0.5,
+          -0.5,
+          0.5000001,
+          0.5
+        ],
+        "Scale": [
+          1.0000001,
+          1,
+          0.99999994
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_03_01_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.825877,
+          4.3429217,
+          44.410683
+        ],
+        "Rotation": [
+          -0.5,
+          -0.5,
+          0.5000001,
+          0.5
+        ],
+        "Scale": [
+          1.0000001,
+          1,
+          0.99999994
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_03_01_01_01_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.825877,
+          3.4337616,
+          44.410683
+        ],
+        "Rotation": [
+          -0.5,
+          -0.5,
+          0.5000001,
+          0.5
+        ],
+        "Scale": [
+          1.0000001,
+          1,
+          0.99999994
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_06",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.825877,
+          4.7800093,
+          44.410423
+        ],
+        "Rotation": [
+          0.5,
+          -0.49999994,
+          -0.5000002,
+          0.5
+        ],
+        "Scale": [
+          0.99999976,
+          1,
+          0.99999976
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_04",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.825877,
+          4.9176855,
+          44.083786
+        ],
+        "Rotation": [
+          -2.107342E-08,
+          -0.7071066,
+          2.1073426E-08,
+          0.7071069
+        ],
+        "Scale": [
+          1.0000001,
+          1,
+          0.99999994
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_04",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.825877,
+          4.9176855,
+          43.1812
+        ],
+        "Rotation": [
+          -2.107342E-08,
+          -0.7071066,
+          2.1073426E-08,
+          0.7071069
+        ],
+        "Scale": [
+          1.0000001,
+          1,
+          0.99999994
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.4228415,
+          4.114142,
+          42.032078
+        ],
+        "Rotation": [
+          -1.2862203E-12,
+          -0.7071069,
+          -1.2862197E-12,
+          0.7071067
+        ],
+        "Scale": [
+          0.9497768,
+          0.9497766,
+          0.9497768
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_06",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.4306307,
+          3.75,
+          41.841415
+        ],
+        "Rotation": [
+          -0.7071066,
+          -1.0677014E-07,
+          0.7071069,
+          0
+        ],
+        "Scale": [
+          0.9999998,
+          1.0000001,
+          0.99999976
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_06",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.4306307,
+          3.7491317,
+          41.868507
+        ],
+        "Rotation": [
+          1.3767877E-07,
+          -0.7071066,
+          -3.090861E-08,
+          0.7071069
+        ],
+        "Scale": [
+          0.9999998,
+          1.0000001,
+          0.99999976
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_04_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.429631,
+          5.05,
+          42.12307
+        ],
+        "Rotation": [
+          0.4999999,
+          0.50000006,
+          -0.49999994,
+          -0.50000006
+        ],
+        "Scale": [
+          1.0000007,
+          1.0000007,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_04_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.4309072,
+          3.4261293,
+          41.73058
+        ],
+        "Rotation": [
+          0.49999988,
+          0.5000001,
+          -0.5,
+          -0.5
+        ],
+        "Scale": [
+          1.0000007,
+          1.0000007,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_06",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.75146,
+          4.2774696,
+          48.703175
+        ],
+        "Rotation": [
+          -0.5,
+          0.50000006,
+          -0.49999994,
+          0.5
+        ],
+        "Scale": [
+          1.0000002,
+          1.0000001,
+          1.0000001
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_04_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.75246,
+          4.417793,
+          49.929577
+        ],
+        "Rotation": [
+          0.7071069,
+          5.338506E-08,
+          0.7071066,
+          5.338506E-08
+        ],
+        "Scale": [
+          1.0000006,
+          1.0000006,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_03_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.75246,
+          2.9355602,
+          48.703552
+        ],
+        "Rotation": [
+          0.50000006,
+          -0.50000006,
+          0.5,
+          -0.49999994
+        ],
+        "Scale": [
+          1.0000008,
+          1.0000008,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_640_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.74739,
+          2.8885257,
+          48.703903
+        ],
+        "Rotation": [
+          -2.9306978E-15,
+          0.70710665,
+          3.433295E-15,
+          0.7071068
+        ],
+        "Scale": [
+          1.0000001,
+          1.0000001,
+          1.0000001
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_05",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.7524605,
+          4.4177938,
+          50.30815
+        ],
+        "Rotation": [
+          0.7071069,
+          5.338506E-08,
+          0.7071066,
+          5.338506E-08
+        ],
+        "Scale": [
+          1.0000006,
+          1.0000006,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_03_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.75246,
+          4.4177938,
+          50.38452
+        ],
+        "Rotation": [
+          0.7071069,
+          5.338506E-08,
+          0.7071066,
+          5.338506E-08
+        ],
+        "Scale": [
+          1.0000006,
+          1.0000006,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_03_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.75246,
+          4.717508,
+          50.44695
+        ],
+        "Rotation": [
+          -0.5,
+          0.49999994,
+          -0.5,
+          0.5
+        ],
+        "Scale": [
+          1.0000006,
+          1.0000006,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_03_04",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.75246,
+          3.3855612,
+          48.703552
+        ],
+        "Rotation": [
+          0.50000006,
+          -0.50000006,
+          0.5,
+          -0.49999994
+        ],
+        "Scale": [
+          1.0000008,
+          1.0000008,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_03_04",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.75246,
+          3.8317866,
+          48.703552
+        ],
+        "Rotation": [
+          0.50000006,
+          -0.50000006,
+          0.5,
+          -0.49999994
+        ],
+        "Scale": [
+          1.0000008,
+          1.0000008,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -7.9639716,
+          4.58017,
+          41.705814
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1.5,
+          1.5,
+          1.5
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_06",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -7.960329,
+          2.826027,
+          41.716026
+        ],
+        "Rotation": [
+          4.371139E-08,
+          -7.549788E-08,
+          1,
+          -7.5497894E-08
+        ],
+        "Scale": [
+          1.0000001,
+          1.0000001,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_06",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -7.7000003,
+          5.015195,
+          41.716026
+        ],
+        "Rotation": [
+          7.5497866E-08,
+          4.3711402E-08,
+          -7.450582E-08,
+          1
+        ],
+        "Scale": [
+          1.0000001,
+          1.0000001,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_04_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -7.8209352,
+          4.05,
+          41.715027
+        ],
+        "Rotation": [
+          0,
+          0,
+          0.7071069,
+          0.7071067
+        ],
+        "Scale": [
+          1.0000007,
+          1.0000007,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_04_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -7.959074,
+          2.8249555,
+          41.715027
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1.0000007,
+          1.0000007,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_04_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.855441,
+          2.8249555,
+          41.715027
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1.0000007,
+          1.0000007,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_669_05",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.4500003,
+          3.1155016,
+          47.608814
+        ],
+        "Rotation": [
+          0,
+          -0.7071069,
+          0,
+          0.7071067
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_669_05",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.421268,
+          3.0394013,
+          41.712616
+        ],
+        "Rotation": [
+          0,
+          1.0658141E-14,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -7.9267526,
+          4.0063257,
+          41.710278
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_03_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -7.8209352,
+          4.500001,
+          41.715027
+        ],
+        "Rotation": [
+          0,
+          0,
+          0.7071069,
+          0.7071067
+        ],
+        "Scale": [
+          1.0000007,
+          1.0000007,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_03_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -6.11134,
+          3.0668206,
+          41.7079
+        ],
+        "Rotation": [
+          -2.2476444E-08,
+          -8.4293674E-08,
+          0.7071066,
+          0.7071069
+        ],
+        "Scale": [
+          1.0000001,
+          1.0000001,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_03_03",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -6.503659,
+          3.066114,
+          41.7069
+        ],
+        "Rotation": [
+          0,
+          0,
+          0.7071066,
+          0.7071069
+        ],
+        "Scale": [
+          1.0000007,
+          1.0000007,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_090_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.242907,
+          1.7808366,
+          44.32311
+        ],
+        "Rotation": [
+          0,
+          1,
+          0,
+          -7.54979E-08
+        ],
+        "Scale": [
+          0.9999998,
+          1,
+          0.9999998
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_090_01_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.518758,
+          1.7808366,
+          44.32311
+        ],
+        "Rotation": [
+          0,
+          1,
+          0,
+          -7.54979E-08
+        ],
+        "Scale": [
+          0.9999998,
+          1,
+          0.9999998
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_090_01_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.364295,
+          1.7808366,
+          45.011185
+        ],
+        "Rotation": [
+          0,
+          -8.7422784E-08,
+          0,
+          1
+        ],
+        "Scale": [
+          0.9999998,
+          1,
+          0.9999998
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_677_01_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.25,
+          3.0203354,
+          50.109535
+        ],
+        "Rotation": [
+          -3.2932543E-10,
+          -0.7071066,
+          3.2932526E-10,
+          0.7071069
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_669_04",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.107917,
+          3.4381738,
+          41.711052
+        ],
+        "Rotation": [
+          0,
+          -5.9604645E-08,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_685_00_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.1736255,
+          3.414409,
+          42.3
+        ],
+        "Rotation": [
+          0,
+          1.0658141E-14,
+          0,
+          1
+        ],
+        "Scale": [
+          1.0000001,
+          1,
+          1.0000001
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_689_00_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.0282946,
+          2.6445837,
+          42.476185
+        ],
+        "Rotation": [
+          0,
+          -0.7027912,
+          0,
+          0.7113961
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_691_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.44787,
+          2.8083682,
+          42.16373
+        ],
+        "Rotation": [
+          0,
+          0.47463036,
+          0,
+          0.88018525
+        ],
+        "Scale": [
+          1.0000004,
+          1,
+          1.0000004
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.35,
+          3.5,
+          50.523922
+        ],
+        "Rotation": [
+          2.9635097E-19,
+          1,
+          1.8189896E-12,
+          7.54979E-08
+        ],
+        "Scale": [
+          0.9497768,
+          0.9497766,
+          0.9497768
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_857_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -6.399479,
+          3.6899219,
+          41.715076
+        ],
+        "Rotation": [
+          0,
+          1.0658141E-14,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_856_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -6.419331,
+          3.6979034,
+          41.711777
+        ],
+        "Rotation": [
+          0,
+          1.0658141E-14,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_677_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.75,
+          4.467267,
+          47.25
+        ],
+        "Rotation": [
+          0,
+          0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          0.99999994,
+          1,
+          0.99999994
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_675_00_03",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.547474,
+          2.1881623,
+          47.284054
+        ],
+        "Rotation": [
+          -0.44767883,
+          -0.48973328,
+          -0.51579773,
+          0.54193896
+        ],
+        "Scale": [
+          1,
+          1,
+          1.0000002
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_675_00_03",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.056849,
+          2.780931,
+          44.922985
+        ],
+        "Rotation": [
+          6.6832135E-20,
+          0.1160471,
+          -2.0646493E-19,
+          0.9932437
+        ],
+        "Scale": [
+          1,
+          1,
+          1.0000002
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_675_00_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.497475,
+          2.1009033,
+          47.334053
+        ],
+        "Rotation": [
+          0.0025558216,
+          0.0022200686,
+          -0.6557804,
+          0.75494415
+        ],
+        "Scale": [
+          0.91000026,
+          0.91,
+          0.91000074
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_675_00_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.647476,
+          2.257712,
+          47.384056
+        ],
+        "Rotation": [
+          0.5244778,
+          0.524477,
+          -0.4742606,
+          0.47426125
+        ],
+        "Scale": [
+          1.0000004,
+          1.0000004,
+          1.0000004
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_469_05",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.963575,
+          2.6392045,
+          42.32902
+        ],
+        "Rotation": [
+          0,
+          -0.48542577,
+          0,
+          0.8742779
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_469_05",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.856095,
+          1.804514,
+          47.723476
+        ],
+        "Rotation": [
+          0.0022083605,
+          0.8792576,
+          0.033092503,
+          0.4751906
+        ],
+        "Scale": [
+          1.0000004,
+          1,
+          1.0000004
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_469_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.561323,
+          2.298788,
+          47.66767
+        ],
+        "Rotation": [
+          0,
+          -0.1196669,
+          0,
+          0.9928141
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_469_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.4647355,
+          2.6529503,
+          42.811962
+        ],
+        "Rotation": [
+          0,
+          -0.338064,
+          0,
+          0.9411231
+        ],
+        "Scale": [
+          0.90720004,
+          0.9072,
+          0.90720004
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_469_05",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.314999,
+          2.32933,
+          47.79416
+        ],
+        "Rotation": [
+          0.0010763792,
+          0.34819296,
+          0.007746594,
+          0.93739027
+        ],
+        "Scale": [
+          0.99999994,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_427_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.2931213,
+          2.6391537,
+          42.401226
+        ],
+        "Rotation": [
+          0,
+          0.93262696,
+          0,
+          0.360842
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_670_00_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.547474,
+          1.780772,
+          47.334053
+        ],
+        "Rotation": [
+          0,
+          0.7071069,
+          0,
+          0.7071067
+        ],
+        "Scale": [
+          1.0900002,
+          1.09,
+          1.0900002
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_470_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.1986704,
+          2.7721884,
+          42.445732
+        ],
+        "Rotation": [
+          0,
+          -0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          0.84239995,
+          0.8424,
+          0.84239995
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_470_04",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.9628773,
+          3.1248858,
+          41.870728
+        ],
+        "Rotation": [
+          0,
+          5.9604645E-08,
+          0,
+          1
+        ],
+        "Scale": [
+          1.46,
+          1.46,
+          1.46
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_470_04",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.0944743,
+          2.828742,
+          44.064705
+        ],
+        "Rotation": [
+          0,
+          -0.8125165,
+          0,
+          0.5829382
+        ],
+        "Scale": [
+          1.1534,
+          1.1534,
+          1.1534
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_595_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.757154,
+          1.7815082,
+          44.321293
+        ],
+        "Rotation": [
+          0,
+          1,
+          0,
+          -7.54979E-08
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_15",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.4853754,
+          2.639548,
+          42.493366
+        ],
+        "Rotation": [
+          0,
+          -0.32753465,
+          0,
+          0.9448392
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_424_15",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.685975,
+          2.6378427,
+          42.61277
+        ],
+        "Rotation": [
+          0,
+          0.94151586,
+          0,
+          0.33696863
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_857_08",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.693364,
+          3.5821848,
+          44.66403
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1.19,
+          1.19,
+          1.19
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_857_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.718884,
+          3.6493866,
+          42.94302
+        ],
+        "Rotation": [
+          0,
+          0.7071066,
+          0,
+          0.7071069
+        ],
+        "Scale": [
+          0.98,
+          0.98,
+          0.98
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_857_07",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.864936,
+          3.3310113,
+          44.66403
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1.18,
+          1.18,
+          1.18
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_857_05",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.513114,
+          3.3102121,
+          44.65
+        ],
+        "Rotation": [
+          0,
+          0,
+          -0.0152753,
+          0.99988335
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_857_05",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.424694,
+          3.2582269,
+          42.040108
+        ],
+        "Rotation": [
+          0.010801268,
+          -0.7070244,
+          -0.010801268,
+          0.7070243
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_857_06",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.391586,
+          3.6686847,
+          44.644604
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1.8327999,
+          1.8327999,
+          1.8327999
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_05",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.688931,
+          3.6870575,
+          50.523895
+        ],
+        "Rotation": [
+          0.70710695,
+          -0.70710653,
+          2.247643E-08,
+          8.4293696E-08
+        ],
+        "Scale": [
+          0.99999994,
+          0.99999994,
+          0.99999994
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_04",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.688931,
+          3.6870575,
+          50.523895
+        ],
+        "Rotation": [
+          0.70710695,
+          -0.70710653,
+          2.247643E-08,
+          8.4293696E-08
+        ],
+        "Scale": [
+          0.99999994,
+          0.99999994,
+          0.99999994
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_644_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.373288,
+          1.7804501,
+          45.018024
+        ],
+        "Rotation": [
+          0,
+          0.16005869,
+          0,
+          0.9871075
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_693_04",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.688931,
+          4.590143,
+          50.523895
+        ],
+        "Rotation": [
+          0.70710695,
+          -0.70710653,
+          2.247643E-08,
+          8.4293696E-08
+        ],
+        "Scale": [
+          0.99999994,
+          0.99999994,
+          0.99999994
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm50_016_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.0058093,
+          2.9856808,
+          42.485287
+        ],
+        "Rotation": [
+          0,
+          0.9344427,
+          0,
+          0.3561136
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm50_017_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.122232,
+          2.890077,
+          44.864296
+        ],
+        "Rotation": [
+          0,
+          0.99540156,
+          0,
+          0.09579023
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm15_200_10",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.240884,
+          3.6578593,
+          45.8182
+        ],
+        "Rotation": [
+          0,
+          0.49999997,
+          0,
+          0.8660254
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_498_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.078553,
+          3.2348218,
+          45.67053
+        ],
+        "Rotation": [
+          -0.11355969,
+          0.32542497,
+          0.035707943,
+          0.93804467
+        ],
+        "Scale": [
+          0.820512,
+          0.820512,
+          0.820512
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_858_02",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.25,
+          3.65,
+          49.6
+        ],
+        "Rotation": [
+          -3.2933342E-10,
+          -0.7071068,
+          3.293334E-10,
+          0.70710665
+        ],
+        "Scale": [
+          1.3090001,
+          1.3090001,
+          1.3090001
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm12_328_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.035147,
+          1.7895522,
+          49.64912
+        ],
+        "Rotation": [
+          0,
+          0.97229767,
+          0,
+          0.23374657
+        ],
+        "Scale": [
+          0.65428746,
+          0.65428746,
+          0.65428746
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_103_02_01_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -13.250156,
+          0.7414429,
+          50.27551
+        ],
+        "Rotation": [
+          0,
+          1,
+          0,
+          -4.371139E-08
+        ],
+        "Scale": [
+          1.0119816,
+          1.0119816,
+          1.0119816
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_679_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -14.1226845,
+          0.801872,
+          49.567852
+        ],
+        "Rotation": [
+          0,
+          -5.9604645E-08,
+          0,
+          1
+        ],
+        "Scale": [
+          0.57000005,
+          0.57000005,
+          0.57000005
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm11_093_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.416848,
+          1.7807553,
+          45.810055
+        ],
+        "Rotation": [
+          0,
+          0.008798224,
+          0,
+          0.9999613
+        ],
+        "Scale": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_244_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.399446,
+          1.7897023,
+          50.270256
+        ],
+        "Rotation": [
+          0,
+          -0.74977905,
+          0,
+          0.66168827
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm15_026_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.88381,
+          5.281744,
+          42.13795
+        ],
+        "Rotation": [
+          0,
+          -0.38268346,
+          0,
+          0.9238795
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm15_200_09",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -6.9421897,
+          2.2072802,
+          48.957916
+        ],
+        "Rotation": [
+          -0.27325785,
+          0.6467964,
+          0.26791194,
+          0.6597028
+        ],
+        "Scale": [
+          0.82,
+          0.81999993,
+          0.82000005
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_507_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -10.304859,
+          2.9035363,
+          45.071705
+        ],
+        "Rotation": [
+          0,
+          0.22421815,
+          0,
+          0.974539
+        ],
+        "Scale": [
+          0.75,
+          0.75,
+          0.75
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_506_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -11.324612,
+          3.113559,
+          46.148785
+        ],
+        "Rotation": [
+          0,
+          0.994377,
+          0,
+          0.10589812
+        ],
+        "Scale": [
+          0.8649,
+          0.8649,
+          0.8649
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_123_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.112351,
+          2.816465,
+          44.930553
+        ],
+        "Rotation": [
+          6.8528767E-20,
+          0.68452483,
+          6.2073914E-20,
+          0.72898954
+        ],
+        "Scale": [
+          1.118108,
+          1.118108,
+          1.118108
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm15_200_04",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.594442,
+          2.780928,
+          44.85742
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1.22,
+          1.22,
+          1.22
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm10_416_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.0500407,
+          2.6450448,
+          42.804134
+        ],
+        "Rotation": [
+          0,
+          -0.6339227,
+          0,
+          0.77339643
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm16_193_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.7990017,
+          3.9606104,
+          42.62
+        ],
+        "Rotation": [
+          0,
+          -0.7071069,
+          0,
+          0.7071067
+        ],
+        "Scale": [
+          0.65,
+          0.65,
+          0.65
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/Mesh/sm16_193_00_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -4.7990017,
+          3.9606104,
+          43.46
+        ],
+        "Rotation": [
+          0,
+          -0.7071069,
+          0,
+          0.7071067
+        ],
+        "Scale": [
+          0.65,
+          0.65,
+          0.65
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/LightAsset",
+    "Prefab": "Environment/Layout/Edit/EnvLightAssetRoot.pfb",
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          0,
+          0,
+          0
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "app.EnvLightAssetRoot"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/LightAsset/sm10_585_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -5.5734553,
+          2.6392226,
+          42.270145
+        ],
+        "Rotation": [
+          0,
+          0.35018107,
+          0,
+          0.93668205
+        ],
+        "Scale": [
+          1.15,
+          1.15,
+          1.15
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/LightAsset/sm11_808_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -8.786584,
+          5.2000003,
+          48.00793
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/LightAsset/sm10_619_00",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -14.308665,
+          3.2486467,
+          49.58369
+        ],
+        "Rotation": [
+          6.322027E-08,
+          0.70710677,
+          -2.1073426E-08,
+          0.7071067
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/LightAsset/sm10_656_01",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          -9.039527,
+          3.7812183,
+          41.71616
+        ],
+        "Rotation": [
+          -2.842171E-14,
+          -2.6480533E-19,
+          -9.317009E-06,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.render.Mesh"
+    ]
+  },
+  {
+    "Path": "/ControlRoot/e_r_col",
+    "Prefab": null,
+    "Transform": {
+      "Class": "via.Transform",
+      "Fields": {
+        "Position": [
+          0,
+          0,
+          0
+        ],
+        "Rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "Scale": [
+          1,
+          1,
+          1
+        ],
+        "ParentJoint": "",
+        "SameJointsConstraint": false,
+        "AbsoluteScaling": false,
+        "JointSegmentScale": false,
+        "JointFastLockScene": false,
+        "FrameSkip": 0
+      }
+    },
+    "Components": [
+      "via.Transform",
+      "via.physics.Colliders",
+      "via.dynamics.RigidBodyMeshSet"
+    ]
+  }
+]

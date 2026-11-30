@@ -1,6 +1,6 @@
 # 3C 灰盒
 
-当前实现、数据流和模块验收入口见 [Web 3C 技术文档](TECHNICAL.md)。
+当前实现、数据流和验证入口见 [Web 3C 技术文档](TECHNICAL.md)。操作说明、模块报告和上游研究的阅读顺序见 [文档索引](DOCUMENTS.md)。
 
 使用 Node.js 22.18 或更新版本。在仓库根目录运行：
 
@@ -12,7 +12,7 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4173
 ```
 
-用桌面 Chromium 打开 `http://127.0.0.1:4173/`，点击「进入测试场」。开发时可运行 `npm run dev`。灰盒使用原创几何、M3 输入与移动、M4 越肩镜头和 M5 动作阶段，角色使用 M2 的原创占位轨道。
+用桌面 Chromium 打开 `http://127.0.0.1:4173/`，点击「进入测试场」。开发时可运行 `npm run dev`。默认进入走廊测试场，提供第三人称移动、越肩镜头、举枪、单发、换弹和门交互。原创外观使用 M2 的占位轨道。
 
 - 从储藏室直走进入 L 形走廊，到拐角左转。走到右墙的橙色练习靶前，按住右键，把准星移到靶面后按左键。靶面闪亮，HUD 显示命中，弹量从 8/16 降为 7/16。按 R 换弹后变为 8/15。
 - 走到尽头按 E 开门，穿过门槛后可按 E 关门。按住移动键时释放鼠标锁定，下一步的移动轴应归零。切换窗口也会清除输入。
@@ -20,7 +20,7 @@ npm run preview -- --host 127.0.0.1 --port 4173
 - 靠墙按住右键，观察「当前固定步」中的镜头位置、垂直 FOV 和遮挡。沿走廊转过 L 角并开门，观察镜头收近和恢复。构图截图、参数和回归轨道见 [M4 视频校准](../reports/web-3c/m4-video-calibration.md)。
 - `npm test` 覆盖固定步、Rapier 查询、移动、镜头、动作分层与事件顺序、M6 路线和 M7 回放。`npm run test:browser` 构建后跑布局、里昂和 v6 浏览器走查，Playwright 为项目开发依赖（首次运行 `npx playwright-core install chromium`）。网址加 `?camera=source` 切换到原作结构镜头档。M5 时序与当前主测试场的验证见 [M5 动作规则](../reports/web-3c/action-rules.md)。
 
-生产预览已通过 Chromium 147.0.7727.15 的操作和路线验收。构建体积、Vite 大包提示以及可见窗口帧时间见 [M8 集成与性能验收](../reports/web-3c/integration-check.md)。
+浏览器验收、静态发布检查及走廊与疗养院的四组可见窗口测量见 [M8 集成与性能验收](../reports/web-3c/integration-check.md)。该报告也记录了组合步态脚本偶发的断言失败与超时。
 
 ## 疗养院白盒（RE9）
 
@@ -48,26 +48,25 @@ npm run preview -- --host 127.0.0.1 --port 4173
 
 ## 试玩画面与里昂灰模
 
-测试场按 16:9 显示，最宽时渲染 1280 × 720 像素，窄窗等比缩小。准星和弹量以测试场为边界定位。
+测试场按 16:9 显示，最宽时渲染 1280 × 720 像素，窄窗等比缩小。准星和弹量以测试场为边界定位。右上角约每 0.5 秒更新一次渲染 FPS 和平均帧间隔，切换页面可见性后重新采样。
 
-测试场上方的「角色外观」可在灰盒和里昂灰模之间切换。试玩角色用模拟脚底位置和朝向，随 M5 姿态举枪、单发、换弹。需要操作下拉框时先按 Esc 释放鼠标。里昂外观随本机参考资产可用。[试玩外观与复现](../reports/web-3c/leon-playfield.md)
+测试场上方的「角色外观」可在灰盒和里昂灰模之间切换。试玩角色用模拟脚底位置和朝向，随 M5 姿态举枪、单发、换弹。需要操作下拉框时先按 Esc 释放鼠标。里昂基础资源加载成功后自动选中里昂灰模，可切回原创外观。[试玩外观与复现](../reports/web-3c/leon-playfield.md)
 
-Vite 本机预览及同源门户直接读取现有 `docs/player` 灰模资源，独立静态包可运行灰盒占位角色。源动作逐帧查看可打开[独立动画播放器](../docs/player_index.html)。生产预览的画幅、准星和灰模加载可用 [Chromium 验收脚本](tests/check-playfield-layout.mjs) 检查。
+本机 Vite 通过 `__re9-reference` 中间件读取 `docs/player/` 的灰模资源，同源门户部署使用相对路径 `../player/`。独立静态包可以使用原创外观。源动作逐帧查看可打开[独立动画播放器](../docs/player_index.html)。生产预览的画幅、准星和灰模加载可用 [Chromium 验收脚本](tests/check-playfield-layout.mjs) 检查。
 
 ## 共享接口
 
 `src/contracts.ts` 定义第 1 版接口。右手坐标使用米，+Y 向上，偏航零点为 −Z，正偏航向左，正俯仰向上。角色位置指脚底，移动轴为 −1 至 +1，视角增量保留原始鼠标像素。状态初值步号为 0，首份输入为第 1 步。每步消费一份快照，持续状态保留，鼠标增量和按下边沿消费一次。同一按钮在一步内多次按下会合并为一个边沿。
 
-`src/main.ts` 将浏览器帧接入 `src/simulation.ts`。每步依次采样输入、移动、判定动作与门交互、更新镜头、判定靶命中、发布状态与事件。移动读取上一步提交的瞄准状态及镜头偏航。事件使用同一步号、从零起算的步内顺序、步末时间 `tick * STEP_S`，以及状态或场景对象 ID。显示端用同一时刻采样角色位置、朝向、步态与镜头。插值机位受阻时采用当前固定步；显示开火时采用该次射线对应的固定步。单帧最多追赶 250 ms，页面可见性变化时重置帧时钟。 [渲染时序验收](../reports/web-3c/m4-render-timing.md)
+`src/main.ts` 将浏览器帧接入 `src/simulation.ts`。每步依次采样输入、移动、判定动作与门交互、更新镜头、判定靶命中、发布状态与事件。移动速度和方向以上一步提交的瞄准状态与镜头偏航为基准。角色转向也响应本步瞄准输入。事件使用同一步号、从零起算的步内顺序、步末时间 `tick * STEP_S`，以及状态或场景对象 ID。显示端用同一时刻采样角色位置、朝向、步态与镜头。插值机位受阻时采用当前固定步。开火时优先显示实际发射步，若该机位已被挡住则回退到当前固定步。单帧最多追赶 250 ms，页面可见性变化时重置帧时钟。 [渲染时序验收](../reports/web-3c/m4-render-timing.md)
 
-| 模块 | 接入点与待补产物 |
+| 模块 | 实现与验收入口 |
 | --- | --- |
 | M1–M2 | M1 的 `asset-audit.json` 为 M2 提供样本定位。M2 按 `ClipManifest` 提供 `public/assets/clips.json`、GLB 和姿态检查。 |
 | M3 | 主入口使用 `src/input.ts` 与 `src/movement.ts`，继续生成 `InputSnapshot` 并通过 `SceneQueries.moveCapsule` 得到 `CharacterState`。 |
 | M4 | `src/level.ts` 已接入 `src/camera.ts`。镜头默认值见 `src/feel.json` 的 `camera` 组，沿用 `CameraPose`、球扫和射线查询。 |
 | M5 | 主测试场使用 `src/actions.ts` 的举枪、单发及换弹时序，`src/action-view.ts` 读取 M2 轨道。规则、证据与复现见 [M5 动作规则](../reports/web-3c/action-rules.md)。 |
-| M6 | 主入口加载 `src/levels/test-room.json`。`src/level.ts` 发布门和靶事件，`src/hud.ts` 消费状态与事件。 |
+| M6 | 主入口经 `src/levels/catalog.ts` 选择关卡，默认走廊数据位于 `src/levels/test-room.json`。`src/level.ts` 发布门和靶事件，`src/hud.ts` 消费状态与事件。 |
 | M7 | 通过输入采样和发布入口接入 `ReplayTrace` 和版本化 `FeelConfig`。试玩与回放共用 `test-room@1`、动作清单和 `FeelConfig` v6。回放基线为 854 步、31 条事件。实机对照待采集。 |
-| M8 | 生产构建输出为本地 `dist/`。在 M2–M7 汇合后验收路线、性能并接研究站导航。 |
-
-这些类型是新接口。接入时在主入口替换预览实现即可，现有研究站、播放器和地图工程无需迁移。
+| M8 | `npm run build` 输出四页到 `dist/`，`npm run build:portal` 同步到 `docs/web-3c/`。 |
+| M9 | `json-viewer.html` 提供手感参数表、资源审计表和通用 JSON 树。 |

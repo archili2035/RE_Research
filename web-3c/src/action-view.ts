@@ -19,7 +19,7 @@ export function createActionView(clips: ReadonlyMap<string, LoadedClip>) {
   if (!hold || !raise || !fire || !reload) return undefined;
 
   const model = clone(hold.scene);
-  model.rotation.y = Math.PI; // The M2 GLB faces +Z. The simulated character faces -Z.
+  model.rotation.y = Math.PI; // M2 GLB 朝向 +Z，模拟角色朝向 −Z。 / The M2 GLB faces +Z. The simulated character faces -Z.
   const root = new Group();
   root.add(model);
   const mixer = new AnimationMixer(model);
@@ -69,6 +69,7 @@ export function createActionView(clips: ReadonlyMap<string, LoadedClip>) {
     playing = next;
     for (const { node, base } of legs) if (node && base) base.copy(node.quaternion);
 
+    // 占位移动动画按碰撞修正后的实际位移推进，独立于手臂动画层。
     // Placeholder locomotion advances with collision-corrected distance, independently of the arm layer.
     const swing = Math.sin(pose.gaitPhaseRad) * gaitWeight;
     legs[0].node?.rotateX(0.30 * swing);

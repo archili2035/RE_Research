@@ -56,6 +56,8 @@ export function createPlayerView(graybox: Appearance) {
   function draw(feet: Vec3, yawRad: number, pose: ActionPose, cameraPosition: Vec3) {
     root.position.set(feet.x, feet.y, feet.z);
     root.rotation.y = yawRad;
+// 按角色与镜头的水平距离淡出，减轻狭窄处镜头推近时的遮挡。
+// Fade by horizontal distance to keep the actor from filling the view when the camera moves close in tight spaces.
     const distanceM = Math.hypot(feet.x - cameraPosition.x, feet.z - cameraPosition.z);
     const alpha = THREE.MathUtils.smoothstep(distanceM, ACTOR_HIDDEN_DISTANCE_M, ACTOR_OPAQUE_DISTANCE_M);
     root.visible = alpha > 0;

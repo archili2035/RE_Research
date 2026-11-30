@@ -1,3 +1,4 @@
+// 各可玩场景共用基于盒体的 Rapier 场景，包含渲染网格、静态碰撞体、胶囊控制器和查询接口。
 // Box-based Rapier scene used by every playfield (render meshes plus static colliders, a capsule controller and queries).
 import RAPIER from '@dimforge/rapier3d-compat';
 import * as THREE from 'three';
@@ -65,7 +66,7 @@ export async function createBoxScene(
     controller.enableAutostep(0.25, 0.30, false);
     controller.enableSnapToGround(0.25);
   }
-  world.step(); // Populate the query structures for the static greybox.
+  world.step(); // 为静态灰盒初始化空间查询结构。 / Populate the query structures for the static greybox.
 
   let lastMove: { query: CapsuleQuery; result: CapsuleResult } | undefined;
   function readMovementDebug() {
@@ -100,6 +101,8 @@ export async function createBoxScene(
       const delta = { x: to.x - from.x, y: to.y - from.y, z: to.z - from.z };
       const distance = Math.hypot(delta.x, delta.y, delta.z);
       if (distance === 0) return null;
+// 以整段位移作为速度、以 1 为时间上限，命中时间就是扫掠路径上的比例。
+// Use the full displacement as velocity and cap time at 1 so the impact time is a fraction of the sweep.
       const hit = world.castShape(from, rotation, delta, new RAPIER.Ball(radiusM), 0, 1, true, undefined, undefined, capsule);
       if (!hit) return null;
       return {
@@ -136,7 +139,7 @@ export async function createBoxScene(
       const collider = colliders.get(id);
       if (!collider) throw new Error(`Unknown collider: ${id}`);
       collider.setEnabled(enabled);
-      world.step(); // Refresh queries before the camera and the rest of this step.
+      world.step(); // 刷新查询结构，供镜头和本步后续阶段使用。 / Refresh queries before the camera and the rest of this step.
     },
   };
 }

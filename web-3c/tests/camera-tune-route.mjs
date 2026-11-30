@@ -1,6 +1,7 @@
 const look = 0.0022;
 const aim = { aimHeld: true };
 
+// 两次录制中，每段都在每个固定模拟步注入相同的输入。
 // Each segment injects the same input every fixed step in both recordings.
 export const cameraTuneRoute = [
   ['靠墙举枪', 45, aim],

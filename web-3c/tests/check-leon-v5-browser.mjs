@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { preview } from 'vite';
 
+// 在生产构建预览中快速验证 v5/v6 的角色朝向、持枪步态、起停动作、脊柱俯仰、开火效果和源镜头配置。JSON 保存到 reports/web-3c/evidence/，截图留在 runtime/。
 // Smoke check for the v5/v6 heading, carry-gun gait, starts and stops, spine pitch, shot effects and the source camera
 // profile in the production preview. JSON goes to reports/web-3c/evidence/, screenshots stay in runtime/.
 const require = createRequire(import.meta.url);
@@ -21,6 +22,7 @@ async function walkthrough(prefix, query) {
   page.on('pageerror', (error) => record.errors.push(error.message));
   page.on('console', (message) => { if (message.type() === 'error') record.errors.push(message.text()); });
   page.on('response', (response) => { if (response.url().includes('__re9-reference')) record.files.push([new URL(response.url()).pathname, response.status()]); });
+  // Rhodes 中央大厅的镜头视线无遮挡，适合截取姿势。
   // The Rhodes central hall gives an unobstructed camera for pose screenshots.
   await page.goto('http://127.0.0.1:4183/?level=rhodes&spawn=0,1.8,43.5,0' + query);
   await page.waitForFunction(() => !document.querySelector('#enter').disabled &&

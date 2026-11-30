@@ -31,6 +31,7 @@ async function check(browser, url) {
     if (response.url().includes('/__re9-reference/player/')) files.push(new URL(response.url()).pathname);
     if (response.url().endsWith('/__re9-reference/player/wp0100.glb')) weaponResponses.push(response.status());
   });
+  // 观察可玩视口使用的 WebGL 上下文。
   // Observe the WebGL context in the playable viewport.
   await page.addInitScript((weaponCount) => {
     window.playfieldIndexCount = 0;

@@ -22,6 +22,7 @@ const position = (matrix: Matrix4) => new Vector3().setFromMatrixPosition(matrix
 const rotation = (matrix: Matrix4) => new Quaternion().setFromRotationMatrix(matrix).normalize();
 export const toePosition = (poses: readonly LocalPose[]) => position(chainMatrices(poses)[5]);
 
+// 在模型空间处理髋、大小腿、踝、脚和脚趾，保留动画中的脚掌滚转与高度。
 // Hip, thigh, shin, ankle, foot and toe in model space. Preserve the animated foot roll and height.
 export function plantToe(poses: readonly LocalPose[], target: Vector3, weight: number) {
   const [hip, thigh, shin, ankle, , toe] = chainMatrices(poses);
@@ -44,11 +45,13 @@ export function plantToe(poses: readonly LocalPose[], target: Vector3, weight: n
   const b = lower.length();
   const bentReach = Math.sqrt(a * a + b * b + 2 * a * b * Math.cos(0.24));
   const reach = Math.max(restReach, bentReach);
+  // 在地面平面内限制腿的可达距离，避免过远的目标把脚趾向上拉。
   // Limit reach in the ground plane. A target beyond the leg's reach must not pull the toe upward.
   const horizontalReach = Math.sqrt(Math.max(0, reach * reach - goal.y * goal.y));
   const lateral = new Vector3(goal.x, 0, goal.z).clampLength(0, horizontalReach);
   goal.set(lateral.x, goal.y, lateral.z);
   const axis = goal.clone().normalize();
+  // 让原动画的膝弯曲平面随腿轴转动，避免反向时膝盖的弯曲方向翻转。
   // Transport the authored bend plane with the leg axis so a reversal cannot flip the knee pole.
   pole.normalize().applyQuaternion(new Quaternion().setFromUnitVectors(restAxis, axis));
   const distance = Math.max(Math.abs(a - b) + 1e-5, goal.length());

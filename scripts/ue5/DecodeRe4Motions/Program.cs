@@ -1,9 +1,10 @@
 using ReeLib; using ReeLib.Common; using ReeLib.Mot; using System.Numerics; using System.Text.Json; using System.Security.Cryptography;
-if(args.Length != 1) throw new ArgumentException("Pass research root");
+if(args.Length != 1 && (args.Length != 2 || args[1] != "--reload-audit")) throw new ArgumentException("Pass research root and optionally --reload-audit");
+var reloadAudit=args.Length==2;
 var root=Path.GetFullPath(args[0]);
 var source="natives/stm/_chainsaw/animation/ch/cha0/motlist/cha0_wp4000h.motlist.663";
 var input=Path.Combine(root,"runtime/ue5_asset_probe/re4_wp4000/source",source);
-var output=Path.Combine(root,"runtime/ue5_asset_probe/re4_wp4000/decoded"); Directory.CreateDirectory(output);
+var output=Path.Combine(root,reloadAudit?"runtime/web-3c-m1.tmp/re4-reload":"runtime/ue5_asset_probe/re4_wp4000/decoded"); Directory.CreateDirectory(output);
 float[] V(Vector3 v)=>[v.X,v.Y,v.Z];
 float[] Q(Quaternion q) { if(q.LengthSquared()<1e-12f)throw new Exception("Zero quaternion"); q=Quaternion.Normalize(q);return [q.X,q.Y,q.Z,q.W]; }
 object? TrackData(Track? t,bool rot=false){
@@ -24,7 +25,7 @@ foreach(var part in new[]{"00","10","20"}){
  using var mesh=new MeshFile(new FileHandler(path));if(!mesh.Read())throw new Exception("Mesh read failed");
  foreach(var bone in mesh.BoneData!.Bones){var hash=MurMur3HashUtils.GetHash(bone.name);if(modelBones.TryGetValue(hash,out var previous)&&previous!=bone.name)throw new Exception("Bone hash collision");modelBones[hash]=bone.name;}
 }
-var wanted=new HashSet<int>{140,141,158,159,160,165,167,403,500,501,502};var reports=new List<object>();var seen=new HashSet<int>();
+var wanted=reloadAudit?new HashSet<int>{810,811}:new HashSet<int>{140,141,158,159,160,165,167,403,500,501,502};var reports=new List<object>();var seen=new HashSet<int>();
 foreach(var e in list.Motions){
  if(!wanted.Contains(e.motNumber))continue;
  if(e.MotFile is not MotFile m)throw new Exception("Not a local MOT: "+e.motNumber);
@@ -39,5 +40,6 @@ foreach(var e in list.Motions){
  Console.WriteLine($"Decoded {e.motNumber}: {bones.Count} bones, {tracks.Length} tracks");
 }
 if(!wanted.SetEquals(seen))throw new Exception("Missing selected motions");
-File.WriteAllText(Path.Combine(root,"reports/ue5/re4_motion_decode_validation.json"),JsonSerializer.Serialize(new{source,baseList=list.Header.BaseMotListPath,clips=reports,ueVerified=false},new JsonSerializerOptions{WriteIndented=true}));
+var reportPath=reloadAudit?Path.Combine(output,"validation.json"):Path.Combine(root,"reports/ue5/re4_motion_decode_validation.json");
+File.WriteAllText(reportPath,JsonSerializer.Serialize(new{source,baseList=list.Header.BaseMotListPath,clips=reports,ueVerified=false},new JsonSerializerOptions{WriteIndented=true}));
 

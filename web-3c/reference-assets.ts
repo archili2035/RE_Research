@@ -15,6 +15,8 @@ const files = new Set([
 const localAddresses = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 
 
+// 本地参考资源仅通过回环连接提供，并按固定文件清单匹配。
+// Local reference assets are served only over loopback and matched against a fixed file list.
 const serveReference: Connect.NextHandleFunction = async (request, response) => {
   const pathname = request.url?.split('?')[0] ?? '';
   const weapon = pathname.endsWith('.glb');
@@ -32,6 +34,8 @@ const serveReference: Connect.NextHandleFunction = async (request, response) => 
   try {
     size = (await stat(file)).size;
   } catch {
+// 可选资源缺失时返回 204，客户端可继续使用已有动画或外观。
+// Return 204 for missing optional assets so the client can continue with the available animations or appearance.
     response.writeHead(optional ? 204 : 404).end();
     return;
   }

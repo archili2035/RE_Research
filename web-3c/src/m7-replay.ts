@@ -28,6 +28,7 @@ export function createRoutePlayback(
   };
   let state = room.reset(feel);
   let step = createSimulation(state, room.queries, stages);
+  // 每隔 SNAPSHOT_TICKS 步保存一个关键帧，供 seek() 跳转，无需从出生点重新播放。
   // Keyframes every SNAPSHOT_TICKS steps let seek() jump without replaying from the spawn.
   const SNAPSHOT_TICKS = 60;
   let keyframes = new Map([[0, { state, room: room.snapshot(), events: 0 }]]);
@@ -44,13 +45,19 @@ export function createRoutePlayback(
       }
       return state;
     },
-    /** Restores the nearest earlier keyframe and steps forward to the requested tick. Publishes the replayed steps. */
+    /**
+     * 恢复目标模拟步或之前最近的关键帧，再步进到目标并发布重放的模拟步。
+     *
+     * Restores the nearest earlier keyframe and steps forward to the requested tick. Publishes the replayed steps.
+     */
     seek(tick: number) {
       const target = Math.max(0, Math.min(route.inputs.length, Math.floor(tick)));
       const from = Math.max(...[...keyframes.keys()].filter((key) => key <= target));
       const frame = keyframes.get(from)!;
       room.restore(frame.room);
       state = frame.state;
+// 丢弃关键帧之后的事件，由重新步进补回，避免往返拖动后重复计入。
+// Drop events after the keyframe and regenerate them during replay so repeated seeks do not duplicate them.
       events.length = frame.events;
       step = createSimulation(state, room.queries, stages);
       room.syncView(state.tick);

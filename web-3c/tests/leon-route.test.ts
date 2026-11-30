@@ -21,6 +21,7 @@ import manifest from '../public/assets/clips.json' with { type: 'json' };
 import { testRoomRoute } from './test-room-route.mjs';
 
 const source = new URL('../../docs/player/', import.meta.url);
+// 原始姿势对比只评估原始剪辑，禁用脊柱俯仰层，沿用这些步态用例采用的 v4 朝向和速度。v5 朝向、俯仰和持枪用例由独立测试覆盖。
 // Source-pose comparisons isolate the authored clips: no spine pitch layer, and the v4 heading and speeds
 // that these gait cases were laid out for. The v5 heading, pitch and carry-gun cases have their own tests.
 const unpitched = { upperBodyPitch: false, sourceLayers: false } as const;
@@ -187,6 +188,7 @@ test('Leon stationary aim loops, rejects jitter, turns with signed camera yaw an
   assert.ok(idle.every(({ pose }) => pose.aim.stationaryBlend === 1 && pose.aim.turn === 0));
   assert.ok(byLabel('jitter').every(({ pose }) => pose.aim.turn === 0));
   assert.ok(samples.every(({ pose }) => pose.walk.cycles === 0 && pose.walk.blend === 0));
+  // 镜头向左转时跨过 +π 到 −π 的边界，仍应选中左转轨道。
   // The left pan crosses +pi to -pi without selecting the right track.
   assert.ok(byLabel('left').some(({ yaw }) => yaw < -3));
 
@@ -268,7 +270,7 @@ test('Leon aimed movement transitions keep the weapon attached, feet on the same
   }, manifest, legacy);
   const segments = [
     ['hold', 42, 0, 0, true], ['back', 95, 0, -1, true], ['left', 80, -1, 0, true], ['right', 80, 1, 0, true],
-    ['diagonal', 46, 1, 1, true] /* stop lands inside a full contact with the circular blend */, ['stop', 26, 0, 0, true], ['lower', 20, 0, 0, false],
+    ['diagonal', 46, 1, 1, true] /* 采用环形混合，停步落在完整触地阶段内 / stop lands inside a full contact with the circular blend */, ['stop', 26, 0, 0, true], ['lower', 20, 0, 0, false],
     ['ready-left', 14, -1, 0, false], ['raise-left', 38, -1, 0, true],
     ['fire-left', 19, -1, 0, true], ['reload-left', 92, -1, 0, true],
   ] as const;
@@ -320,6 +322,7 @@ test('Leon aimed movement transitions keep the weapon attached, feet on the same
       first.tick > 1 ? first[joint].angleTo(samples[first.tick - 2][joint]) : 0);
     let supportToeTravelM = 0;
     let supportSamples = 0;
+    // 在时间对齐的支撑中段窗口比较相邻样本，避开落脚和脚尖离地时刻。
     // Compare consecutive samples inside the aligned mid-support windows, away from foot strike and toe-off.
     for (const [side, from, to] of [[0, 0.08, 0.35], [1, 0.63, 0.88]] as const) {
       let anchor: Vector3 | undefined;
@@ -400,6 +403,7 @@ test('Leon uses full-body forward travel, layers actions on the moving pose and 
   const model = leon.root.children[0];
   const standingOffsetM = model.position.y;
   assert.equal(standingOffsetM + leon.readSkin().bounds!.min[1], 0);
+  // 即时起停（关闭 v6 加减速）使下方原始动画的起停步数断言保持精确。
   // Instant start and stop (no v6 acceleration) keep the authored start/stop tick checks below exact.
   const { accelS: _a, decelS: _d, ...instant } = defaultFeel.movement;
   void _a; void _d;
@@ -504,6 +508,7 @@ test('Leon uses full-body forward travel, layers actions on the moving pose and 
   compareLayer(245, 'fire');
   compareLayer(309, 'reload');
 
+  // 这些脚趾采样区间避开了原始 96 帧剪辑中的脚跟着地和脚尖离地时刻。
   // These toe intervals avoid heel strike and toe-off in the authored 96-frame clip.
   const strideDriftM: number[] = [];
   for (const [jointName, start, end] of [['leftFoot', 42, 70], ['rightFoot', 3, 31]] as const) {
@@ -523,6 +528,7 @@ test('Leon uses full-body forward travel, layers actions on the moving pose and 
   const startToeStepM = toeStep(12, 20);
   const stopToeStepM = toeStep(132, 140);
 
+  // 持续按住前进朝走廊尽头的墙移动。接触墙面后，相位最终应停住，行走层应淡出。
   // Keep holding forward into the end wall. Contact must eventually freeze phase and fade out the walk.
   let blocked;
   for (let index = 0; index < 300; index++) blocked = step();
@@ -622,6 +628,7 @@ async function checkDirectionalGait(aimedRun: boolean, out: string | undefined) 
     assert.ok(delta.normalize().dot(new Vector3(x, 0, -y).normalize()) > 0.99, label);
     assert.ok(run.every(({ action }) => action.aiming === aimedRun));
 
+    // Hold_strafe 的 OctSyncBlend 节点在环上混合相邻方向。
     // Circular neighbour blend of the Hold_strafe OctSyncBlend node.
     const rawWeights = [...leonDirectionWeights(x, y)];
     const sum = 1;
@@ -633,6 +640,7 @@ async function checkDirectionalGait(aimedRun: boolean, out: string | undefined) 
     let rotationErrorRad = 0;
     for (const sample of steady.filter((_, i) => i % 3 === 0)) {
       const { position, yawRad } = sample.character;
+      // 与原始数据比较时，仅取原始腿部基础姿势。主要样本保留脚部固定修正。
       // Source comparison isolates the authored leg base. The main samples retain their planted corrections.
       player.draw(position, yawRad, { ...sample.pose, walk: { ...sample.walk, plants: [null, null] } }, { x: -10, y: 1.5, z: 5 });
       const hipRotation = new Quaternion().setFromRotationMatrix(joint('root').invert().multiply(joint('Hip'))).normalize();
@@ -704,6 +712,7 @@ async function checkDirectionalGait(aimedRun: boolean, out: string | undefined) 
   assert.ok(blocked.every(({ character, walk }) => Math.hypot(character.velocity.x, character.velocity.z) < 0.1 &&
     walk.cycles === blocked[0].walk.cycles && walk.blend === 0));
   assert.ok(wallSamples.some(({ collision }) => collision?.contacts.some(({ colliderId }) => colliderId === wall.id)));
+  // 短暂受阻后可能恢复移动。测量进入最终受阻阶段时的淡出。
   // A brief interruption may resume movement. Measure the fade into the final blocked phase.
   const stopIndex = wallSamples.findIndex(({ character, walk }) =>
     walk.cycles === blocked[0].walk.cycles && Math.hypot(character.velocity.x, character.velocity.z) < 0.1);

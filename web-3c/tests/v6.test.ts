@@ -68,9 +68,9 @@ test('movement ramps the intended speed with accelS/decelS and the stop predicts
 test('walkFacesCamera keeps the heading on the camera, starts by local direction and turns in place past 60°', async () => {
   const feel = withMovement({ walkFacesCamera: 1 });
   const course: Partial<InputSnapshot>[] = [
-    ...Array.from({ length: 40 }, () => ({ moveX: 1 })),        // strafe right: heading stays on the camera
+    ...Array.from({ length: 40 }, () => ({ moveX: 1 })),        // 向右侧移，角色朝向保持与镜头一致 / strafe right: heading stays on the camera
     ...Array.from({ length: 40 }, () => ({})),
-    { lookDeltaX: (Math.PI / 2) / defaultFeel.camera.lookRadPerPx.value }, // camera swings 90° right
+    { lookDeltaX: (Math.PI / 2) / defaultFeel.camera.lookRadPerPx.value }, // 镜头向右转 90° / camera swings 90° right
     ...Array.from({ length: 120 }, () => ({})),
   ];
   const { run } = await drive(flat, course, feel);
@@ -83,6 +83,7 @@ test('walkFacesCamera keeps the heading on the camera, starts by local direction
 });
 
 test('stopped stance feet settle to full support', async () => {
+  // 即时停止（关闭减速）会在触地窗口内各个时点停下。任何仍着地的脚都必须过渡到稳定支撑。
   // Instant stops (no deceleration) land at every point of the contact window; any foot kept planted must settle.
   const { accelS: _a, decelS: _d, ...instant } = defaultFeel.movement;
   void _a; void _d;
@@ -103,6 +104,7 @@ test('raise clips blend by the heading change and the shot needs a clear muzzle 
   assert.deepEqual(raiseWeights(Math.PI / 2), [0, 0, 0, 1, 0]);
   assert.deepEqual(raiseWeights(-Math.PI).map((w) => +w.toFixed(6)), [1, 0, 0, 0, 0]);
   assert.deepEqual(raiseWeights(Math.PI / 4).map((w) => +w.toFixed(6)), [0, 0, 0.5, 0.5, 0]);
+  // 即使镜头能越过柱子看见靶标，枪口与靶标之间的柱子也会挡住子弹。
   // A post between muzzle and target blocks the bullet even when the camera sees the target past it.
   const post = { id: 'post', center: { x: 0.19, y: 1.45, z: -1.2 }, size: { x: 0.06, y: 0.4, z: 0.1 }, yawRad: 0 };
   const face = { id: 'face', center: { x: 0, y: 1.45, z: -6 }, size: { x: 2, y: 2, z: 0.1 }, yawRad: 0 };
@@ -175,6 +177,7 @@ test('source camera profile keeps clearance, times the Hold curve and widens the
   assert.equal(clear.state.camera.obstructed, false);
   assert.ok(Math.abs(clear.state.camera.verticalFovRad - horizontal) < 1e-6, 'FOV 63 read as horizontal at 16:9');
   assert.ok(Math.abs(clear.state.camera.nearClipM! - cameraSource.normal.fov.nearClipM) < 1e-6);
+  // Hold 输入沿 0.5 秒的计时曲线过渡，30 个模拟步后达到 Hold 距离。
   // Hold input: 0.5 s timed curve, so 30 steps reach the Hold distance.
   const aimed = await drive(flat, Array.from({ length: 40 }, () => ({ aimHeld: true })), feel);
   const half = aimed.run[14].state.camera.position;
@@ -218,6 +221,7 @@ test('v6 Leon layers: starts, stops, angled raise, 161, reload torso add and wea
   assert.ok(differs(reloading, spine) > 1e-4, 'reload torso additive');
   const lowering = run.findIndex(({ pose }) => pose.lowerS > 0.2);
   assert.ok(lowering >= 0 && differs(lowering, spine) > 1e-3, '161 Hold_End');
+  // 开火过程中武器套筒会移动。
   // Weapon slide moves during the shot.
   const firing = run.findIndex(({ pose }) => pose.clip === 'fire' && pose.progress > 0.1);
   leon.draw(run[firing - 6].pose);

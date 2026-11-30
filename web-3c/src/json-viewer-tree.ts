@@ -92,6 +92,8 @@ export function renderTree(value: Json, copy: (path: Path, raw: boolean) => void
       toggle.setAttribute('aria-label', (open ? '收起 ' : '展开 ') + title);
     }
 
+// 按需生成当前页的子节点，避免为整个 JSON 文档一次性创建 DOM。
+// Build child nodes for the current page on demand to avoid creating DOM for the entire document at once.
     function show(next: number) {
       setOpen(true);
       if (page === next) return;
@@ -132,6 +134,8 @@ export function renderTree(value: Json, copy: (path: Path, raw: boolean) => void
   tree.append(toolbar, branches);
   return {
     node: tree,
+// 逐层查找并展开命中路径，每次切到包含对应子节点的页。
+// Reveal the match one level at a time by opening the page that contains each child.
     jump(match: Match) {
       let target = root;
       for (const key of match.path) target = target.reveal(key);

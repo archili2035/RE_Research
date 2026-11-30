@@ -4,9 +4,11 @@ import { STEP_S } from './contracts.ts';
 import type { ActionState, CameraPose, CharacterState, FeelConfig, SceneQueries, Vec3, ViewAngles } from './contracts.ts';
 import type { SimulationStages } from './simulation.ts';
 
+// PlayerCameraRotationParam TPS_Default 的 _PitchRangeDeg = Range(-60, 120)，按起点和长度解读。
 // PlayerCameraRotationParam TPS_Default: _PitchRangeDeg = Range(-60, 120), read as start and length.
 const MIN_PITCH_RAD = -Math.PI / 3;
 const MAX_PITCH_RAD = Math.PI / 3;
+// arm0000 的 CameraRecoilParam._Curve 将归一化时间映射为归一化后坐量，采用线性采样。
 // arm0000 CameraRecoilParam._Curve, normalized time to normalized kick. Sampled linearly.
 const RECOIL_CURVE = [[0, 0], [0.01996, 0], [0.03998, 1], [0.141, 0.8946566], [0.22, 0.5], [1, 0]] as const;
 
@@ -55,7 +57,11 @@ function clampPitch(pitchRad: number) {
 type Pair = readonly number[];
 type Keys = readonly (readonly number[])[];
 
-/** RE DampingParam read as "reach rate of the remaining distance within time": per-step fraction 1 − (1 − rate)^(dt/time). Unverified. */
+/**
+ * 暂将 RE DampingParam 解读为在指定时间内走过剩余距离的比例，每步比例为 1 − (1 − rate)^(dt/time)。此解读尚未验证。
+ *
+ * RE DampingParam read as "reach rate of the remaining distance within time": per-step fraction 1 − (1 − rate)^(dt/time). Unverified.
+ */
 export function reDamping([timeS, rate]: Pair) {
   if (timeS <= 0 || rate >= 1) return 1;
   return 1 - Math.pow(1 - rate, STEP_S / timeS);
@@ -72,10 +78,12 @@ function curveAt(keys: Keys, x: number) {
   return keys[keys.length - 1][1];
 }
 
+// arm0000 AimCameraShakeParam 的俯仰波和第二个偏航波均为 Range(-0.25, 0.5)，按起点和长度解读为 ±0.25°。周期 Range(2, 4) 表示 2–6 秒，取其中两个固定周期使晃动可复现。
 // arm0000 AimCameraShakeParam: pitch wave Range(-0.25, 0.5) and second-wave yaw Range(-0.25, 0.5) (±0.25° read as
 // start and length), periods Range(2, 4) → 2–6 s. Two fixed periods inside that range keep the sway deterministic.
 const SWAY_PITCH_PERIOD_S = 4;
 const SWAY_YAW_PERIOD_S = 5;
+// arm0000 CameraShakeParam 的持续时间为 0.2 秒，最后 0.1 秒衰减。Z 向位移 Range(-0.1, 0.2) 表示 ±0.1 米，周期为 0.1 秒。
 // arm0000 CameraShakeParam: 0.2 s life, last 0.1 s attenuated, translation Z Range(-0.1, 0.2) → ±0.1 m, period 0.1 s.
 const SHAKE_LIFE_S = 0.2;
 const SHAKE_FADE_S = 0.1;
@@ -104,19 +112,22 @@ export function createCamera(
   const recoveryDeadband = recoveryDeadbandM?.value ?? 0;
   const retractStepM = collisionRetractMps.value * STEP_S;
 
+  // 源配置常量来自 camera-source.json 的站立 Normal 和 Hold 状态。
   // Source profile constants (camera-source.json, standing Normal and Hold).
   const N = cameraSource.normal;
   const H = cameraSource.hold;
   const aspect = sourceAspect?.value ?? 16 / 9;
-  const pitchSign = sourcePitchSign?.value ?? -1; // RE pitch = sign × our pitch (−1: RE positive looks down).
+  const pitchSign = sourcePitchSign?.value ?? -1; // RE 俯仰 = sign × 本项目俯仰，−1 表示 RE 的正俯仰朝下。 / RE pitch = sign × our pitch (−1: RE positive looks down).
   const toVertical = (deg: number) => (sourceFovHorizontal?.value ?? 1) >= 0.5
     ? 2 * Math.atan(Math.tan(deg * Math.PI / 360) / aspect) : deg * Math.PI / 180;
 
+  // 所有可变镜头状态集中在同一个对象里，便于快照保存和恢复。
   // Every mutable value lives in one object so snapshots can save and restore the camera.
   let st = {
     followedFeet: character.position as Vec3, aimBlend: Number(action.aiming), compressionM: undefined as number | undefined,
     retracting: false, lastMagazine: action.magazine, recoilTick: -1, shakeTick: -1, tick: 0,
     basePitchRad: 0, baseYawRad: character.yawRad,
+    // 源镜头配置状态
     // source profile
     gazePoint: undefined as Vec3 | undefined, gazeDistanceM: undefined as number | undefined, holdS: 0, holdFrom: 0,
     boomM: undefined as number | undefined, fovAvoid: 0, nearAvoid: 0,
@@ -134,6 +145,7 @@ export function createCamera(
     const mix = (move: number, aim: number) => move + (aim - move) * st.aimBlend;
     const direction = crosshairDirection(view);
     const height = mix(moveHeightM.value, aimHeightM.value);
+    // 即使构图原点还在追赶，也从角色当前实际位置发起扫掠。
     // Sweep from the live character, even while the framing origin is catching up.
     const anchor = { ...feet, y: feet.y + height };
     const back = mix(moveDistanceM.value, aimDistanceM.value);
@@ -148,6 +160,7 @@ export function createCamera(
     const requiredCompressionM = lengthM - allowedM;
     const sharpRetraction = st.compressionM !== undefined && requiredCompressionM - st.compressionM > retractStepM;
 
+    // 仅对墙体修正施加阻尼。路径畅通时，镜头配置已同步平滑镜头臂长和视场角。
     // Damp only the wall correction. In clear space the profile already eases the boom and FOV together.
     if (st.compressionM === undefined || requiredCompressionM >= st.compressionM) {
       st.compressionM = requiredCompressionM;
@@ -161,6 +174,7 @@ export function createCamera(
     let position = goal;
     let obstructed = hit !== null;
 
+    // 沿墙掠过时，旧镜头位置到角色仍可能畅通。单独对平滑后的镜头位置做扫掠，使门或墙角能立即推开镜头。
     // At a grazing wall, the old camera position may still have a clear path to the player.
     // Sweep the eased position separately so a door or corner can force immediate clearance.
     if (previous && (sharpRetraction || st.retracting)) {
@@ -184,6 +198,8 @@ export function createCamera(
   }
 
   /**
+   * 按 RE 镜头的布局应用 Normal/Hold 的位置、视场角和碰撞数据。注视点位于根偏移处，镜头在其后方一个注视距离，并应用俯仰曲线、成对阻尼和 Hold 计时曲线。
+   *
    * Source profile: the Normal/Hold position, FOV and collision data placed as in the RE camera (gaze point at the
    * root offset, camera behind it by the gaze distance), with pitch curves, paired damping and the Hold timer curve.
    */
@@ -215,6 +231,7 @@ export function createCamera(
       y: st.gazePoint.y - direction.y * st.gazeDistanceM,
       z: st.gazePoint.z - direction.z * st.gazeDistanceM,
     };
+    // 碰撞检查从由根偏移曲线确定的避障原点扫掠到目标镜头位置。
     // Collision: sweep from the avoid origin (root offset curves) to the desired camera.
     const origin = place(feet, [0, 1, 2].map((i) =>
       mix(curveAt(N.collision.originByPitch[i] as Keys, rePitch), curveAt(H.collision.originByPitch[i] as Keys, rePitch))));
@@ -231,6 +248,7 @@ export function createCamera(
     st.boomM = Math.min(hard.allowedM, current + (target - current) * rate);
     const position = interpolatePosition(origin, desired, hard.lengthM > 0 ? st.boomM / hard.lengthM : 0);
     const obstructed = hard.hit !== null || st.boomM < hard.lengthM - SETTLE_DISTANCE_M;
+    // 镜头受阻被推近时，调整视场角和近裁剪面，仅适用于 Normal。
     // FOV and near-clip avoidance while the camera is pushed in (Normal only).
     const avoidTarget = obstructed ? 1 : 0;
     st.fovAvoid += (avoidTarget - st.fovAvoid) * (first ? 1 : reDamping(N.fov.avoidSpeed as Pair));
@@ -248,6 +266,7 @@ export function createCamera(
       return;
     }
     if (aiming) {
+      // 收到 Hold 输入时，从当前混合值起按 _StateTimer 驱动的曲线过渡。
       // Hold input: timed curve over _StateTimer from wherever the blend was.
       if (st.holdS === 0) st.holdFrom = st.aimBlend;
       st.holdS += STEP_S;
@@ -270,10 +289,12 @@ export function createCamera(
   const initial = solution.pose;
   const update: SimulationStages['camera'] = (input, nextCharacter, nextAction, previous, queries) => {
     st.tick += 1;
+    // 累加鼠标输入来更新玩家控制的偏航与俯仰，再叠加后坐和晃动。
     // Mouse input integrates the player-controlled yaw and pitch; kick and sway are added on top of them.
     const yaw = st.baseYawRad - input.lookDeltaX * lookRadPerPx.value;
     st.baseYawRad = Math.atan2(Math.sin(yaw), Math.cos(yaw));
     st.basePitchRad = clampPitch(st.basePitchRad - input.lookDeltaY * lookRadPerPx.value);
+    // 后坐和震动从开火后的下一模拟步开始，射击射线因此使用尚未受后坐影响的镜头。
     // The kick and the shake start on the step after the shot, so the shot ray uses the unkicked view.
     if (st.recoilTick >= 0) st.recoilTick = st.recoilTick + 1 >= recoilTicks ? -1 : st.recoilTick + 1;
     if (st.shakeTick >= 0) st.shakeTick = (st.shakeTick + 1) * STEP_S >= SHAKE_LIFE_S ? -1 : st.shakeTick + 1;
@@ -294,6 +315,7 @@ export function createCamera(
     st.followedFeet = { ...interpolatePosition(st.followedFeet, feet, positionDamping), y: followedHeight };
     solution = solve(feet, { yawRad, pitchRad }, queries, previous);
     if (st.shakeTick > 0 && !solution.pose.obstructed) {
+      // 沿视线施加开火时的前后震动，并在最后 SHAKE_FADE_S 秒内衰减。
       // Fore-aft shot shake along the view, faded over the last SHAKE_FADE_S.
       const age = st.shakeTick * STEP_S;
       const envelope = Math.min(1, (SHAKE_LIFE_S - age) / SHAKE_FADE_S);

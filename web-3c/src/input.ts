@@ -1,6 +1,7 @@
 import type { InputSnapshot } from './contracts.ts';
 
 const controls = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'ShiftRight', 'KeyR', 'KeyE']);
+// 窗口重新聚焦或系统重定位光标时，指针锁定可能报告一次异常的大位移。丢弃此类事件。
 // Pointer-lock movement occasionally reports a single huge jump (window refocus, OS cursor warp). Drop such events.
 export const MAX_LOOK_EVENT_PX = 400;
 
@@ -49,6 +50,8 @@ export function createInputBuffer() {
         lookDeltaX, lookDeltaY, firePressed, reloadPressed, interactPressed, aimHeld,
         sprintHeld: keys.has('ShiftLeft') || keys.has('ShiftRight'),
       });
+// 每次采样消耗鼠标增量和单次按下状态，持续按住的状态保留给下一步。
+// Each sample consumes mouse deltas and press edges. Held state carries into the next tick.
       lookDeltaX = lookDeltaY = 0;
       firePressed = reloadPressed = interactPressed = false;
       return snapshot;
@@ -62,6 +65,7 @@ export function bindInput(surface: HTMLElement, onLockChange: (locked: boolean) 
 
   document.addEventListener('pointerlockchange', () => {
     const active = locked();
+    // 指针锁定生效后，输入可能早于锁定状态变更事件到达。
     // Input can arrive after the lock becomes active and before its change event.
     if (!active) buffer.clear();
     onLockChange(active);

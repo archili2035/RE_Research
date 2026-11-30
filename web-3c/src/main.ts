@@ -26,6 +26,7 @@ interface FrameSample {
   triangles: number;
 }
 
+// 浏览器基准测试会在入口模块加载前安装接收器。
 // Browser benchmarks install a receiver before the entry module loads.
 const receiveFrame = (window as Window & { __web3cFrameSample?: (sample: FrameSample) => void }).__web3cFrameSample;
 
@@ -70,11 +71,13 @@ async function boot() {
   document.querySelector('#scene-heading')!.textContent = playfield.heading ?? playfield.name;
   document.querySelector('.route')!.textContent = playfield.route;
   const baseLevel = await playfield.load();
+  // ?spawn=x,y,z,yawDeg 可指定玩家位置与偏航角，用于和参考视频对比镜头。
   // ?spawn=x,y,z,yawDeg places the player for camera comparisons against reference footage.
   const spawnParam = url.searchParams.get('spawn')?.split(',').map(Number);
   const level = playfield !== defaultPlayfield && spawnParam?.length === 4 && spawnParam.every(Number.isFinite)
     ? { ...baseLevel, spawn: { position: { x: spawnParam[0], y: spawnParam[1], z: spawnParam[2] }, yawRad: spawnParam[3] * Math.PI / 180 } }
     : baseLevel;
+  // ?camera=source 选用 camera-source.json 中的源镜头配置，取代 v4 的视频拟合配置。
   // ?camera=source selects the source camera profile (camera-source.json) instead of the v4 video fit.
   const feel = url.searchParams.get('camera') === 'source'
     ? { ...defaultFeel, camera: { ...defaultFeel.camera, cameraProfile: { ...defaultFeel.camera.cameraProfile, value: 1, source: 'URL ?camera=source' } } }
@@ -118,6 +121,7 @@ async function boot() {
   });
   enter.addEventListener('click', async () => {
     try {
+      // 使用未经系统鼠标加速处理的原始位移，让 lookRadPerPx 在不同机器上采用相同的换算。
       // Raw mouse deltas without OS acceleration, so lookRadPerPx means the same on every machine.
       await (viewport.requestPointerLock as (options?: { unadjustedMovement?: boolean }) => Promise<void>)({ unadjustedMovement: true })
         .catch(() => viewport.requestPointerLock());

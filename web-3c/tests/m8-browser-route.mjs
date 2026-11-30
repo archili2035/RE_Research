@@ -22,6 +22,7 @@ export async function readFixedRoute() {
   return fixed;
 }
 
+// 复用可玩页面的输入处理器。每段输入在一个固定模拟步发布后注入，避免帧抖动改变输入所在的模拟步。
 // Drive the same control handlers as the playable page, supplying each stage after
 // a published fixed step so frame jitter cannot change the input tick.
 function observe({ mode, route, maxLook, profile }) {
@@ -39,6 +40,7 @@ function observe({ mode, route, maxLook, profile }) {
       if (m.done) m.measurementsDone = true;
     };
   }
+  // 可见窗口也会收到真实鼠标输入，包括指针锁定时系统调整光标产生的位移。将这些输入与脚本模拟步隔离。
   // A visible window also receives physical mouse input, including cursor
   // adjustment on pointer-lock acquisition. Keep the scripted ticks isolated.
   for (const type of ['mousemove', 'mousedown', 'mouseup', 'keydown', 'keyup']) {

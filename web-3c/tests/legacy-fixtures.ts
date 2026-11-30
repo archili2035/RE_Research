@@ -1,3 +1,4 @@
+// M0 预览夹具和 v4 回归参数原先位于 src/preview-scene.ts、preview-stages.ts 和 preview-input.ts。现仅供按这些阶段和速度设计的 M0–M6 机制测试使用。
 // M0 preview fixtures and the v4 regression feel (formerly src/preview-scene.ts, preview-stages.ts, preview-input.ts).
 // Kept for the M0–M6 mechanics tests, which were laid out against these stages and speeds. Not part of the app.
 import * as THREE from 'three';
@@ -20,7 +21,7 @@ export async function createPreviewScene() {
   }));
   const result = await createBoxScene(boxes, boxes.map(({ id, position, size, yawRad }) => ({
     id, center: position, size, yawRad,
-  })), false); // Preserve the M7 v1 route's collision settings.
+  })), false); // 保持 M7 v1 路线的碰撞配置。 / Preserve the M7 v1 route's collision settings.
   const grid = new THREE.GridHelper(20, 20, 0x8ea5aa, 0x62787f);
   grid.position.set(0, 0.003, -3.5);
   result.scene.add(grid);
@@ -40,6 +41,8 @@ export { CHARACTER_BODY as PREVIEW_BODY } from '../src/movement.ts';
 const previewSpawn = { position: { x: 0, y: 0.025, z: 3 }, yawRad: 0 };
 
 /**
+ * M0–M6 机制测试的固定步数按 FeelConfig v4 移动速度设计，因此保留该配置。缺少 turnSpeedRadPerS 时，角色朝向与镜头偏航一致，复现 v4。应用默认使用源动画的根节点速度（v5）。
+ *
  * FeelConfig v4 movement, kept for the M0–M6 mechanics tests whose fixed step counts were laid out at these speeds.
  * Without turnSpeedRadPerS the heading stays on the camera yaw, as in v4. The shipped defaults use the source root speeds (v5).
  */
@@ -48,7 +51,11 @@ export const LEGACY_MOVEMENT: FeelConfig['movement'] = {
   sprintSpeedMps: { value: 4.3, source: 'FeelConfig v4', evidence: 'tuned', conditions: 'M0–M6 回归路线的原奔跑速度' },
   aimSpeedMps: { value: 1.55, source: 'FeelConfig v4', evidence: 'tuned', conditions: 'M0–M6 回归路线的原瞄准移速' },
 };
-/** v4 movement plus no aim sway or shot shake, for tests that assert exact mouse-to-view integration. */
+/**
+ * 保留 v4 移动，关闭瞄准晃动和开火震动，供精确验证鼠标输入如何累加到镜头的测试使用。
+ *
+ * v4 movement plus no aim sway or shot shake, for tests that assert exact mouse-to-view integration.
+ */
 export const withLegacyMovement = (feel: FeelConfig): FeelConfig => {
   const { aimSwayDeg: _sway, shotShakeM: _shake, ...camera } = feel.camera;
   void _sway; void _shake;
@@ -83,7 +90,7 @@ export function createPreviewStages(feel: FeelConfig, spawn: LevelDefinition['sp
     action: { id: 'preview-player', phase: 'ready', aiming: false, magazine: magazineCapacity, reserve: feel.actions.initialReserve.value },
   };
 
-  const movePreview = createMovement(withLegacyMovement(feel), () => -0.08); // M7 v1 replays use the M0 ground probe.
+  const movePreview = createMovement(withLegacyMovement(feel), () => -0.08); // M7 v1 回放使用 M0 地面探测。 / M7 v1 replays use the M0 ground probe.
 
   function requests(input: InputSnapshot, previous: ActionState): ActionId[] {
     const actions: ActionId[] = [];

@@ -20,7 +20,11 @@ type Motion = Readonly<{
 
 export interface LeonAssets {
   readonly MOTION_DATA: Readonly<{ clips: readonly Motion[] }>;
-  /** Optional local-only clips exported by scripts/web-3c/Leon3CExport (bank 100 extras and bank 200 Handgun00M). */
+  /**
+   * 由 scripts/web-3c/Leon3CExport 导出的可选本地剪辑，包含 bank 100 补充剪辑和 bank 200 Handgun00M。
+   *
+   * Optional local-only clips exported by scripts/web-3c/Leon3CExport (bank 100 extras and bank 200 Handgun00M).
+   */
   readonly MOTION_EXTRA_DATA?: Readonly<{ clips: readonly Motion[] }>;
   readonly MODEL_DATA: unknown;
   readonly MASK_DATA: readonly Readonly<{ ID: number; Joints: readonly Readonly<{ Name: string; Weight: number }>[] }>[];
@@ -43,9 +47,15 @@ export interface LeonAssets {
 }
 
 export interface LeonViewOptions {
-  /** Distribute the committed camera pitch (and the yaw lag) over the spine while the gun is raised. */
+  /**
+   * 举枪时，将模拟已确定的镜头俯仰和偏航滞后量分配到脊柱关节。
+   *
+   * Distribute the committed camera pitch (and the yaw lag) over the spine while the gun is raised.
+   */
   readonly upperBodyPitch?: boolean;
   /**
+   * FeelConfig v6 的原始动画层包含持枪起步、停步和原地转身、带转向的举枪、1040 HoldStartShoot、161 Hold_End、换弹时的 2100/1200 躯干叠加层，以及 wp0100 武器剪辑。原始姿势的回归测试会禁用这些层，以对照早期的动画层组合。
+   *
    * FeelConfig v6 source layers: carry starts, stops and in-place turns, angled raises, 1040 HoldStartShoot,
    * 161 Hold_End, the 2100/1200 torso additive during reload and the wp0100 weapon clips. Source-pose
    * regression tests turn them off to compare against the earlier layer stack.
@@ -55,7 +65,11 @@ export interface LeonViewOptions {
 
 type ClipIndex = Readonly<{ duration: number; tracks: Map<string, Motion['tracks'][number]> }>;
 
-/** Cumulative horizontal root travel by key time, for distance-matched playback of start and stop clips. */
+/**
+ * 按关键帧时间记录累积的根节点水平位移，用于按移动距离播放起步和停步剪辑。
+ *
+ * Cumulative horizontal root travel by key time, for distance-matched playback of start and stop clips.
+ */
 function rootCurve(motion: Motion, measure: 'distance' | 'yaw') {
   const rootIndex = motion.bones.findIndex(({ name }) => name === 'root');
   const track = motion.tracks.find(({ bone }) => bone === rootIndex);
@@ -75,7 +89,11 @@ function rootCurve(motion: Motion, measure: 'distance' | 'yaw') {
   return { times: [...channel.times], values };
 }
 
-/** Time at which the cumulative curve first reaches a value (linear between keys). */
+/**
+ * 求累积曲线首次达到指定值的时刻，关键帧之间使用线性插值。
+ *
+ * Time at which the cumulative curve first reaches a value (linear between keys).
+ */
 function timeAt(curve: ReturnType<typeof rootCurve>, value: number) {
   const { times, values } = curve;
   if (value <= 0) return 0;
@@ -111,6 +129,7 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
   const walkSources = LEON_WALK.map(({ id }) => find(id));
   const walkClips = walkSources.map(index);
   const walk = walkClips[0];
+  // 持枪移动与待机（Handgun00M）仅随本地附加剪辑提供。
   // Carry-gun locomotion (Handgun00M) and idle, available only with the local extra clips.
   const moveSources = LEON_MOVE_WALK.map(({ id }) => findExtra(200, id));
   const runSource = findExtra(200, LEON_MOVE_RUN.id);
@@ -119,6 +138,7 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
     walk: (moveSources as Motion[]).map(index), run: index(runSource), idle: index(idleSource),
   } : undefined;
   const carryClips = new Set(carry ? [...carry.walk, carry.run] : []);
+  // v6 原始动画层。缺少某层对应剪辑时，该层回退到早期行为。
   // v6 source layers. Each falls back to the earlier behaviour when its clips are missing.
   const extra = (bank: number, id: number) => {
     const motion = v6 ? findExtra(bank, id) ?? (bank === 100 ? MOTION_DATA.clips.find((c) => c.bank === 100 && c.id === id) : undefined) : undefined;
@@ -151,6 +171,7 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
   };
   const holdMask = mask(4);
   const reloadMask = mask(2);
+  // 遮罩 11 给髋部 0.3 的权重，脊柱、颈部和头部各 0.5，用于换弹时的 PreAdd 躯干层。
   // Mask 11: Hip 0.3, spine, neck and head 0.5 — the PreAdd torso layer used with the reload.
   const torsoAddMask = MASK_DATA.some((value) => value.ID === 11) ? mask(11) : new Map<string, number>();
   const hipSource = walkSources[0].bones.find(({ name }) => name === 'Hip');
@@ -165,8 +186,9 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
   const rig = LeonSkinning.create(THREE, MODEL_DATA);
   const root = new THREE.Group();
   root.name = 'avatar-leon';
-  rig.group.rotation.y = Math.PI; // Source motion faces +Z, the game faces -Z at yaw zero.
+  rig.group.rotation.y = Math.PI; // 原始动画朝 +Z，游戏中零偏航朝 −Z。 / Source motion faces +Z, the game faces -Z at yaw zero.
   root.add(rig.group);
+  // R_Wep 是动画辅助节点，LOD2 的蒙皮关节列表中没有保留此节点。
   // R_Wep is an animation helper and does not survive in the LOD2 skin joint lists.
   const sourceSocket = holdSource.bones.find(({ name }) => name === 'R_Wep');
   const socketParent = sourceSocket && holdSource.bones[sourceSocket.parent];
@@ -196,12 +218,13 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
 
   const movingSamples = ({ cycles, carryCycles, weights, hold: holdShare, run: runShare }:
     Pick<WalkPose, 'cycles' | 'carryCycles' | 'weights' | 'hold' | 'run'>) => {
+    // 缺少持枪移动组时，各方向沿用瞄准侧移循环。
     // Without the carry-gun set, every direction uses the aimed strafe loops as before.
     const holdWeight = carry ? holdShare : 1;
     const clips = walkClips.flatMap((clip, i) => weights[i] * holdWeight > 0 ?
       [{ clip, time: leonWalkTime(cycles, i, clip.duration), weight: weights[i] * holdWeight }] : []);
     if (carry && holdWeight < 1) {
-      const phase = carryCycles % 1; // The four 72-frame walk loops and the run loop share a normalized phase.
+      const phase = carryCycles % 1; // 四个 72 帧行走循环与跑步循环共用同一个归一化相位。 / The four 72-frame walk loops and the run loop share a normalized phase.
       carry.walk.forEach((clip, i) => {
         const weight = weights[i] * (1 - holdWeight) * (1 - runShare);
         if (weight > 0) clips.push({ clip, time: phase * clip.duration, weight });
@@ -221,6 +244,7 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
     }
     return stride;
   };
+  // 站立基础姿势取剪辑 140 的首帧（低戒备姿态），放低武器时平滑切换到 Handgun00M 待机。
   // Standing base: the low-ready first frame of 140, crossfaded to the Handgun00M idle while the gun is down.
   const rest = { idleShare: 0, idleTimeS: 0 };
   const restPose = (bone: BonePose) => {
@@ -234,6 +258,7 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
     return weight === 1 ? stride : blend(restPose(bone), stride, weight);
   };
 
+  // UpperRotateStateUserData 的 PostureParam “Stand” 为腰 0.5、腹 0.5、胸 1，将权重归一化后分配给三个脊柱关节。
   // UpperRotateStateUserData PostureParam "Stand": waist 0.5, stomach 0.5, chest 1, normalized to the three spine joints.
   const PITCH_SHARE = new Map([['Spine_0', 0.25], ['Spine_1', 0.25], ['Spine_2', 0.5]]);
   const sourceBone = (name: string): BonePose => {
@@ -243,8 +268,9 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
   };
   const torsoChain = ['Hip', 'Spine_0', 'Spine_1'].map(sourceBone);
   const rootRotation = new THREE.Quaternion().fromArray(holdSource.bones[0].rotation);
-  const pitchAxis = new THREE.Vector3(1, 0, 0); // Source model faces +Z, so a positive pitch turns about -X.
+  const pitchAxis = new THREE.Vector3(1, 0, 0); // 原始模型朝向 +Z，因此正俯仰绕 −X 轴旋转。 / Source model faces +Z, so a positive pitch turns about -X.
 
+  // 只在静止时校准一次，避免动画中的脚趾和服装包围盒变化带动整个角色。
   // Calibrate once at rest. Animated toe and clothing bounds must not move the whole actor.
   rig.update((bone) => bone.name !== 'root' && raise.tracks.has(bone.name) ? sample(raise, 0, bone) : undefined);
   if (rig.stats.bounds) rig.group.position.y = -rig.stats.bounds.min[1];
@@ -274,6 +300,7 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
     const holdShare = carry ? gait.hold : 1;
     const moveShare = carry ? walkWeight * (1 - gait.hold) : 0;
     const upperWalkWeight = walkWeight * holdShare * THREE.MathUtils.smoothstep(gait.weights[0], 0.85, 1);
+    // 保留上半身随步态的摆动，同时将协同运动的骨骼链向持枪姿势靠拢。
     // Keep the stride in the upper body while biasing the coordinated chain toward the hold.
     const aimedWalkWeight = 0.38 * walkWeight * THREE.MathUtils.smoothstep(pose.lift, 0.65, 1);
     const walkingTime = leonWalkTime(gait.cycles, 0, walk.duration);
@@ -294,6 +321,7 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
       });
       return value!;
     };
+    // 以持枪移动为基础层时，平滑引入瞄准层，避免举枪时从低持枪姿势突变。
     // With a carry-gun base, ease the aim layer in so raising does not snap from the low carry pose.
     const aimWeight = pose.lift > 0 ? (1 - upperWalkWeight * (1 - THREE.MathUtils.smoothstep(pose.lift, 0.4, 1))) *
       (carry ? THREE.MathUtils.smoothstep(pose.lift, 0, 0.35) : 1) : 0;
@@ -353,6 +381,7 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
     const fireRotation = new THREE.Quaternion();
     const fireDelta = new THREE.Quaternion();
 
+    // 持枪起步、停步和原地转身使用瞄准层之下的全身剪辑。角色由 Rapier 移动，因此忽略根运动。
     // Carry start, stop and in-place turn: full-body clips under the aim layers, root ignored (Rapier moves the body).
     const carryShare = 1 - holdShare;
     const overlays: { clip: ClipIndex; time: number; weight: number }[] = [];
@@ -382,6 +411,7 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
       const weight = Math.min(1, turnState.elapsedS / 0.15) * (1 - THREE.MathUtils.smoothstep(time, turnItem.duration - 0.6, turnItem.duration));
       overlays.push({ clip: turnItem, time, weight });
     }
+    // 放低武器时，161 Hold_End 替代倒放的举枪动作，最后落到持枪站姿。
     // 161 Hold_End replaces the reversed raise while lowering and settles into the carry stance.
     const lowerWeight = holdEnd && pose.lowerS >= 0 && pose.clip !== 'raise' && pose.lowerS < holdEnd.duration
       ? 1 - THREE.MathUtils.smoothstep(pose.lowerS, holdEnd.duration - 0.6, holdEnd.duration) : 0;
@@ -418,6 +448,7 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
       if (plantedRotation) value = { ...value, rotation: plantedRotation };
       const actionTrack = actionJointWeight > 0 && action?.tracks.get(bone.name);
       if (actionTrack && action === fire) {
+        // 将 1100 的差量叠加到本帧采样的基础姿势上。
         // Compose the 1100 delta over the base pose sampled for this frame.
         const offset = MotionMath.sample(actionTrack.position, actionTimeS, [0, 0, 0]);
         const delta = MotionMath.sample(actionTrack.rotation, actionTimeS, [0, 0, 0, 1], true);
@@ -431,6 +462,7 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
       const torsoWeight = torsoAdd ? actionWeight * (torsoAddMask.get(bone.name) ?? 0) : 0;
       const addTrack = torsoWeight > 0 && torsoAdd!.tracks.get(bone.name);
       if (addTrack) {
+        // 2100/1200 是真正的叠加剪辑（第 0 帧为单位旋转），将局部旋转差量应用于当前姿势。
         // 2100/1200 is a true additive (identity at frame 0): local rotation delta on the current pose.
         const delta = MotionMath.sample(addTrack.rotation, actionTimeS, [0, 0, 0, 1], true);
         const target = { ...value, rotation: fireRotation.fromArray(value.rotation).multiply(fireDelta.fromArray(delta)).normalize().toArray() };
@@ -438,6 +470,7 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
       }
       return value;
     };
+    // 举枪时上半身跟随镜头俯仰，并把旋转分配到脊柱关节。
     // Upper body follows the camera pitch while the gun is raised, distributed over the spine.
     const liftShare = THREE.MathUtils.smoothstep(pose.lift, 0, 1);
     const pitchWeight = followPitch ? liftShare * aimMotion.pitchRad : 0;
@@ -460,10 +493,12 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
           parentWorld.multiply(new THREE.Quaternion().fromArray((finalPose(link) ?? link).rotation));
           yawSoFar += yawWeight * (PITCH_SHARE.get(link.name) ?? 0);
         }
+        // 先让偏航滞后量绕模型的向上轴旋转（左转为正），再绕已被累计偏航旋转过的右轴做俯仰旋转。
         // Yaw lag about model up (positive = left), then pitch about the right axis twisted by the yaw so far.
         yawTurn.setFromAxisAngle(up, yawWeight * share);
         twistedAxis.copy(pitchAxis).applyAxisAngle(up, yawSoFar + yawWeight * share);
         pitchTurn.setFromAxisAngle(twistedAxis, -pitchWeight * share).multiply(yawTurn);
+        // local' = parent⁻¹ · turn · parent · local，对应绕模型空间中的右轴旋转。
         // local' = parent⁻¹ · turn · parent · local, a rotation about the model-space right axis.
         pitchedRotation.copy(parentWorld).invert().multiply(pitchTurn).multiply(parentWorld)
           .multiply(new THREE.Quaternion().fromArray(value.rotation)).normalize();

@@ -11,6 +11,7 @@ import { withLegacyMovement } from './legacy-fixtures.ts';
 import { createSimulation } from '../src/simulation.ts';
 
 const greybox = greyboxJson as LevelDefinition;
+// 碰撞用例按 v4 速度设计。未设置 turnSpeedRadPerS 时，角色即时转向。
 // Collision cases are laid out at the v4 speeds; the heading turns instantly without turnSpeedRadPerS.
 const feel = withLegacyMovement(feelJson as FeelConfig);
 const empty = createInputBuffer().sample(0);

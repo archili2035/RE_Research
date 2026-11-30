@@ -1,3 +1,4 @@
+// 右手坐标系，长度单位为米，+Y 向上，偏航为零时朝向 −Z，正偏航向左转。正俯仰向上看，模拟时间以秒计，角度以弧度计。
 // Right-handed world: metres, +Y up, yaw zero faces -Z, positive yaw turns left.
 // Positive pitch looks up. Simulation time is in seconds and angles are in radians.
 export const STEP_S = 1 / 60;
@@ -8,9 +9,9 @@ export type ViewAngles = Readonly<{ yawRad: number; pitchRad: number }>;
 
 export interface InputSnapshot {
   readonly tick: number;
-  readonly moveX: number; // -1 left, +1 right
-  readonly moveY: number; // -1 backward, +1 forward
-  readonly lookDeltaX: number; // Raw signed mouse movement in pixels
+  readonly moveX: number; // −1 向左，+1 向右 / -1 left, +1 right
+  readonly moveY: number; // −1 向后，+1 向前 / -1 backward, +1 forward
+  readonly lookDeltaX: number; // 原始带符号鼠标位移，单位为像素 / Raw signed mouse movement in pixels
   readonly lookDeltaY: number;
   readonly sprintHeld: boolean;
   readonly aimHeld: boolean;
@@ -20,7 +21,7 @@ export interface InputSnapshot {
 }
 
 export interface CharacterState {
-  readonly position: Vec3; // Feet position
+  readonly position: Vec3; // 角色脚底位置 / Feet position
   readonly yawRad: number;
   readonly velocity: Vec3;
   readonly grounded: boolean;
@@ -45,23 +46,23 @@ export type GameEventPayload =
 
 export type GameEvent = Readonly<{
   tick: number;
-  order: number; // Zero-based within a tick
-  timeS: number; // tick * STEP_S, the end of this step
-  subjectId: string; // ActionState.id, or a LevelDefinition object ID
+  order: number; // 同一模拟步内从零开始编号 / Zero-based within a tick
+  timeS: number; // tick * STEP_S，表示本模拟步结束时刻 / tick * STEP_S, the end of this step
+  subjectId: string; // ActionState.id 或 LevelDefinition 中的对象 ID / ActionState.id, or a LevelDefinition object ID
 }> & GameEventPayload;
 
 export interface CameraPose extends ViewAngles {
   readonly position: Vec3;
   readonly verticalFovRad: number;
   readonly obstructed: boolean;
-  readonly nearClipM?: number; // Source camera profile: near clip with wall avoidance.
+  readonly nearClipM?: number; // 源镜头配置使用的近裁剪距离，包含避墙修正。 / Source camera profile: near clip with wall avoidance.
 }
 
 export interface SceneHit {
   readonly colliderId: string;
   readonly distanceM: number;
-  readonly point: Vec3; // Ray hit point, or sphere centre at impact
-  readonly normal: Vec3; // Outward world-space collider normal
+  readonly point: Vec3; // 射线命中点，或球体扫掠碰撞时的球心 / Ray hit point, or sphere centre at impact
+  readonly normal: Vec3; // 世界坐标系中碰撞体朝外的法线 / Outward world-space collider normal
 }
 
 export interface SceneQueries {

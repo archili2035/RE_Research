@@ -3,46 +3,191 @@ re={on_frame=function(f) callbacks.frame=f end,on_draw_ui=function(f) callbacks.
     on_script_reset=function(f) callbacks.reset=f end}
 json={load_file=function(p) return stored[p] end,
     dump_file=function(p,v) if fail then return false end stored[p]=v return true end}
-local function obj(name, methods)
-    local td={get_full_name=function() return name end,get_parent_type=function() return nil end}
-    function td:get_method(n)
-        local fn=methods[n]; if not fn then return nil end
-        return {is_static=function() return false end,
-            get_num_params=function() return (n=='getLayer' or n=='getComponent(System.Type)') and 1 or 0 end,
-            call=function(_,self,...) return fn(...) end}
+
+local arity = {getLayer=1, ['getComponent(System.Type)']=1}
+local function obj(name, methods, address, parent)
+    local td = {get_full_name=function() return name end, get_parent_type=function() return parent end}
+    local declared = {}
+    for name, fn in pairs(methods) do
+        declared[name] = {
+            get_name=function() return name end,
+            get_num_params=function() return arity[name] or 0 end,
+            is_static=function() return false end,
+            call=function(_, self, ...) return fn(...) end,
+        }
     end
-    function td:get_methods() return {} end
-    return {get_type_definition=function() return td end}
+    function td:get_method(name)
+        return declared[name] or (parent and parent:get_method(name))
+    end
+    function td:get_methods()
+        local list = {}
+        for _, method in pairs(declared) do list[#list + 1] = method end
+        return list
+    end
+    return {get_type_definition=function() return td end, get_address=function() return address end}
 end
-local manager=nil
-sdk={get_managed_singleton=function() return manager end,typeof=function(n) return n end}
+local function has_method(inventory, name)
+    for _, method in ipairs(inventory.methods) do
+        if method.name == name then return true end
+    end
+    return false
+end
+local function disabled()
+    error('unsupported read')
+end
+
+local manager, primary
+sdk={get_managed_singleton=function() return manager end,typeof=function(n) return n end,
+    get_primary_camera=function() return primary end}
 local C=dofile('runtime/re9_3c_collector.lua')
-assert(C.start()); C.sample()
-assert(C.frames[1].status=='player_unavailable')
-assert(C.frames[1].layer_count==nil)
+local function latest()
+    callbacks.frame()
+    return C.frames[#C.frames]
+end
+
+assert(C.start())
+local missing = latest()
+assert(missing.sample_index == 1 and type(missing.unix_seconds) == 'number')
+assert(missing.status == 'player_unavailable')
+assert(missing.layer_count_status == 'motion_unavailable' and missing.layer_limit == 16)
+assert(missing.layer_count == nil and missing.layer_truncated == nil and #missing.layers == 0)
+assert(missing.camera.status == 'unavailable' and missing.game_delta == nil)
 assert(C.save())
-local layer=obj('via.motion.Layer',{get_MotionID=function() return 1200 end,
-    get_MotionBankID=function() return 100 end,get_Frame=function() return 0 end,
-    get_Weight=function() error('unsupported getter') end})
-local motion=obj('via.motion.Motion',{get_LayerCount=function() return 200 end,getLayer=function() return layer end})
-local transform=obj('via.Transform',{get_Position=function() return {x=1,y=2,z=3} end})
-local go=obj('via.GameObject',{['getComponent(System.Type)']=function() return motion end,get_Transform=function() return transform end})
-local updater=obj('app.Cp_A000Updater',{get_GameObject=function() return go end})
-local context=obj('app.PlayerContext',{get_Updater=function() return updater end})
-manager=obj('app.CharacterManager',{get_PlayerContextFast=function() return context end})
-assert(C.start()); C.sample()
-assert(C.frames[1].character_hint=='Leon_candidate')
-assert(C.frames[1].position.y==2 and #C.frames[1].layers==16)
-assert(C.frames[1].layers[1].get_Frame==0)
-assert(C.frames[1].layers[1].get_Weight==nil)
-local first=C.session_path
-fail=true; assert(not C.save()); assert(C.pending and #C.frames==1)
+
+local base = obj('via.motion.TreeLayer', {
+    get_MotionBankID=function() return 10 end, get_MotionID=function() return 140 end,
+    get_Frame=function() return 0 end, get_EndFrame=function() return 222 end,
+    get_Speed=function() return 1 end, get_BlendRate=function() return 0 end,
+})
+local overlay = obj('via.motion.TreeLayer', {
+    get_MotionBankID=function() return 100 end, get_MotionID=function() return 1200 end,
+    get_Frame=function() return 12.5 end, get_EndFrame=disabled,
+    get_Speed=function() return math.huge end, get_BlendRate=disabled,
+})
+local count, indices = 3, {}
+local function get_layer(index)
+    indices[#indices + 1] = index
+    if index == 0 then return base end
+    if index == 1 then return disabled() end
+    if index == 2 then return overlay end
+end
+local motion = obj('via.motion.Motion', {getLayerCount=function() return count end,getLayer=get_layer})
+local player_transform = obj('via.Transform',{get_Position=function() return {x=1,y=2,z=3} end})
+local go = obj('via.GameObject',{
+    ['getComponent(System.Type)']=function() return motion end,
+    get_Transform=function() return player_transform end,
+})
+local cam_pos, cam_rot, fov = {x=0,y=4,z=6}, {x=0,y=0.5,z=0,w=0.866}, 58
+local camera_transform = obj('via.Transform', {
+    get_Position=function() return cam_pos end, get_Rotation=function() return cam_rot end,
+})
+local camera_go = obj('via.GameObject', {get_Transform=function() return camera_transform end})
+local camera = obj('via.Camera', {get_GameObject=function() return camera_go end,
+    get_Fov=disabled, get_FOV=function() return fov end}, 120)
+primary = obj('via.Camera', {}, 120)
+local controller_root = obj('app.CameraControllerRoot', {get_Camera=function() return camera end})
+local controller = obj('app.PlayerTPSCameraController', {}, nil, controller_root:get_type_definition())
+local delta = 0.016
+local updater = obj('app.Cp_A000Updater', {
+    get_GameObject=function() return go end, getPlayerCameraController=function() return controller end,
+    get_DeltaSecond=function() return delta end,
+})
+local context = obj('app.PlayerContext', {get_Updater=function() return updater end})
+manager = obj('app.CharacterManager', {get_PlayerContextFast=function() return context end})
+
+local probe = C.probe()
+assert(probe.version == '0.2.0' and probe.schema == 're9-3c-probe/1')
+assert(probe.layer_count == 3 and #probe.layers == 3 and probe.layers[2].status == 'unavailable')
+assert(probe.layers[3].type == 'via.motion.TreeLayer')
+assert(has_method(probe.objects.layer0, 'get_BlendRate'))
+assert(probe.objects.camera.type == 'app.PlayerTPSCameraController' and has_method(probe.objects.camera, 'get_Camera'))
+assert(probe.objects.camera_object.type == 'via.Camera' and has_method(probe.objects.camera_object, 'get_FOV'))
+assert(probe.objects.camera_transform.type == 'via.Transform')
+assert(probe.camera.fov == 58 and probe.camera.primary_match == true and probe.game_delta == delta)
+assert(probe.timing.game_delta.validation == 'unverified')
+assert(stored[C.path] == probe)
+
+indices = {}
+assert(C.start())
+local sample = latest()
+assert(sample.character_hint == 'Leon_candidate' and sample.position.y == 2)
+assert(sample.layer_count == 3 and sample.layer_count_status == 'read' and sample.layer_truncated == false)
+assert(table.concat(indices, ',') == '0,1,2')
+assert(sample.layers[1].index == 0 and sample.layers[1].status == 'found')
+assert(sample.layers[1].get_MotionBankID == 10 and sample.layers[1].get_MotionID == 140)
+assert(sample.layers[1].get_Frame == 0 and sample.layers[1].get_EndFrame == 222 and sample.layers[1].get_Speed == 1)
+assert(sample.layers[1].get_BlendRate == 0 and sample.layers[1].get_Weight == nil)
+assert(sample.layers[1].direction_weights == nil)
+assert(sample.layers[2].index == 1 and sample.layers[2].status == 'unavailable')
+assert(sample.layers[2].get_MotionID == nil)
+assert(sample.layers[3].index == 2 and sample.layers[3].get_MotionID == 1200 and sample.layers[3].get_Frame == 12.5)
+assert(sample.layers[3].get_EndFrame == nil and sample.layers[3].get_Speed == nil and sample.layers[3].get_BlendRate == nil)
+assert(sample.camera_type == 'app.PlayerTPSCameraController' and sample.camera.object_type == 'via.Camera')
+assert(sample.camera.status == 'read' and sample.camera.position.x == 0 and sample.camera.position.y == 4)
+assert(sample.camera.rotation.y == 0.5 and sample.camera.rotation.w == 0.866)
+assert(sample.camera.fov == 58 and sample.camera.fov_getter == 'get_FOV' and sample.camera.primary_match == true)
+assert(sample.game_delta == delta)
+
+count, indices = 0, {}
+cam_pos, cam_rot, fov = {x=5,y=4,z=6}, {x=0,y=0,z=0}, 46
+delta, primary = 0, obj('via.Camera', {}, 121)
+local empty = latest()
+assert(empty.layer_count == 0 and empty.layer_count_status == 'read' and empty.layer_truncated == false)
+assert(#empty.layers == 0 and #indices == 0)
+assert(empty.camera.status == 'partial' and empty.camera.position.x == 5 and empty.camera.rotation == nil)
+assert(empty.camera.fov == 46 and empty.camera.primary_match == false and empty.game_delta == 0)
+assert(sample.camera.position.x == 0 and sample.camera.fov == 58)
+
+count, indices = 200, {}
+cam_pos, cam_rot, fov, delta = nil, {x=0,y=0,z=0,w=0/0}, nil, -1
+primary = nil
+local capped = latest()
+assert(capped.layer_count == 200 and capped.layer_limit == 16 and capped.layer_truncated == true)
+assert(#capped.layers == 16 and #indices == 16 and indices[16] == 15)
+assert(capped.layers[16].index == 15 and capped.layers[16].status == 'unavailable')
+assert(capped.camera.status == 'values_unavailable' and capped.camera.object_type == 'via.Camera')
+assert(capped.camera.fov == nil and capped.camera.fov_getter == nil and capped.camera.primary_match == nil)
+assert(capped.game_delta == nil)
+
+local function assert_fallback()
+    indices = {}
+    local fallback = latest()
+    assert(fallback.layer_count == nil and fallback.layer_truncated == nil and fallback.layer_limit == 16)
+    assert(fallback.layer_count_status == 'read_failed' and #fallback.layers == 1)
+    assert(#indices == 1 and indices[1] == 0 and fallback.layers[1].get_MotionID == 140)
+end
+for _, invalid in ipairs({-1, 1.5, math.huge, 0/0, '3', false}) do
+    count = invalid
+    assert_fallback()
+end
+motion = obj('via.motion.Motion',{getLayer=get_layer})
+assert_fallback()
+motion = obj('via.motion.Motion',{getLayerCount=disabled,getLayer=get_layer})
+assert_fallback()
+motion = nil
+camera = nil
+primary = obj('via.Camera', {}, 121)
+local unavailable = latest()
+assert(unavailable.layer_count_status == 'motion_unavailable' and #unavailable.layers == 0)
+assert(unavailable.camera_type == 'app.PlayerTPSCameraController' and unavailable.camera.status == 'unavailable')
+
+local first, n = C.session_path, #C.frames
+fail=true; assert(not C.save()); assert(C.pending and #C.frames == n)
 assert(not C.start())
 fail=false; assert(C.save()); assert(not C.pending)
-C.limit=2; assert(C.start()); assert(C.session_path~=first)
-C.sample(); manager=nil; C.sample()
-assert(not C.active and not C.pending and #C.frames==2)
-assert(C.frames[2].status=='player_unavailable')
-local p=C.probe(); assert(p.objects.updater.type=='unavailable')
-assert(C.start()); C.sample(); callbacks.reset(); assert(not C.active)
-print('PASS: missing player, bounded layers, zero vs missing, getter error, save retry, unique names, cap, reset')
+local capture = stored[first]
+assert(capture.schema == 're9-3c-capture/1' and capture.version == '0.2.0' and #capture.samples == n)
+assert(capture.timing.game_delta.source:find('get_DeltaSecond', 1, true))
+assert(capture.timing.game_delta.unit == 'seconds' and capture.timing.game_delta.validation == 'unverified')
+assert(capture.field_status.layer_blend ~= capture.field_status.direction_weights)
+
+C.limit=2; assert(C.start()); assert(C.session_path ~= first)
+latest(); manager=nil; latest()
+assert(not C.active and not C.pending and #C.frames == 2)
+assert(C.frames[2].status == 'player_unavailable')
+local missing_probe = C.probe()
+assert(missing_probe.objects.updater.type == 'unavailable')
+assert(missing_probe.objects.camera_object.type == 'unavailable')
+assert(missing_probe.layer_count_status == 'motion_unavailable' and #missing_probe.layers == 0)
+assert(C.start()); latest(); callbacks.reset(); assert(not C.active)
+print('PASS: observed layer API, multi-layer and missing fields, zero/cap/fallback, raw blend, camera, game delta, save retry, sample cap and reset')

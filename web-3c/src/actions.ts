@@ -17,12 +17,24 @@ export interface ActionPose {
   readonly gaitWeight: number;
   readonly walk: WalkPose;
   readonly aim: AimPose;
-  readonly clockS: number; // Simulation time, for idle loops in the character view.
-  /** Signed heading change requested when the current raise began (radians, positive = left). Picks 140/141/145/158/159. */
+  readonly clockS: number; // 模拟时间，用于角色视图中的待机循环。 / Simulation time, for idle loops in the character view.
+  /**
+   * 本次举枪开始时请求的带符号朝向变化量（弧度，左转为正），用于选择 140/141/145/158/159。
+   *
+   * Signed heading change requested when the current raise began (radians, positive = left). Picks 140/141/145/158/159.
+   */
   readonly raiseTurnRad: number;
-  /** True while the current fire came from the HoldStartShoot branch (fired before the raise finished). Uses 100/1040. */
+  /**
+   * 本次射击来自 HoldStartShoot 分支时为 true，即举枪完成前先开火。使用 100/1040。
+   *
+   * True while the current fire came from the HoldStartShoot branch (fired before the raise finished). Uses 100/1040.
+   */
   readonly holdStartShoot: boolean;
-  /** Seconds since the last lower began, or -1. Drives 100/161 Hold_End. */
+  /**
+   * 自上次放低武器开始后的秒数，无记录时为 −1。驱动 100/161 Hold_End。
+   *
+   * Seconds since the last lower began, or -1. Drives 100/161 Hold_End.
+   */
   readonly lowerS: number;
 }
 
@@ -31,37 +43,47 @@ export interface AimPose {
   readonly stationaryBlend: number;
   readonly turn: number;
   readonly turnTimeS: number;
-  readonly pitchRad: number; // Committed camera pitch, shared by the upper body while aiming.
-  readonly yawTwistRad: number; // Camera target minus heading while the body lags (aimed and stationary).
-  readonly turnSpeed: number; // WheelSpeed play-rate factor.
+  readonly pitchRad: number; // 模拟已确定的镜头俯仰角，瞄准时传给上半身。 / Committed camera pitch, shared by the upper body while aiming.
+  readonly yawTwistRad: number; // 角色静止瞄准且身体转向滞后时，镜头目标朝向与角色朝向之差。 / Camera target minus heading while the body lags (aimed and stationary).
+  readonly turnSpeed: number; // WheelSpeed 的播放倍率。 / WheelSpeed play-rate factor.
 }
 
 export interface WalkPose {
   readonly cycles: number;
   readonly blend: number;
   readonly weights: LeonWalkWeights;
-  readonly carryCycles: number; // Phase of the carry-gun walk and run loops (bank 200), advanced by their own stride.
-  readonly hold: number; // 1 for the aimed strafe set (bank 100), 0 for the carry-gun walk and run set (bank 200).
-  readonly run: number; // Run loop share inside the carry-gun set.
+  // 持枪行走和跑步循环（bank 200）的相位，各按对应步幅推进。
+  // Phase of the carry-gun walk and run loops (bank 200), advanced by their own stride.
+  readonly carryCycles: number;
+  readonly hold: number; // 1 表示瞄准侧移组（bank 100），0 表示持枪行走与跑步组（bank 200）。 / 1 for the aimed strafe set (bank 100), 0 for the carry-gun walk and run set (bank 200).
+  readonly run: number; // 跑步循环在持枪移动组中的权重。 / Run loop share inside the carry-gun set.
   readonly plants: readonly [FootPlant | null, FootPlant | null];
   readonly transition: LocoTransition | null;
   readonly turn: InPlaceTurn | null;
 }
 
-/** Carry-gun start or stop clip state. The view converts distance to clip time with the clip's root travel. */
+/**
+ * 持枪起步或停步动画的状态。视图按剪辑的根位移将距离换算成播放时间。
+ *
+ * Carry-gun start or stop clip state. The view converts distance to clip time with the clip's root travel.
+ */
 export interface LocoTransition {
   readonly kind: 'start' | 'stop';
-  readonly dir: 0 | 1 | 2 | 3; // forward, left, back, right relative to the heading
-  readonly leg: 0 | 1; // 0 left, 1 right
+  readonly dir: 0 | 1 | 2 | 3; // 相对角色朝向依次为前、左、后、右 / forward, left, back, right relative to the heading
+  readonly leg: 0 | 1; // 0 为左脚，1 为右脚 / 0 left, 1 right
   readonly distanceM: number;
-  readonly remainM: number; // stop: expected deceleration travel when the stop began
-  readonly stillS: number; // stop: seconds since the capsule came to rest
+  readonly remainM: number; // 停步开始时预计的减速滑行距离 / stop: expected deceleration travel when the stop began
+  readonly stillS: number; // 停步时胶囊体静止后的秒数 / stop: seconds since the capsule came to rest
   readonly elapsedS: number;
 }
 
-/** Carry-gun in-place turn (Handgun00M 310–315). The view maps progress to time with the clip's root yaw. */
+/**
+ * 持枪原地转身（Handgun00M 310–315）。视图按剪辑根节点的偏航角将转身进度换算成播放时间。
+ *
+ * Carry-gun in-place turn (Handgun00M 310–315). The view maps progress to time with the clip's root yaw.
+ */
 export interface InPlaceTurn {
-  readonly clip: number; // Handgun00M motion id
+  readonly clip: number; // Handgun00M 的动作 ID / Handgun00M motion id
   readonly totalRad: number;
   readonly doneRad: number;
   readonly elapsedS: number;
@@ -86,7 +108,11 @@ const AIM_TURN_FULL_RAD_S = 0.43;
 const aimAtRest: AimPose = { idleTimeS: 0, stationaryBlend: 0, turn: 0, turnTimeS: 0, pitchRad: 0, yawTwistRad: 0, turnSpeed: 1 };
 const shortestAngle = (radians: number) => Math.atan2(Math.sin(radians), Math.cos(radians));
 
-/** Piecewise-linear via.AnimationCurve sampling with clamped ends. */
+/**
+ * 对 via.AnimationCurve 做分段线性采样，超出范围时取端点值。
+ *
+ * Piecewise-linear via.AnimationCurve sampling with clamped ends.
+ */
 export function sampleCurve(keys: readonly (readonly [number, number])[], x: number) {
   if (x <= keys[0][0]) return keys[0][1];
   for (let i = 1; i < keys.length; i += 1) {
@@ -97,18 +123,35 @@ export function sampleCurve(keys: readonly (readonly [number, number])[], x: num
   }
   return keys[keys.length - 1][1];
 }
+// PlayerRotateConfiguration._TPSRotation 中，WheelBlendRate 取决于朝向差（度），WheelSpeed 取决于其绝对值。
 // PlayerRotateConfiguration._TPSRotation: WheelBlendRate over heading difference (deg), WheelSpeed over |difference|.
 const WHEEL_BLEND_RATE: readonly (readonly [number, number])[] = [[-180, 0.0001], [-20, 0.0001], [0, 0.5], [20, 1], [180, 1]];
 const WHEEL_SPEED: readonly (readonly [number, number])[] = [[0, 1], [180, 5]];
 
 export interface ActionOptions {
-  /** Reference speed for the original rehearsal figure's procedural leg swing. */
+  /**
+   * 初版演练角色通过程序摆腿时使用的参考速度。
+   *
+   * Reference speed for the original rehearsal figure's procedural leg swing.
+   */
   readonly gaitReferenceMps?: number;
-  /** Carry-gun walking faces the camera (strafe set and in-place turns) instead of the travel direction. */
+  /**
+   * 持枪行走时角色面朝镜头方向，使用侧移和原地转身动作。
+   *
+   * Carry-gun walking faces the camera (strafe set and in-place turns) instead of the travel direction.
+   */
   readonly walkFacesCamera?: boolean;
-  /** Deceleration time used to predict the stop clip's remaining travel. */
+  /**
+   * 用于预测停步动画剩余位移的减速时间。
+   *
+   * Deceleration time used to predict the stop clip's remaining travel.
+   */
   readonly decelS?: number;
-  /** Committed camera yaw of the previous step (for in-place turns). */
+  /**
+   * 上一模拟步已确定的镜头偏航角，用于原地转身。
+   *
+   * Committed camera yaw of the previous step (for in-place turns).
+   */
   readonly cameraYaw?: () => number;
 }
 const RUN_DAMPING = 1 - Math.exp(-STEP_S / 0.12);
@@ -139,6 +182,7 @@ function createWalk(blendInS: number, blendOutS: number, options: ActionOptions)
       return { cycles: walk.cycles, carryCycles: walk.carryCycles, weights: walk.weights, hold, run: walk.run * (1 - RUN_DAMPING),
         blend: Math.max(0, walk.blend - STEP_S / blendOutS) };
     }
+    // 把行走循环的速度上限放宽 5%，吸收碰撞求解的舍入误差，使匀速行走保持在行走循环内。
     // A 5% band above the walk loop absorbs collision rounding so steady walking stays on the walk loops.
     const walkBandMps = 1.05 * LEON_ROOT_SPEED.walk;
     const runTarget = hold > 0 ? 0 : Math.max(0, Math.min(1,
@@ -153,12 +197,14 @@ function createWalk(blendInS: number, blendOutS: number, options: ActionOptions)
     const direction = { right: localRight / speed, forward: localForward / speed };
     if (lastDirection && direction.right * lastDirection.right + direction.forward * lastDirection.forward < -0.85 &&
         walk.plants.some((plant) => plant && plant.weight >= 0.8) && walk.cycles % 0.5 < 0.34) {
+      // 急转反向时缩短过渡步，到原动画中下一次脚触地时结束。
       // Shorten the catch step on a hard reversal, ending at the next authored foot contact.
       catchFromCycle = walk.cycles;
       catchThroughCycle = (Math.floor(walk.cycles * 2) + 1) / 2;
     }
     lastDirection = direction;
     const target = leonWalkBlend(localRight, localForward);
+    // 各动作组按各自混合后的根节点步幅推进，保证动画位移匹配模拟实际位移。
     // Each set advances by its own blended root stride, so either set matches the committed travel.
     const advance = target.cyclesPerSecond * STEP_S;
     const carryStrideM = (1 - run) * blendedStride(target.weights, LEON_MOVE_WALK) + run * LEON_MOVE_RUN.distanceM;
@@ -196,6 +242,7 @@ function createWalk(blendInS: number, blendOutS: number, options: ActionOptions)
       if (!moveRequested) return beginStop(character, speed);
       const distanceM = current.distanceM + speed * STEP_S;
       const stillS = moving ? 0 : current.stillS + STEP_S;
+      // 贴墙起步受阻时，若一直按住移动键，动画可能卡在最初几帧。
       // A start blocked by a wall would otherwise hold its first frames for as long as the key is held.
       if (distanceM >= LEON_START_TRAVEL_M[current.leg][current.dir] || stillS >= START_BLOCKED_S) return null;
       return { ...current, distanceM, stillS, elapsedS: current.elapsedS + STEP_S };
@@ -214,6 +261,7 @@ function createWalk(blendInS: number, blendOutS: number, options: ActionOptions)
   function beginStart(character: CharacterState): LocoTransition {
     const { right, forward } = localDirection(character, character.velocity.x, character.velocity.z);
     const angleDeg = Math.atan2(right, forward) * 180 / Math.PI;
+    // 面向移动方向时，程序负责转向，起步始终使用向前剪辑。
     // Facing travel: the heading turns procedurally, so the start always uses the forward clip.
     const dir = options.walkFacesCamera ? dirIndex(right, forward) : 0;
     return { kind: 'start', dir, leg: startLeg(angleDeg), distanceM: 0, remainM: 0, stillS: 0, elapsedS: 0 };
@@ -222,6 +270,7 @@ function createWalk(blendInS: number, blendOutS: number, options: ActionOptions)
   function beginStop(character: CharacterState, speed: number): LocoTransition {
     const { right, forward } = lastDirection ?? { right: 0, forward: 1 };
     const dir = options.walkFacesCamera ? dirIndex(right, forward) : 0;
+    // 按持枪移动循环的相位选择即将落地的脚。原作的选脚规则尚未验证。
     // Foot that is about to land, by carry-loop phase. The original leg rule is unverified.
     const leg = (walk.carryCycles % 1) < 0.5 ? 0 : 1;
     void character;
@@ -259,6 +308,7 @@ function createWalk(blendInS: number, blendOutS: number, options: ActionOptions)
       const existing = walk.plants[side];
       if (!character.grounded || aim === 0 || (!moving && !existing)) return null;
       if (!moving && existing) {
+        // 停稳后将仍着地的支撑脚逐渐过渡到全权重，避免冻结在部分权重。
         // Once stopped, settle the remaining stance foot to full support instead of freezing a partial weight.
         const yaw = character.yawRad - existing.anchor.yawRad;
         const facing = 1 - smoothstep(Math.abs(Math.atan2(Math.sin(yaw), Math.cos(yaw))), 0.08, 0.40);
@@ -269,6 +319,7 @@ function createWalk(blendInS: number, blendOutS: number, options: ActionOptions)
       const phase = (next.cycles + side * 0.5) % 1;
       const release = next.cycles < catchThroughCycle ? 0.30 : 0.36;
       const support = smoothstep(phase, 0.015, 0.075) * (1 - smoothstep(phase, release, 0.48));
+      // 角色停止后保持站姿，转身、放低武器或进入下一次摆腿时释放该脚。
       // A stopped character keeps its stance. Turning, lowering or the next swing releases the foot.
       const settle = moving && !existing ? smoothstep(next.blend, 0.50, 0.85) : 1;
       if (!support || !settle) return null;
@@ -278,6 +329,7 @@ function createWalk(blendInS: number, blendOutS: number, options: ActionOptions)
       const level = 1 - smoothstep(Math.abs(character.position.y - anchor.position.y), 0.03, 0.075);
       const heading = 1 - smoothstep(turn, 0.08, 0.40);
       const requested = support * settle * aim * level * heading;
+      // 按相位释放锚点并进入摆腿。同一次触地期间即使速度反向，锚点也保持不变。
       // Release to swing by phase. Keep the same anchor when the velocity reverses inside a contact.
       const weight = moving ? Math.min(requested, (existing?.weight ?? 0) + 0.30) : Math.min(requested, existing!.weight);
       return { anchor, weight };
@@ -308,10 +360,12 @@ export function createActions(parameters: FeelConfig['actions'], manifest?: Clip
     raise: fixedTicks(duration('raise', 0.44)), lower: fixedTicks(duration('lower', 0.30)),
     fire: fixedTicks(fireS), reload: fixedTicks(reloadS),
   };
+  // 归一化标记对应 M2 演练剪辑中的后坐峰值和弹匣接触时刻。
   // Normalized markers match the recoil peak and magazine contact of the M2 rehearsal clips.
   const fireTick = fixedTicks(fireS * (0.06 / 0.24));
   const reloadTick = fixedTicks(reloadS * (0.72 / 1.40));
   const fireBufferTicks = fixedTicks(parameters.fireBufferS?.value ?? 0.5);
+  // HoldStartShoot 在举枪达到此时长后才受理举枪期间的开火请求。未配置时等待举枪完成。
   // HoldStartShoot: a fire request during the raise is taken once the raise has run this long (absent = wait for the raise).
   const holdStartShootTicks = parameters.holdStartShootS ? fixedTicks(parameters.holdStartShootS.value) : undefined;
   const gaitReferenceMps = options.gaitReferenceMps ?? 2.55;
@@ -325,6 +379,7 @@ export function createActions(parameters: FeelConfig['actions'], manifest?: Clip
     raiseTurnRad: 0, holdStartShoot: false, lowerS: -1,
   };
 
+  // 所有可变动作状态集中存放，便于模拟快照保存和恢复。
   // All mutable action state lives here so a simulation snapshot can save and restore it.
   type State = {
     active: { id: WeaponAction; started: number; length: number; fromLift: number } | undefined;
@@ -337,10 +392,13 @@ export function createActions(parameters: FeelConfig['actions'], manifest?: Clip
   };
 
   /**
+   * 在镜头阶段之后调用。启用朝向模型（aimChase）时，转身混合由朝向差经 WheelBlendRate 曲线决定。v4 回归参数沿用偏航角速度模型。
+   *
    * Called after the camera stage. With a heading model (aimChase), the turn blend follows the heading difference
    * through the WheelBlendRate curve. Without it (v4 regression parameters), the old yaw-rate model is used.
    */
   function updateAimPose(character: CharacterState, yawDeltaRad: number, pitchRad = 0, headingDiffRad?: number) {
+    // 举枪的朝向变化量以本步镜头输入生效后为准，见 updateAimPose 的调用处。
     // The raise's heading change is measured after this step's camera input (see updateAimPose callers).
     if (state.pose.clip === 'raise' && state.pose.progress === 0 && state.active?.fromLift === 0) {
       state.raiseTurnRad = headingDiffRad ?? 0;
@@ -428,6 +486,7 @@ export function createActions(parameters: FeelConfig['actions'], manifest?: Clip
       emit(subject, { type: 'action.accepted', action: id });
     }
 
+    // HoldStartShoot 分支在举枪达到指定时长后，用缓冲的射击请求提前结束举枪。
     // HoldStartShoot branch: a buffered fire ends the raise early once the raise has run long enough.
     const { active } = state;
     if (active?.id === 'raise' && holdStartShootTicks !== undefined && state.fireUntil >= tick &&

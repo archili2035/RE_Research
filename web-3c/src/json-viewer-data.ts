@@ -89,6 +89,7 @@ export function search(value: Json, query: string, scope: SearchScope): Match[] 
   return matches;
 }
 
+// 文档已通过 JSON.parse 验证。复制时才扫描选中的分支，从原文保留空格、转义和数字精度。
 // The document has already passed JSON.parse. Scan the selected branch only when
 // copying, so spaces, escapes and numeric precision come from the original text.
 export function rawValue(source: string, path: Path): string {
@@ -113,7 +114,7 @@ export function rawValue(source: string, path: Path): string {
       let key: string | number = index;
       if (typeof segment === 'string') {
         key = JSON.parse(next[0]) as string;
-        tokens.exec(source); // colon
+        tokens.exec(source); // 跳过键后的冒号 / colon
         next = tokens.exec(source)!;
       }
       skipValue(next[0]);

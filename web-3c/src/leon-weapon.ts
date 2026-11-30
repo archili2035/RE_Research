@@ -5,7 +5,11 @@ import { isLocalHost } from './local-host.ts';
 
 export const WEAPON_GRIP = 'C_Attach_Hand_A';
 
-/** Loads wp0100 from the local reference middleware or, on the portal, from the published player directory. */
+/**
+ * 本地通过参考资源中间件加载 wp0100，门户上则从已发布的 player 目录加载。
+ *
+ * Loads wp0100 from the local reference middleware or, on the portal, from the published player directory.
+ */
 export async function loadLocalLeonWeapon(): Promise<Object3D | undefined> {
   const local = isLocalHost();
   const url = new URL(local ? './__re9-reference/player/wp0100.glb' : '../player/wp0100.glb', document.baseURI);
@@ -19,6 +23,7 @@ export async function loadLocalLeonWeapon(): Promise<Object3D | undefined> {
 type BonePose = { position: readonly number[]; rotation: readonly number[] };
 
 export function attachLeonWeapon(model: Object3D, socket: Matrix4) {
+  // 武器骨骼来自蒙皮导出，保存每个命名节点的绑定变换供恢复使用。
   // Weapon skeleton (skinned export): remember the bind transform of every named node for restore.
   const bones = new Map<string, { node: Object3D; bind: BonePose }>();
   model.traverse((node) => {
@@ -37,7 +42,11 @@ export function attachLeonWeapon(model: Object3D, socket: Matrix4) {
   const inverseGrip = grip.matrixWorld.clone().invert();
   return {
     root,
-    /** Applies wp0100 clip samples by bone name, or restores the bind pose when no clip is active. */
+    /**
+     * 按骨骼名称应用 wp0100 剪辑的采样结果。无活动剪辑时恢复绑定姿势。
+     *
+     * Applies wp0100 clip samples by bone name, or restores the bind pose when no clip is active.
+     */
     pose(sample?: (name: string, bind: BonePose) => BonePose | undefined) {
       if (!sample && !posed) return;
       for (const [name, { node, bind }] of bones) {

@@ -87,6 +87,7 @@ test('M5 takes a buffered fire through HoldStartShoot, fires once while moving, 
   assert.deepEqual(result, run(150, inputs, { renderHz: 120 }));
   assert.deepEqual(eventLog(result.events), [
     [1, 'input.request', 'raise'], [1, 'input.request', 'fire'], [1, 'action.accepted', 'raise'],
+    // holdStartShootS 为 0.25 秒。举枪经过 15 步即结束，缓冲的射击也在该步获准执行。
     // holdStartShootS 0.25 s: the raise ends 15 steps in and the buffered shot is accepted on the same step.
     [16, 'action.recovered', 'raise'], [16, 'action.accepted', 'fire'],
     [20, 'weapon.fired'], [20, 'ammo.committed', 7, 16], [31, 'action.recovered', 'fire'],
@@ -120,6 +121,7 @@ test('M5 drops expired buffered fire and resolves simultaneous fire and reload b
   const slowRaise: ClipManifest = {
     ...clips, clips: clips.clips.map((clip) => clip.id === 'raise' ? { ...clip, durationS: 1 } : clip),
   };
+  // 缓冲时长短于 holdStartShootS 时，请求在 HoldStartShoot 分支能受理前就会过期。
   // A buffer shorter than holdStartShootS expires before the HoldStartShoot branch can take it.
   const shortBuffer = { ...feel.actions, fireBufferS: { ...feel.actions.fireBufferS, value: 0.2 } };
   const expired = run(65, (tick) => ({ aimHeld: true, firePressed: tick === 1 }), { manifest: slowRaise, parameters: shortBuffer });
@@ -161,6 +163,7 @@ test('M5 draws additive fire over moving legs and plays M2 baked reload as an ab
   };
   const url = new URL(`data:application/json,${encodeURIComponent(JSON.stringify(data))}`);
   const needsProgressEvent = !globalThis.ProgressEvent;
+  // 即使测试未监听进度，Three.js 的 FileLoader 仍会发出此 DOM 事件。
   // Three.js FileLoader emits this DOM event even when the test has no progress listener.
   if (needsProgressEvent) Object.defineProperty(globalThis, 'ProgressEvent', { value: Event, configurable: true });
   const loaded = await loadClipAssets(url).finally(() => {

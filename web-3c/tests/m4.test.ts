@@ -86,6 +86,7 @@ function assertSmoothRecovery(samples: Samples, start: number, end: number, maxS
     const before = at(samples, tick - 1);
     const after = at(samples, tick);
     const delta = after.boomM - before.boomM;
+    // 构图原点追上实时扫掠锚点时，恢复中的镜头臂可能略微缩短。
     // Catching up with the live sweep anchor can slightly shorten a recovering boom.
     assert.ok(delta >= -0.004, `boom reversed by ${delta} m at tick ${tick}`);
     assert.ok(delta < maxStepM, `boom jumped at tick ${tick}`);
@@ -116,6 +117,7 @@ test('M4 aims beside a wall, then recovers as M3 walks away', async () => {
   assert.equal(recovered.state.camera.obstructed, false);
   assert.ok(Math.abs(recovered.boomM - recovered.desiredM) < 0.001);
   assertSmoothRecovery(samples, 45, 135, 0.05);
+  // 角色停止后，平滑后的构图原点追上实时扫掠锚点。
   // After stopping, the filtered framing origin catches up with the live sweep anchor.
   for (let tick = 136; tick <= 225; tick += 1) {
     const before = at(samples, tick - 1).state.camera.position;
@@ -133,6 +135,7 @@ test('M4 exits aim with the optical field and unobstructed boom easing together'
   };
   const character = { ...testRoom.spawn, velocity: { x: 0, y: 0, z: 0 }, grounded: true };
   const ready = { id: 'player', phase: 'ready', aiming: false, magazine: 8, reserve: 16 } as const;
+  // 关闭瞄准晃动的 v4 镜头，其俯仰严格跟随输入。
   // v4 camera without aim sway, so pitch stays exactly on the input.
   const params = withLegacyMovement(defaultFeel).camera;
   const camera = createCamera(character, { ...ready, phase: 'aiming', aiming: true }, scene, params);
@@ -189,6 +192,7 @@ test('M4 shortens behind the closed door and eases outward while crossing the th
   const spawn = { position: { x: 9.25, y: 0.025, z: 0.65 }, yawRad: Math.PI };
   const { samples } = await run(spawn, [
     { name: 'door-closed', count: 45, input: { aimHeld: true } },
+    // 只有放低武器才能开门，因此先过渡 20 个模拟步，再按 E。
     // Doors only open from the lowered stance, so the camera lowers for 20 steps before E.
     { name: 'door-lower', count: 20, input: {} },
     { name: 'door-opened', count: 1, input: { interactPressed: true } },

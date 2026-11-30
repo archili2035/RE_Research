@@ -92,7 +92,11 @@ export async function createTestRoom(level = testRoom, manifest?: ClipManifest, 
       initial, actions, camera, move: createMovement(feel), holdOffsetRad, headingModel,
       setCameraYaw(yawRad: number) { committedCameraYaw = yawRad; },
       getCameraYaw: () => committedCameraYaw,
-      /** Muzzle position from the character feet and heading, measured on the wp0100 hold pose. */
+      /**
+       * 以角色脚底和朝向为基准的枪口位置，在 wp0100 持枪姿势上测得。
+       *
+       * Muzzle position from the character feet and heading, measured on the wp0100 hold pose.
+       */
       muzzle({ position, yawRad }: CharacterState): Vec3 {
         const [right, up, forward] = muzzleOffset;
         return {
@@ -106,6 +110,7 @@ export async function createTestRoom(level = testRoom, manifest?: ClipManifest, 
 
   let runtime = start(initialFeel);
 
+  // 模拟状态只更新碰撞体。每次发布后由 syncView() 同步门和靶标的外观。
   // Simulation state changes collisions only. syncView() applies door and target visuals after each publish.
   function setDoorOpen(door: (typeof doors)[number], open: boolean) {
     door.open = open;
@@ -128,7 +133,11 @@ export async function createTestRoom(level = testRoom, manifest?: ClipManifest, 
     return runtime.initial;
   }
 
-  /** Saves every piece of simulation state outside SimulationState: actions, camera, heading, doors and targets. */
+  /**
+   * 保存 SimulationState 之外的全部模拟状态，包括动作、镜头、角色朝向、门和靶标。
+   *
+   * Saves every piece of simulation state outside SimulationState: actions, camera, heading, doors and targets.
+   */
   function snapshot() {
     return structuredClone({
       actions: runtime.actions.save(), camera: runtime.camera.save(), move: runtime.move.save(),
@@ -150,6 +159,7 @@ export async function createTestRoom(level = testRoom, manifest?: ClipManifest, 
 
   const act: SimulationStages['act'] = (input, character, previous, emit) => {
     const next = runtime.actions.act(input, character, previous, emit);
+    // 只有武器已放低且闲置时才能开门。
     // Doors only open from the lowered, idle weapon state (not while raising, aiming, firing or reloading).
     if (!input.interactPressed || next.phase !== 'ready') return next;
 
@@ -164,6 +174,8 @@ export async function createTestRoom(level = testRoom, manifest?: ClipManifest, 
   };
 
   /**
+   * 射击分两段查询。先从镜头射线在角色深度处的点开始，找出瞄准点，跳过肩后几何体。再从枪口向瞄准点发射射线，确定实际命中对象。
+   *
    * Two-segment shot. The camera ray, started at the character's depth so geometry behind the shoulder is ignored,
    * finds the aim point. A second ray from the muzzle to that point decides what the bullet actually hits.
    */
@@ -185,6 +197,7 @@ export async function createTestRoom(level = testRoom, manifest?: ClipManifest, 
   }
 
   const resolveSceneEvents: NonNullable<SimulationStages['resolveSceneEvents']> = (state, events, emit) => {
+    // 确认开火时使用本模拟步的镜头，该镜头也用于呈现开火画面。
     // Confirmed fire uses the fixed-step camera that will be presented for the shot.
     events.forEach((event) => {
       if (event.type !== 'weapon.fired' || event.subjectId !== state.action.id) return;
@@ -211,6 +224,8 @@ export async function createTestRoom(level = testRoom, manifest?: ClipManifest, 
           ? Math.atan2(Math.sin(view.yawRad + runtime.holdOffsetRad - character.yawRad), Math.cos(view.yawRad + runtime.holdOffsetRad - character.yawRad))
           : undefined;
         runtime.actions.updateAimPose(character, view.yawRad - previous.yawRad, view.pitchRad, headingDiff);
+// 移动阶段先于镜头运行，因此使用上一模拟步确定的偏航角。本步结果留给下一步。
+// Movement runs before the camera and uses the previous tick's yaw. Save this tick's result for the next tick.
         runtime.setCameraYaw(view.yawRad);
         return view;
       },

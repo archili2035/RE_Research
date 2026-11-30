@@ -91,6 +91,7 @@ async function boot() {
   root.updateMatrixWorld(true);
   const binding = measureBind(skins);
 
+  // 标准 glTF 模型朝向 +Z。父节点旋转 π 弧度后，模型便朝向 M0 中零偏航的方向。
   // A standard +Z glTF faces the M0 yaw-zero direction after the parent turns by pi.
   const worldAvatar = new THREE.Group();
   worldAvatar.rotation.y = Math.PI;

@@ -21,6 +21,7 @@ for (const file of files) {
     const html = content.toString('utf8');
     if (label.test(html)) {
       pages.set(file, html);
+      // 计算哈希时使用空标签，确保重复写入构建标记的结果一致。
       // Hash the page with an empty label so stamping it again is idempotent.
       content = Buffer.from(html.replace(label, '$1$2'));
     }
@@ -43,6 +44,7 @@ console.log(`Web 3C build ID: ${buildId}`);
 if (process.argv.includes('--portal')) {
   const portal = fileURLToPath(new URL('../../docs/web-3c/', import.meta.url));
   const assets = join(portal, 'assets');
+  // 先发布资源，再发布引用它们的 HTML。
   // Publish assets before the HTML that references them.
   const htmlFiles = files.filter((file) => file.endsWith('.html'));
   for (const file of [...files.filter((file) => !file.endsWith('.html')), ...htmlFiles, infoPath]) {

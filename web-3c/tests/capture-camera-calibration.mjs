@@ -80,7 +80,7 @@ try {
       await page.screenshot({ path: fileURLToPath(output(name + '.png')), clip });
       return snapshot;
     };
-    await run(1); // Tick zero.
+    await run(1); // 第 0 个模拟步。 / Tick zero.
     const move = await capture('move', await run(175, { walk: true }), 175, 'ready');
     const aim = await capture('aim', await run(90, { walk: false, aim: true }), 265, 'aiming');
     const transition = [aim];

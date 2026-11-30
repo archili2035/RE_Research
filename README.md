@@ -4,13 +4,14 @@ RE Engine 资源研究：动画解析（里昂手枪动作灰模与骨架播放�
 
 ## 研究主题导航
 
-直接打开 [docs/index.html](docs/index.html)，可访问五个研究主题：
+直接打开 [docs/index.html](docs/index.html)，可访问六个研究主题：
 
 - [双层 PVE 地图与固定模块生成器](docs/re_pve_map_generator.html)：独立 HTML，脚本和样式内嵌；单文件可离线运行。
 - [里昂手枪动画播放器](docs/player_index.html)。
 - [3C 操作链研究](docs/player/3c.html)。
 - [RE9 关卡与地图资产报告](docs/re9_level_asset_research.html)。
 - [RE9 怪物图鉴](docs/re9_monster_atlas.html)。
+- [场景与空间主题索引](docs/scenes_index.html)：0—9代、维罗妮卡、启示录与爆发的核心场景和背景，附公开美术与地图链接；[完整档案](docs/scenes/scene-atlas.html)与[Markdown](docs/scenes/scene-atlas.md)。
 
 地图的 [固定模块与门规范](docs/map_module_catalog.html) 和 [Markdown 清单](docs/map_module_catalog.md) 同步保存在 docs 中。地图版本 V6.1：房间与完整通道均来自固定模块，所有接口必须连接，不能临时增删门或用原子格补缝。包含 14 个房间与 8 个建筑通道，区分接续口和房间侧门。新增 [完整通道设计与取舍](docs/map_corridor_design.html)。
 
@@ -35,6 +36,10 @@ node player/server.cjs
 然后访问 `http://127.0.0.1:8765`。
 
 播放器包含 14 条动作，支持播放、暂停、逐帧、时间轴、倍速、视角调整及骨骼范围着色。v2 已加载六个真实身体网格分件，支持灰模、灰模＋骨架、骨架、线框及绑定姿态预览；暂无贴图、武器、游戏运行时 IK 和动画混合。详见 [模型实现说明](player/MODEL_README.md)。
+
+## 研究 JSON 浏览器
+
+在 3C 灰盒首页点击「研究 JSON 浏览器」，即可在本地浏览手感参数、资源审计及通用 JSON。启动方式、视图和验收样本见 [M9 使用说明](web-3c/README.md#m9-研究-json-浏览器)。
 
 ## 目录
 

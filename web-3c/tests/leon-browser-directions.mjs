@@ -10,6 +10,7 @@ export async function checkDirections(browser, url, { fromHome = false, aimed = 
     if (message.type() === 'error' && !missingHomeFavicon) errors.push(message.text());
   });
   try {
+    // 在可玩角色外观创建共享蒙皮之前，先挂接对其脚趾位置的观测。
     // Observe toe positions on the shared skin before the playable appearance creates it.
     await page.addInitScript(() => {
       window.leonToeFrames = [];
@@ -56,6 +57,7 @@ export async function checkDirections(browser, url, { fromHome = false, aimed = 
       const before = await read();
       const offset = await page.evaluate(() => window.leonToeFrames.length);
       for (const key of keys) await page.keyboard.down(`Key${key}`);
+      // 模拟可能已达到目标距离，此时视图还没绘出第二个姿势。
       // The simulation can reach the distance before the view has drawn the second pose.
       await page.waitForFunction(({ before, x, z, offset }) => {
         const [, currentX, , currentZ] = document.querySelector('#snapshot').value.match(/坐标 (-?[\d.]+), (-?[\d.]+), (-?[\d.]+)/);
@@ -98,6 +100,7 @@ export async function checkDirections(browser, url, { fromHome = false, aimed = 
     if (aimed) {
       await page.mouse.up({ button: 'right' });
     } else {
+      // wall-r07-south 南侧的走廊约 3 米长，无头渲染帧较慢，每次过渡可能累计一秒的移动。先背离墙体边走边举枪，再折返朝墙边走边放低武器。
       // The corridor south of wall-r07-south is about 3 m long and slow headless frames add up to a second of travel
       // per transition. Raise while walking away from the wall, then turn back and lower while walking toward it.
       const moved = (z, sign) => page.waitForFunction(({ z, sign }) => {

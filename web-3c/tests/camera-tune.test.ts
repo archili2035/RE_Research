@@ -59,6 +59,7 @@ test('camera tune route stays clear and the shot after the doorway projects to t
       const sensitivity = defaultFeel.camera.lookRadPerPx.value;
       const expectedYaw = previousCamera.yawRad - input.lookDeltaX * sensitivity;
       assert.ok(Math.abs(Math.sin((yawRad - expectedYaw) / 2)) < 1e-10, `yaw lag at tick ${tick}`);
+      // 鼠标俯仰立即生效。开火后，武器后坐叠加一个有上限的短暂偏移。
       // Mouse pitch is applied without lag. After a shot the weapon kick adds a temporary, bounded offset.
       basePitch -= input.lookDeltaY * sensitivity;
       const kick = pitchRad - basePitch;

@@ -1,7 +1,12 @@
--- RE9 research collector v0.1. No hooks, setters, or gameplay modifications.
+-- RE9 research collector v0.2. Read-only game queries.
 local C = { active = false, frames = {}, status = 'Ready (runtime fields unverified)',
     limit = 3600, tick = 0, sequence = 0, pending = false }
-local VERSION = '0.1.0'
+local VERSION = '0.2.0'
+local LAYER_LIMIT = 16
+local LAYER_GETTERS = {'get_MotionBankID', 'get_MotionID', 'get_Frame', 'get_EndFrame', 'get_Speed', 'get_BlendRate'}
+local FOV_GETTERS = {'get_Fov', 'get_FOV', 'get_FieldOfView'}
+local GAME_DELTA = {source='app.AppBehaviorBase.get_DeltaSecond (player updater)',
+    unit='seconds', validation='unverified'}
 local function attempt(fn)
     local ok, value = pcall(fn)
     if ok then return value end
@@ -20,19 +25,88 @@ local function read(obj, name, ...)
         return method:call(obj, table.unpack(args))
     end)
 end
-local function scalar(obj, name)
-    local v = read(obj, name)
+local function finite(v)
     if type(v) == 'number' and v == v and math.abs(v) < math.huge then return v end
-    if type(v) == 'boolean' or type(v) == 'string' then return v end
 end
-local function vector(v)
+local function components(v, keys)
+    if not v then return nil end
     return attempt(function()
-        if not v then return nil end
-        local x,y,z = v.x,v.y,v.z
-        if type(x) ~= 'number' or type(y) ~= 'number' or type(z) ~= 'number' then return nil end
-        if x~=x or y~=y or z~=z or math.abs(x)==math.huge or math.abs(y)==math.huge or math.abs(z)==math.huge then return nil end
-        return {x=x,y=y,z=z}
+        local result = {}
+        for _, key in ipairs(keys) do
+            local value = finite(v[key])
+            if value == nil then return nil end
+            result[key] = value
+        end
+        return result
     end)
+end
+local XYZ, XYZW = {'x', 'y', 'z'}, {'x', 'y', 'z', 'w'}
+
+local function game_delta(updater)
+    local delta = finite(read(updater, 'get_DeltaSecond'))
+    if delta and delta >= 0 then return delta end
+end
+
+local function collect_layers(motion, result, visit)
+    result.layer_limit = LAYER_LIMIT
+    result.layers = {}
+    if not motion then
+        result.layer_count_status = 'motion_unavailable'
+        return
+    end
+
+    local count = finite(read(motion, 'getLayerCount'))
+    local to_scan = 1
+    if count and count >= 0 and count % 1 == 0 then
+        result.layer_count = count
+        result.layer_count_status = 'read'
+        result.layer_truncated = count > LAYER_LIMIT
+        to_scan = math.min(count, LAYER_LIMIT)
+    else
+        -- A single fallback read can still recover data. Its result cannot establish the layer count.
+        result.layer_count_status = 'read_failed'
+    end
+    for i = 0, to_scan - 1 do
+        local layer = read(motion, 'getLayer', i)
+        local row = {index=i, status=layer and 'found' or 'unavailable'}
+        if layer then visit(layer, row) end
+        result.layers[#result.layers + 1] = row
+    end
+end
+
+local function collect_camera(camera, transform)
+    local result = {status='unavailable'}
+    if not camera then return result end
+
+    result.object_type = typename(camera)
+    result.position = components(read(transform, 'get_Position'), XYZ)
+    result.rotation = components(read(transform, 'get_Rotation'), XYZW)
+    for _, name in ipairs(FOV_GETTERS) do
+        local fov = finite(read(camera, name))
+        if fov ~= nil then
+            result.fov = fov
+            result.fov_getter = name
+            break
+        end
+    end
+    -- Compare identities without persisting addresses or substituting a different camera.
+    result.primary_match = attempt(function()
+        local primary = sdk.get_primary_camera()
+        local address = camera:get_address()
+        local primary_address = primary and primary:get_address()
+        if address and address ~= 0 and primary_address and primary_address ~= 0 then
+            return address == primary_address
+        end
+    end)
+
+    if result.position and result.rotation and result.fov ~= nil then
+        result.status = 'read'
+    elseif result.position or result.rotation or result.fov ~= nil then
+        result.status = 'partial'
+    else
+        result.status = 'values_unavailable'
+    end
+    return result
 end
 local function resolve()
     local cm = attempt(function() return sdk.get_managed_singleton('app.CharacterManager') end)
@@ -42,8 +116,12 @@ local function resolve()
     local transform = read(go, 'get_Transform')
     local motion_type = attempt(function() return sdk.typeof('via.motion.Motion') end)
     local motion = motion_type and read(go, 'getComponent(System.Type)', motion_type) or nil
-    return {manager=cm, context=pc, updater=updater, game_object=go,
-        transform=transform, motion=motion, camera=read(updater, 'getPlayerCameraController')}
+    local camera = read(updater, 'getPlayerCameraController')
+    local camera_object = read(camera, 'get_Camera')
+    local camera_game_object = read(camera_object, 'get_GameObject')
+    return {manager=cm, context=pc, updater=updater, game_object=go, transform=transform,
+        motion=motion, camera=camera, camera_object=camera_object,
+        camera_transform=read(camera_game_object, 'get_Transform')}
 end
 local function inventory(obj)
     local result = {type=typename(obj) or 'unavailable', methods={}}
@@ -80,13 +158,18 @@ end
 function C.probe()
     local objects=resolve()
     local report={schema='re9-3c-probe/1',version=VERSION,objects={},
-        note='Metadata only; presence of a method does not validate field semantics.'}
-    for name,obj in pairs(objects) do report.objects[name]=inventory(obj) end
-    for _,name in ipairs({'manager','context','updater','game_object','transform','motion','camera'}) do
-        if not report.objects[name] then report.objects[name]={type='unavailable',methods={}} end
+        note='Method inventory and selected read-only candidates. Runtime meaning requires validation.',
+        timing={game_delta=GAME_DELTA}, game_delta=game_delta(objects.updater)}
+    for _,name in ipairs({'manager','context','updater','game_object','transform','motion','camera',
+        'camera_object','camera_transform'}) do
+        report.objects[name]=inventory(objects[name])
     end
-    local layer=read(objects.motion,'getLayer',0)
-    report.objects.layer0=inventory(layer)
+    collect_layers(objects.motion, report, function(layer, row)
+        row.type=typename(layer)
+        if row.index == 0 then report.objects.layer0=inventory(layer) end
+    end)
+    if not report.objects.layer0 then report.objects.layer0=inventory(nil) end
+    report.camera=collect_camera(objects.camera_object, objects.camera_transform)
     local path=unique('re9_3c_probe')
     C.status=dump(path, report) and ('Probe saved: '..path) or 'Probe save failed; retry'
     return report
@@ -104,8 +187,12 @@ function C.save()
     C.pending=true
     local payload={schema='re9-3c-capture/1',version=VERSION,started_utc=C.started,
         clock='sample_index: on_frame callback; unix_seconds: coarse wall clock; no latency measurement',
+        timing={game_delta=GAME_DELTA},
         field_status={motion='candidate getters; validate with video',position='candidate get_Position',
-            ammo='unavailable',input='unavailable',camera='type only; values unavailable'},
+            layer_blend='get_BlendRate is an unverified layer getter',
+            direction_weights='unavailable; motion-tree direction weights were not identified',
+            ammo='unavailable',input='unavailable',
+            camera='controller camera component; pose and FOV are unverified render candidates'},
         samples=C.frames}
     if dump(C.session_path,payload) then
         C.pending=false; C.status='Saved: '..C.session_path; C.session_path=nil
@@ -124,19 +211,15 @@ function C.sample()
         row.character_hint=row.updater_type == 'app.Cp_A000Updater' and 'Leon_candidate'
             or (row.updater_type == 'app.Cp_A100Updater' and 'Grace_candidate' or 'unknown')
         row.status=o.updater and 'player_found' or 'player_unavailable'
-        row.position=vector(read(o.transform,'get_Position'))
-        row.camera_type=typename(o.camera)
-        row.layer_count=scalar(o.motion,'get_LayerCount')
-        -- Try layer zero when count is missing; never infer a count from this fallback.
-        local count=type(row.layer_count)=='number' and math.max(0,math.min(16,math.floor(row.layer_count))) or 1
-        for i=0,count-1 do
-            local layer=read(o.motion,'getLayer',i)
-            local r={index=i,status=layer and 'found' or 'unavailable'}
-            for _,name in ipairs({'get_MotionID','get_MotionBankID','get_Frame','get_EndFrame','get_Speed','get_Weight'}) do
-                r[name]=scalar(layer,name)
+        row.position=components(read(o.transform,'get_Position'), XYZ)
+        collect_layers(o.motion, row, function(layer, record)
+            for _, name in ipairs(LAYER_GETTERS) do
+                record[name]=finite(read(layer, name))
             end
-            row.layers[#row.layers+1]=r
-        end
+        end)
+        row.camera_type=typename(o.camera)
+        row.camera=collect_camera(o.camera_object, o.camera_transform)
+        row.game_delta=game_delta(o.updater)
     end)
     if not ok then row.status='sample_error'; row.error=tostring(err) end
     C.frames[#C.frames+1]=row
@@ -147,7 +230,7 @@ re.on_draw_ui(function()
     if not imgui.tree_node('RE9 3C Collector v'..VERSION) then return end
     imgui.text(C.status)
     imgui.text('Samples: '..#C.frames..' / '..C.limit)
-    imgui.text('Candidate fields only. Missing data is not zero. No ammo/input timing yet.')
+    imgui.text('Layer, camera and game-delta candidates. Video and input sync are pending.')
     if not C.active and not C.pending and imgui.button('Probe interfaces') then C.probe() end
     if not C.active and not C.pending and imgui.button('Start capture') then C.start() end
     if C.active and imgui.button('Stop and save') then C.save() end

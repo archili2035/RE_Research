@@ -16,6 +16,8 @@ function blendAngle(from: number, to: number, fraction: number) {
 }
 
 function blendPlant(from: FootPlant | null, to: FootPlant | null, fraction: number): FootPlant | null {
+// 换锚点时先淡出旧支撑再淡入新支撑，避免把脚拉过两个锚点之间的空间。
+// When the anchor changes, fade out the old plant before fading in the new one to avoid dragging the foot between them.
   if (from && to && from.anchor !== to.anchor) {
     return fraction < 0.5 ? { ...from, weight: from.weight * (1 - 2 * fraction) }
       : { ...to, weight: to.weight * (2 * fraction - 1) };
@@ -55,6 +57,7 @@ export function createRenderSampler(
       if (pendingShot) {
         const shot = pendingShot;
         pendingShot = undefined;
+        // 渲染出第一帧开火画面前，模拟可能已运行多步。
         // More than one simulation step may run before the first frame that can show the shot.
         if (shot === current || !scene.sweepSphere(shot.cameraAnchor, shot.camera.position, radiusM)) {
           return present(shot);
@@ -63,12 +66,15 @@ export function createRenderSampler(
       }
 
       if (previous === current) return current;
+      // 开火或碰撞回退若已让画面显示较新的模拟步，后续画面继续向前推进。
       // Keep advancing after a shot or a collision fallback has shown a newer fixed step.
       const fraction = Math.max(alpha, displayedTick - previous.tick);
       if (fraction >= 1) return present(current);
 
       const position = interpolatePosition(previous.camera.position, current.camera.position, fraction);
       const cameraAnchor = interpolatePosition(previous.cameraAnchor, current.cameraAnchor, fraction);
+// 两个端点都可用时，中间的镜头位置仍可能被墙角挡住。
+// A corner can obstruct the interpolated camera even when both endpoints are clear.
       if (scene.sweepSphere(cameraAnchor, position, radiusM)) return present(current);
 
       const lerp = (from: number, to: number) => from + (to - from) * fraction;

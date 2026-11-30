@@ -1,0 +1,1922 @@
+[
+  {
+    "Name": "Map_Cleared",
+    "Guid": "f3cf2ad2-7dbb-4dc7-ae9f-f16eda1d3d19",
+    "En": "All Items Found",
+    "Zh": "已发现所有物品"
+  },
+  {
+    "Name": "Map_Uncleared",
+    "Guid": "cf3efc8f-7982-4832-b7e9-27f6a4a62281",
+    "En": "Items Remaining",
+    "Zh": "有未发现物品"
+  },
+  {
+    "Name": "Map_Unexplored",
+    "Guid": "0df119ad-4869-415b-9af1-c3b0f89f3992",
+    "En": "Unexplored",
+    "Zh": "尚未探索"
+  },
+  {
+    "Name": "Map_NoData",
+    "Guid": "37982340-f0e6-461b-a0d8-e2c9ebf3bcbd",
+    "En": "NO DATA",
+    "Zh": "尚无资料"
+  },
+  {
+    "Name": "Map_legend_000",
+    "Guid": "69ae6e24-a2ca-4925-ab5a-b94ccf09b25a",
+    "En": "Current Location",
+    "Zh": "当前位置"
+  },
+  {
+    "Name": "Map_legend_001",
+    "Guid": "19816eaf-6e68-4dc5-b3e7-9fdbe355d897",
+    "En": "Weapon",
+    "Zh": "武器"
+  },
+  {
+    "Name": "Map_legend_002",
+    "Guid": "5122fe87-5e46-4d22-a855-983659b8220e",
+    "En": "Key Item",
+    "Zh": "关键物品"
+  },
+  {
+    "Name": "Map_legend_003",
+    "Guid": "0babc96a-0df7-4728-baa6-6ea3ea38b9c0",
+    "En": "Save Point",
+    "Zh": "存档点"
+  },
+  {
+    "Name": "Map_legend_004",
+    "Guid": "1ddd1e27-9c22-43c2-a6cb-0f113d6e904f",
+    "En": "Item Box",
+    "Zh": "物品箱"
+  },
+  {
+    "Name": "Map_legend_005",
+    "Guid": "5c69e721-f8d6-49d5-a41c-787d29c620fc",
+    "En": "Save Point",
+    "Zh": "存档点"
+  },
+  {
+    "Name": "Map_legend_006",
+    "Guid": "8f643d2d-3cf6-429d-8987-4ebabf7c6e22",
+    "En": "Save Point",
+    "Zh": "存档点"
+  },
+  {
+    "Name": "Map_legend_007",
+    "Guid": "a0355198-f7fb-45c2-8201-63b8ce40c63e",
+    "En": "Supply Box",
+    "Zh": "补给箱"
+  },
+  {
+    "Name": "Map_floor_000",
+    "Guid": "1b4c7858-a0a7-427d-8d6d-120463fd00c9",
+    "En": "1F",
+    "Zh": "1F"
+  },
+  {
+    "Name": "Map_floor_001",
+    "Guid": "073710b0-a334-4568-bae3-cdd9b82f3d12",
+    "En": "2F",
+    "Zh": "2F"
+  },
+  {
+    "Name": "Map_floor_002",
+    "Guid": "d4fd7e13-0419-4cc4-aba3-539612c0cd1e",
+    "En": "3F",
+    "Zh": "3F"
+  },
+  {
+    "Name": "Map_floor_003",
+    "Guid": "b59ab22a-0275-4c96-a2dd-7ad44868b40c",
+    "En": "4F",
+    "Zh": "4F"
+  },
+  {
+    "Name": "Map_floor_004",
+    "Guid": "4e2bcb16-2bb7-48a5-bfd1-67be0d3ff55a",
+    "En": "5F",
+    "Zh": "5F"
+  },
+  {
+    "Name": "Map_floor_010",
+    "Guid": "7015751d-2de4-4be4-8413-ebadc7eb0e9f",
+    "En": "B1",
+    "Zh": "B1"
+  },
+  {
+    "Name": "Map_floor_011",
+    "Guid": "14c322b4-0e4b-4385-ad01-09a073fc4317",
+    "En": "B2",
+    "Zh": "B2"
+  },
+  {
+    "Name": "Map_floor_012",
+    "Guid": "b8e4571e-cdb7-4e50-b0f1-802d4dfac523",
+    "En": "B3",
+    "Zh": "B3"
+  },
+  {
+    "Name": "Map_floor_013",
+    "Guid": "56bcb7c0-54ae-469b-9ab9-f179373d5d84",
+    "En": "B4",
+    "Zh": "B4"
+  },
+  {
+    "Name": "Map_floor_014",
+    "Guid": "0b17cb11-721a-413b-9e58-e04b256824c0",
+    "En": "B5",
+    "Zh": "B5"
+  },
+  {
+    "Name": "Map_floor_015",
+    "Guid": "1c3bd250-c3f1-4499-ba9b-a6744edf428b",
+    "En": "B6",
+    "Zh": "B6"
+  },
+  {
+    "Name": "Map_Scale_Up",
+    "Guid": "99ec9d23-7ba4-4852-9d9f-170a5171b105",
+    "En": "In",
+    "Zh": "放大"
+  },
+  {
+    "Name": "Map_Scale_Down",
+    "Guid": "3fdcda14-9676-4e51-81d3-6caa0dd33a32",
+    "En": "Out",
+    "Zh": "缩小"
+  },
+  {
+    "Name": "Map_Gimmick_000_000",
+    "Guid": "c9537742-cbff-4475-aa5b-be9f23d54904",
+    "En": "Save Point",
+    "Zh": "存档点"
+  },
+  {
+    "Name": "Map_Gimmick_000_001",
+    "Guid": "80f6eef4-b68d-4128-9422-49803effb350",
+    "En": "Item Box",
+    "Zh": "物品箱"
+  },
+  {
+    "Name": "Map_Gimmick_000_006",
+    "Guid": "e9f8ab6c-5a13-4ca1-b5a9-e82fad819b8f",
+    "En": "Coin Cabinet",
+    "Zh": "投币式展示柜"
+  },
+  {
+    "Name": "Map_Gimmick_000_008",
+    "Guid": "8cae1454-f190-4005-83c9-0d4c559cad98",
+    "En": "Simple Lock",
+    "Zh": "简易的锁"
+  },
+  {
+    "Name": "Map_Gimmick_000_009",
+    "Guid": "21233162-5c8c-4a53-85ab-c81027f277c6",
+    "En": "Warped Closet",
+    "Zh": "变形的衣柜"
+  },
+  {
+    "Name": "Map_Gimmick_000_010",
+    "Guid": "d00cc4e7-b8d3-46f7-877b-58835387d8d0",
+    "En": "Safe",
+    "Zh": "保险箱"
+  },
+  {
+    "Name": "Map_Gimmick_000_011",
+    "Guid": "43eb78d7-f0a6-4fe7-bc37-b633405942fb",
+    "En": "Zipline",
+    "Zh": "滑索"
+  },
+  {
+    "Name": "Map_Gimmick_000_012",
+    "Guid": "ef351c5a-535f-49ae-b014-a2f9b962f4d6",
+    "En": "Rope",
+    "Zh": "速降装置"
+  },
+  {
+    "Name": "Map_Gimmick_000_013",
+    "Guid": "60d562e4-b708-4f50-9e73-ca6bf45937db",
+    "En": "Mr. Raccoon Memoriam",
+    "Zh": "黑白浣熊先生"
+  },
+  {
+    "Name": "Map_Gimmick_000_014",
+    "Guid": "1723e5cc-d233-4f3e-a69f-8dceddb37d49",
+    "En": "Safe",
+    "Zh": "保险箱"
+  },
+  {
+    "Name": "Map_Gimmick_000_015",
+    "Guid": "72ef9656-a905-4c61-b30a-946add1ae088",
+    "En": "Warped Door",
+    "Zh": "变形的门"
+  },
+  {
+    "Name": "Map_Gimmick_000_016",
+    "Guid": "d1f45f86-7401-4904-8dca-7a99af18f31f",
+    "En": "Ladder",
+    "Zh": "梯子"
+  },
+  {
+    "Name": "Map_Gimmick_001_002",
+    "Guid": "997b9398-9711-4a45-8765-79950da41892",
+    "En": "Door Shut with Wire",
+    "Zh": "缠有铁丝的门"
+  },
+  {
+    "Name": "Map_Gimmick_001_007",
+    "Guid": "d3a0980b-0bd2-433d-8a85-fffb04b0c5e0",
+    "En": "Emergency Exit (Locked)",
+    "Zh": "紧急出口（上锁）"
+  },
+  {
+    "Name": "Map_Gimmick_003_001_009",
+    "Guid": "71efd935-2b21-40a7-8d4f-d368349957d6",
+    "En": "Door with Indents",
+    "Zh": "三凹槽门"
+  },
+  {
+    "Name": "Map_Gimmick_003_001_010",
+    "Guid": "28082de9-c359-4503-bf9b-f759d42dc6a8",
+    "En": "Puzzle Box",
+    "Zh": "机关盒"
+  },
+  {
+    "Name": "Map_Gimmick_003_001_011",
+    "Guid": "7f429d14-b99f-42e5-8bd1-6a6c1826a989",
+    "En": "Puzzle Box",
+    "Zh": "机关盒"
+  },
+  {
+    "Name": "Map_Gimmick_003_001_012",
+    "Guid": "98e94daa-f571-4966-8acf-04ea2230d4a2",
+    "En": "Puzzle Box",
+    "Zh": "机关盒"
+  },
+  {
+    "Name": "Map_Gimmick_003_001_018",
+    "Guid": "3d5ca71b-c447-4fdc-a99f-da72b9b8ee3e",
+    "En": "Fuse Box",
+    "Zh": "保险丝盒"
+  },
+  {
+    "Name": "Map_Gimmick_003_001_019",
+    "Guid": "88f273be-2adc-4d48-9c1f-2a4bff9d210f",
+    "En": "Cherub Relief Door",
+    "Zh": "智天使浮雕门"
+  },
+  {
+    "Name": "Map_Gimmick_003_001_020",
+    "Guid": "29fd2cd5-c576-4dcc-8b7b-0edcab325140",
+    "En": "Fuse Box (Locked)",
+    "Zh": "保险丝盒（上锁）"
+  },
+  {
+    "Name": "Map_Gimmick_003_001_021",
+    "Guid": "ed505bda-d289-447c-ad31-7fcdbdbc9e24",
+    "En": "Security Point Lv.1",
+    "Zh": "权限认证机 Lv.1"
+  },
+  {
+    "Name": "Map_Gimmick_003_001_022",
+    "Guid": "6378cc5e-84f4-4143-82f2-1529cce62241",
+    "En": "Security Point Lv.2",
+    "Zh": "权限认证机 Lv.2"
+  },
+  {
+    "Name": "Map_Gimmick_003_003_023",
+    "Guid": "e0f656e9-2a3e-48cd-b589-22a2a142c2ee",
+    "En": "Forklift",
+    "Zh": "起货机"
+  },
+  {
+    "Name": "Map_Gimmick_003_003_026",
+    "Guid": "6853efbc-dc2b-4e61-870b-dc2c30cf022c",
+    "En": "Power Distributor",
+    "Zh": "配电器"
+  },
+  {
+    "Name": "Map_Gimmick_003_003_027",
+    "Guid": "034f4e79-18b4-4cab-b261-f7b866e6e82c",
+    "En": "Power Distributor (Bolted)",
+    "Zh": "配电器（被螺栓锁住）"
+  },
+  {
+    "Name": "Map_Gimmick_003_003_028",
+    "Guid": "a690dc04-ebf7-47a6-9a47-63a0c23dc065",
+    "En": "Vent (Bolted)",
+    "Zh": "通风口（被螺栓固定）"
+  },
+  {
+    "Name": "Map_Gimmick_003_002_000",
+    "Guid": "a857b0a4-1e94-43ba-a1a2-383175120deb",
+    "En": "",
+    "Zh": "带三个凹槽的门"
+  },
+  {
+    "Name": "Map_Gimmick_003_002_001",
+    "Guid": "f4619c70-1aa3-4ff3-92d9-0e1cb28e499d",
+    "En": "East Wing Card Reader",
+    "Zh": "东侧门禁系统"
+  },
+  {
+    "Name": "Map_Gimmick_003_002_002",
+    "Guid": "270dddd0-53ff-4eb3-bff4-367723447ea6",
+    "En": "West Wing Card Reader",
+    "Zh": "西侧门禁系统"
+  },
+  {
+    "Name": "Map_Gimmick_003_002_003",
+    "Guid": "699c062d-0c6a-45cd-a4ab-06aababe8209",
+    "En": "Pantry Door",
+    "Zh": "食品储藏室的门"
+  },
+  {
+    "Name": "Map_Gimmick_003_002_004",
+    "Guid": "bd1f0066-157f-4065-a9e1-f2bb2ae04e9e",
+    "En": "Door without Handwheel",
+    "Zh": "没有把手的门"
+  },
+  {
+    "Name": "Map_Gimmick_003_002_005",
+    "Guid": "eac832f8-f5aa-416d-ad6a-5415c6c9f7b8",
+    "En": "Door with Indent",
+    "Zh": "带凹槽的门"
+  },
+  {
+    "Name": "Map_Gimmick_003_002_006",
+    "Guid": "a8eb32c3-6615-4d85-a9d0-e4801b0dc679",
+    "En": "Security Point Lv.3",
+    "Zh": "权限认证机 Lv.3"
+  },
+  {
+    "Name": "Map_Gimmick_003_002_007",
+    "Guid": "aa542bce-1a85-4cf8-853c-91e57407cf71",
+    "En": "Laser Microscope",
+    "Zh": "激光显微镜"
+  },
+  {
+    "Name": "Map_Gimmick_003_002_008",
+    "Guid": "2eaf008a-b3be-4ccc-bac7-ab52c6d607c2",
+    "En": "Organless Corpse",
+    "Zh": "缺失器官的尸体"
+  },
+  {
+    "Name": "Map_Gimmick_003_002_011",
+    "Guid": "c7229e1f-2c82-44b3-86ef-79cb409c58b1",
+    "En": "Sturdy Lock",
+    "Zh": "坚固的锁"
+  },
+  {
+    "Name": "Map_Gimmick_003_002_012",
+    "Guid": "2759fc9e-7d68-4619-8eac-28369702bda9",
+    "En": "Old Device",
+    "Zh": "老旧设备"
+  },
+  {
+    "Name": "Map_Gimmick_003_002_013",
+    "Guid": "6424e291-6aa8-4138-a083-fa323ae2ac57",
+    "En": "Torn Journal",
+    "Zh": "缺页的记事本"
+  },
+  {
+    "Name": "Map_Gimmick_003_004_000",
+    "Guid": "c2d99196-e19b-4f33-af14-9394ce6edc7d",
+    "En": "Computer Terminal",
+    "Zh": "电脑"
+  },
+  {
+    "Name": "Map_Destination_003_000",
+    "Guid": "c31520da-aec1-4118-adef-1cbc77f84b5b",
+    "En": "Victor's Office",
+    "Zh": "维克多办公室"
+  },
+  {
+    "Name": "Map_Destination_003_001",
+    "Guid": "6e7b28ed-79d2-486b-b0bc-e80b1cc252b8",
+    "En": "Joint Plug",
+    "Zh": "接合插头"
+  },
+  {
+    "Name": "Map_Gimmick_060_101_000",
+    "Guid": "af4fd418-28fc-4c17-80ea-f28e69f5f622",
+    "En": "Power Distributor",
+    "Zh": "供电系统"
+  },
+  {
+    "Name": "Map_Gimmick_060_101_001",
+    "Guid": "c484c559-628c-4ce4-8707-533d094277d1",
+    "En": "Roof Hatch Controls",
+    "Zh": "顶棚开合装置"
+  },
+  {
+    "Name": "Map_Destination_006_000",
+    "Guid": "d4f68276-6d05-4114-8f8d-2048a2b6852b",
+    "En": "Power Distributor",
+    "Zh": "供电系统"
+  },
+  {
+    "Name": "Map_Gimmick_004_020_000",
+    "Guid": "c035c1e9-8e35-4a39-98f0-fa9f02388023",
+    "En": "Incomplete Bomb",
+    "Zh": "缺少起爆装置的炸弹"
+  },
+  {
+    "Name": "Map_Gimmick_004_020_007",
+    "Guid": "60bbcc09-a128-45a3-9bbb-c56964780e9c",
+    "En": "Power Generator",
+    "Zh": "发电机"
+  },
+  {
+    "Name": "Map_Gimmick_004_020_001",
+    "Guid": "072412d6-6faf-4443-9959-38bba5e01393",
+    "En": "Gas Powered Generator",
+    "Zh": "燃油发电机"
+  },
+  {
+    "Name": "Map_Gimmick_004_020_002",
+    "Guid": "ca074670-6664-487d-81e5-547eb99cce7d",
+    "En": "Apartment Building Gate",
+    "Zh": "公寓的后门"
+  },
+  {
+    "Name": "Map_Gimmick_004_020_008",
+    "Guid": "12ec45a4-c208-4e86-a610-3b334bc0728b",
+    "En": "Valve Handwheel Slot",
+    "Zh": "阀门转轮插槽"
+  },
+  {
+    "Name": "Map_Gimmick_004_020_003",
+    "Guid": "69c9af5f-30d3-41dd-9483-3984d857b866",
+    "En": "Battery Box",
+    "Zh": "电池盒"
+  },
+  {
+    "Name": "Map_Gimmick_004_020_009",
+    "Guid": "6fa92277-e657-4d8f-8565-d0d2169428ef",
+    "En": "Fuel Tank",
+    "Zh": "燃油罐"
+  },
+  {
+    "Name": "Map_Gimmick_004_020_004",
+    "Guid": "656ca845-715c-4fd3-a2bb-17438c108bab",
+    "En": "Container",
+    "Zh": "集装箱"
+  },
+  {
+    "Name": "Map_Gimmick_004_020_005",
+    "Guid": "b4e75ede-54d6-4fe9-a18e-8c02ab6cabda",
+    "En": "Crank Slot",
+    "Zh": "摇柄插槽"
+  },
+  {
+    "Name": "Map_Gimmick_004_020_010",
+    "Guid": "f12e0459-cd7d-4826-8b5d-c0dd2576e349",
+    "En": "Crank",
+    "Zh": "摇柄"
+  },
+  {
+    "Name": "Map_Gimmick_004_020_011",
+    "Guid": "0d3ca3de-a923-43ee-8247-d8cd04a3bcbc",
+    "En": "Suspended Platform Terminal",
+    "Zh": "升降平台固定装置"
+  },
+  {
+    "Name": "Map_Gimmick_004_040_000",
+    "Guid": "cdf0fb83-eafe-40b6-a7db-2faa5862f892",
+    "En": "Rusted Shutter",
+    "Zh": "生锈的闸门"
+  },
+  {
+    "Name": "Map_Gimmick_004_040_001",
+    "Guid": "26319c35-d5d8-4fd1-972f-949f6112c967",
+    "En": "Locker (Locked)",
+    "Zh": "储物柜（上锁）"
+  },
+  {
+    "Name": "Map_Destination_004_000",
+    "Guid": "7a8e9403-64df-4dbc-ae67-654950ff2bdb",
+    "En": "Signal Receiver",
+    "Zh": "信号接收器"
+  },
+  {
+    "Name": "Map_Destination_004_001",
+    "Guid": "2ac62e29-c93b-414e-8643-cbcdeb03216f",
+    "En": "Distributor",
+    "Zh": "分电器"
+  },
+  {
+    "Name": "Map_Destination_004_002",
+    "Guid": "657f40bd-7676-45d1-8950-494675d355a8",
+    "En": "Relay",
+    "Zh": "继电器"
+  },
+  {
+    "Name": "Map_Destination_004_003",
+    "Guid": "cb696f17-a059-443b-aefa-df53a461c3ae",
+    "En": "Battery",
+    "Zh": "电池"
+  },
+  {
+    "Name": "Map_Destination_004_004",
+    "Guid": "3c82a2c9-75ce-431a-9060-3beb714076f6",
+    "En": "Orphanage",
+    "Zh": "孤儿院"
+  },
+  {
+    "Name": "Map_Destination_004_005",
+    "Guid": "4171e734-abe3-451c-a6e9-430609c6c341",
+    "En": "Repair Kit",
+    "Zh": "维修工具箱"
+  },
+  {
+    "Name": "Map_Destination_004_006",
+    "Guid": "45c0202c-6ebe-4a63-8eae-63d9f4a65f43",
+    "En": "Fuel",
+    "Zh": "燃油"
+  },
+  {
+    "Name": "Map_Gimmick_440_001_000",
+    "Guid": "43ca7396-ac2e-426c-85a8-5bcef8d5fb28",
+    "En": "Hatch",
+    "Zh": "地板门"
+  },
+  {
+    "Name": "Map_Gimmick_005_010_000",
+    "Guid": "dfff9343-b601-472d-bd99-ee158b0aa758",
+    "En": "Bioweapon Pod",
+    "Zh": "生物武器舱"
+  },
+  {
+    "Name": "Map_Gimmick_005_002_000",
+    "Guid": "fde36899-fcc2-40e5-bf67-2b9174e712ed",
+    "En": "Control Panel",
+    "Zh": "控制台"
+  },
+  {
+    "Name": "Map_Gimmick_005_002_001",
+    "Guid": "fe717736-7f76-4d24-b79a-f971c968a31e",
+    "En": "Crane",
+    "Zh": "起重机吊斗"
+  },
+  {
+    "Name": "Map_Gimmick_005_002_002",
+    "Guid": "7888e359-009b-4a98-9fe7-c958e18b655f",
+    "En": "Key Reader",
+    "Zh": "令牌认证装置"
+  },
+  {
+    "Name": "Map_Gimmick_005_002_003",
+    "Guid": "9409b57f-1f5c-400e-9b24-c64d58be8743",
+    "En": "Recessed Panel",
+    "Zh": "双凹槽门禁台"
+  },
+  {
+    "Name": "Map_Room_Common_000",
+    "Guid": "bf5e4491-ef3a-4c90-a5fe-524537d62512",
+    "En": "Elevator",
+    "Zh": "电梯"
+  },
+  {
+    "Name": "Map_Room_Common_001",
+    "Guid": "bb95e738-b52c-4a29-9de8-323a5c8c6a17",
+    "En": "Restroom",
+    "Zh": "卫生间"
+  },
+  {
+    "Name": "Map_Room_Common_002",
+    "Guid": "00250f79-389a-43cb-91fa-149e11da1f91",
+    "En": "Elevator",
+    "Zh": "电梯"
+  },
+  {
+    "Name": "Map_Area_000",
+    "Guid": "d001a45f-1117-4068-8c66-3d15f650f96a",
+    "En": "Main Street",
+    "Zh": "鹪木市大街"
+  },
+  {
+    "Name": "Map_Area_010",
+    "Guid": "d9b39004-2a00-4f7c-91f6-6080c89213af",
+    "En": "The Wrenwood\r\nHotel",
+    "Zh": "鹪木旅馆"
+  },
+  {
+    "Name": "Map_Room_010_001_000",
+    "Guid": "bdad8345-2b6e-4624-89d7-64fbaf8b49ca",
+    "En": "Kitchen",
+    "Zh": "厨房"
+  },
+  {
+    "Name": "Map_Room_010_001_001",
+    "Guid": "4208f2ae-1c4c-4cc2-9f56-562ab9e89e98",
+    "En": "Restroom",
+    "Zh": "卫生间"
+  },
+  {
+    "Name": "Map_Room_010_001_002",
+    "Guid": "67146be6-2900-47a2-9c63-aa7b6c6860ad",
+    "En": "Lobby",
+    "Zh": "大堂"
+  },
+  {
+    "Name": "Map_Room_010_001_003",
+    "Guid": "58dd8f14-f000-4061-830b-aa598625b711",
+    "En": "Office",
+    "Zh": "办公室"
+  },
+  {
+    "Name": "Map_Room_010_001_004",
+    "Guid": "c60ca41f-259e-4102-a3a7-b23020a11d41",
+    "En": "Lounge & Bar",
+    "Zh": "酒吧休闲厅"
+  },
+  {
+    "Name": "Map_Room_010_001_005",
+    "Guid": "32df1042-6c88-4d86-9670-565c3c61e24a",
+    "En": "Employee Entrance",
+    "Zh": "员工入口"
+  },
+  {
+    "Name": "Map_Room_010_002_000",
+    "Guid": "f0ac2bfb-4a3c-4787-ae4a-57f574169414",
+    "En": "Rec Room",
+    "Zh": "休闲厅"
+  },
+  {
+    "Name": "Map_Room_010_002_001",
+    "Guid": "20f8a340-f051-406a-8b1a-22e17f6c5059",
+    "En": "Room 204",
+    "Zh": "204号室"
+  },
+  {
+    "Name": "Map_Area_030",
+    "Guid": "16e63b79-17d1-4aa1-bce2-b7b437e9702d",
+    "En": "Care Center",
+    "Zh": "疗养院"
+  },
+  {
+    "Name": "Map_Room_030_001_000",
+    "Guid": "ee808f37-dc1d-4988-8344-390d09d49097",
+    "En": "Central Hall",
+    "Zh": "中央大堂"
+  },
+  {
+    "Name": "Map_Room_030_001_001",
+    "Guid": "6bbc592a-c60e-403a-9382-5cfd4218ff01",
+    "En": "Guard\r\nOffice",
+    "Zh": "警卫室"
+  },
+  {
+    "Name": "Map_Room_030_001_002",
+    "Guid": "0fe09956-9ea7-472a-a430-d9152d86eab5",
+    "En": "East Wing\r\nLobby",
+    "Zh": "东侧接待室"
+  },
+  {
+    "Name": "Map_Room_030_001_003",
+    "Guid": "8fed65d8-6220-4ef7-92b6-f2ef5e9c827f",
+    "En": "Medication\r\nRoom",
+    "Zh": "投药室"
+  },
+  {
+    "Name": "Map_Room_030_001_004",
+    "Guid": "b989f115-c13c-470c-8924-b0c8fac43bed",
+    "En": "Blood Lab",
+    "Zh": "血液研究室"
+  },
+  {
+    "Name": "Map_Room_030_001_005",
+    "Guid": "254fcfa6-30e1-496a-95c8-47a02889f596",
+    "En": "Waiting Room",
+    "Zh": "等候室"
+  },
+  {
+    "Name": "Map_Room_030_001_006",
+    "Guid": "395acf7b-7310-490a-8a2a-b8b3a4865383",
+    "En": "Isolation Ward",
+    "Zh": "隔离病房"
+  },
+  {
+    "Name": "Map_Room_030_001_007",
+    "Guid": "59f9f9d1-bbe4-4599-9e22-dd35285becc6",
+    "En": "Parlor",
+    "Zh": "游乐室"
+  },
+  {
+    "Name": "Map_Room_030_001_008",
+    "Guid": "898ddeed-c38e-4bff-a9d6-4d3e7ddd72b1",
+    "En": "Kitchen",
+    "Zh": "厨房"
+  },
+  {
+    "Name": "Map_Room_030_001_010",
+    "Guid": "bd16ad48-8c47-44fe-8d8d-40a9b65f1947",
+    "En": "Dining Room",
+    "Zh": "餐厅"
+  },
+  {
+    "Name": "Map_Room_030_001_011",
+    "Guid": "6081ab8b-de90-45d9-a629-43266c64daf7",
+    "En": "Cold Storage",
+    "Zh": "冷库"
+  },
+  {
+    "Name": "Map_Room_030_001_012",
+    "Guid": "f8ab6a70-d4ea-490f-86bc-e2605842c44f",
+    "En": "Restroom",
+    "Zh": "卫生间"
+  },
+  {
+    "Name": "Map_Room_030_001_013",
+    "Guid": "1914e2d4-5a63-4e4c-be38-649c5465bdf0",
+    "En": "Garage",
+    "Zh": "车库"
+  },
+  {
+    "Name": "Map_Room_030_001_014",
+    "Guid": "fc3ab130-add7-43c3-92f0-ef2bb4456dd8",
+    "En": "Custodian's\r\nOffice",
+    "Zh": "管理员室"
+  },
+  {
+    "Name": "Map_Room_030_001_015",
+    "Guid": "06da4b2b-6061-47e0-a0ba-daa6552be289",
+    "En": "Pantry",
+    "Zh": "食品储藏室"
+  },
+  {
+    "Name": "Map_Room_030_001_017",
+    "Guid": "ca093795-a478-4049-a203-981bf2a16751",
+    "En": "Treatment\r\nRoom",
+    "Zh": "处置室"
+  },
+  {
+    "Name": "Map_Room_030_001_018",
+    "Guid": "95a97ada-680e-43c1-b994-8925b53481f5",
+    "En": "Examination\r\nRoom",
+    "Zh": "检查室"
+  },
+  {
+    "Name": "Map_Room_030_001_019",
+    "Guid": "41415928-7af9-4f7c-93c9-e036c76051d5",
+    "En": "Closet",
+    "Zh": "储物间"
+  },
+  {
+    "Name": "Map_Room_030_001_021",
+    "Guid": "49c4408b-adab-41c3-8f2c-7d4471ae7077",
+    "En": "Rehabilitation Ward",
+    "Zh": "多人病房"
+  },
+  {
+    "Name": "Map_Room_030_001_024",
+    "Guid": "bf7cbc3f-d965-47e4-be17-c4c51017a764",
+    "En": "Filing Room",
+    "Zh": "档案室"
+  },
+  {
+    "Name": "Map_Room_030_001_025",
+    "Guid": "20352ec5-34aa-4893-9153-224dfe9100b6",
+    "En": "Security Manager's\r\nOffice",
+    "Zh": "警备主管室"
+  },
+  {
+    "Name": "Map_Room_030_001_029",
+    "Guid": "a5fc55fe-e38c-4861-a217-935a242ed209",
+    "En": "Courtyard",
+    "Zh": "中庭"
+  },
+  {
+    "Name": "Map_Room_030_001_030",
+    "Guid": "5e24afb4-9ac2-4347-863f-7b07b8454098",
+    "En": "Consultation Office",
+    "Zh": "诊察室"
+  },
+  {
+    "Name": "Map_Room_030_001_031",
+    "Guid": "583c9889-af89-49c0-a774-482175b4f4f8",
+    "En": "Equipment Room",
+    "Zh": "备品室"
+  },
+  {
+    "Name": "Map_Room_030_002_000",
+    "Guid": "91adadd5-f371-4ebc-a283-ab3eeb4c47cb",
+    "En": "Room 203",
+    "Zh": "203号病房"
+  },
+  {
+    "Name": "Map_Room_030_002_001",
+    "Guid": "31416c23-98f6-4d80-8af0-60d5e847b53d",
+    "En": "Lead Researcher's Office",
+    "Zh": "研究主任室"
+  },
+  {
+    "Name": "Map_Room_030_002_002",
+    "Guid": "2380dc14-e259-42a1-90ba-378a1a804c53",
+    "En": "Conference\r\nRoom",
+    "Zh": "研讨室"
+  },
+  {
+    "Name": "Map_Room_030_002_006",
+    "Guid": "86a15417-74d0-4077-a8a8-4afc5eb73930",
+    "En": "Central Hall",
+    "Zh": "中央大堂"
+  },
+  {
+    "Name": "Map_Room_030_002_007",
+    "Guid": "b87a67c7-52d4-4734-8666-9b51e793c5c5",
+    "En": "Chairman's\r\nOffice",
+    "Zh": "理事长室"
+  },
+  {
+    "Name": "Map_Room_030_002_009",
+    "Guid": "fa60f4a0-c543-4190-b917-52014e7e1621",
+    "En": "Records Room",
+    "Zh": "资料室"
+  },
+  {
+    "Name": "Map_Room_030_002_010",
+    "Guid": "2d58dc67-6d32-4b3e-897d-76c03fc4d058",
+    "En": "Gallery",
+    "Zh": "展示室"
+  },
+  {
+    "Name": "Map_Room_030_002_011",
+    "Guid": "1199e80b-0aec-4685-a4a7-30d19d463e05",
+    "En": "Bar & Lounge",
+    "Zh": "酒吧休闲室"
+  },
+  {
+    "Name": "Map_Room_030_002_013",
+    "Guid": "716cd2c1-0756-4a3d-a1b0-75f63c5bd380",
+    "En": "Room 202",
+    "Zh": "202号病房"
+  },
+  {
+    "Name": "Map_Room_030_002_014",
+    "Guid": "d1f2dda9-c6c8-4f31-83e9-f8a7b5b4edd3",
+    "En": "Room 201",
+    "Zh": "201号病房"
+  },
+  {
+    "Name": "Map_Room_030_002_016",
+    "Guid": "78000015-06e9-4415-a916-d74130d9b7a9",
+    "En": "Nurses' Station",
+    "Zh": "护士站"
+  },
+  {
+    "Name": "Map_Room_030_002_017",
+    "Guid": "547e7c83-5d39-40e8-ad3b-ffa01adfb6f7",
+    "En": "Office",
+    "Zh": "办公室"
+  },
+  {
+    "Name": "Map_Room_030_002_018",
+    "Guid": "876a274c-a5fa-454b-93a8-ba9dcb68e48b",
+    "En": "Kitchenette",
+    "Zh": "热水间"
+  },
+  {
+    "Name": "Map_Room_030_002_019",
+    "Guid": "6086b0cf-ddeb-44c2-822e-4dee8c5c1111",
+    "En": "Salon",
+    "Zh": "接待厅"
+  },
+  {
+    "Name": "Map_Room_030_003_000",
+    "Guid": "203540fa-0e9a-4b4a-aef3-7f61e5b62f9f",
+    "En": "Attic Storage",
+    "Zh": "阁楼仓库"
+  },
+  {
+    "Name": "Map_Room_030_003_001",
+    "Guid": "42d91155-a156-4819-9bb2-dbdf80865f42",
+    "En": "Attic",
+    "Zh": "阁楼"
+  },
+  {
+    "Name": "Map_Room_030_003_002",
+    "Guid": "c5cf7cb1-8327-4dde-b488-779cf290ccb8",
+    "En": "Medical\r\nSupply Room",
+    "Zh": "医疗品储藏室"
+  },
+  {
+    "Name": "Map_Room_030_003_003",
+    "Guid": "b870e257-54cc-4498-859f-c587068428d4",
+    "En": "Lounge",
+    "Zh": "谈话室"
+  },
+  {
+    "Name": "Map_Room_030_003_004",
+    "Guid": "6ec6c766-1724-46c9-a67d-69f9758342ad",
+    "En": "Director's Office",
+    "Zh": "院长办公室"
+  },
+  {
+    "Name": "Map_Room_030_003_005",
+    "Guid": "205a3ce2-107d-4d7f-b41c-9bede0c6f357",
+    "En": "Meeting Room",
+    "Zh": "会议室"
+  },
+  {
+    "Name": "Map_Room_030_101_000",
+    "Guid": "bb948b5f-f659-465b-acf7-a3ac597f4d07",
+    "En": "Inspection",
+    "Zh": "悬吊室"
+  },
+  {
+    "Name": "Map_Room_030_101_001",
+    "Guid": "cc2c7a2d-8ca9-4e01-abaf-0d746e15df6c",
+    "En": "Holding Cells",
+    "Zh": "禁闭区"
+  },
+  {
+    "Name": "Map_Room_030_101_002",
+    "Guid": "bdbd6ce0-3c12-444d-8830-2e47ac63115a",
+    "En": "Security\r\nRoom",
+    "Zh": "监控室"
+  },
+  {
+    "Name": "Map_Room_030_101_003",
+    "Guid": "6139f5d0-012e-4019-97b7-1bc75a22475a",
+    "En": "Collection Pool",
+    "Zh": "血池"
+  },
+  {
+    "Name": "Map_Room_030_101_004",
+    "Guid": "dfe1d54e-d3f3-42d8-8698-b4b4ff1824cf",
+    "En": "Processing",
+    "Zh": "处理场"
+  },
+  {
+    "Name": "Map_Room_030_101_005",
+    "Guid": "648411d4-9bfb-455f-ba5f-d0aeb4d0dd51",
+    "En": "Workshop",
+    "Zh": "工作间"
+  },
+  {
+    "Name": "Map_Room_030_101_006",
+    "Guid": "df971913-2aee-4c73-b661-09a7a3398ffa",
+    "En": "Boiler Room",
+    "Zh": "锅炉房"
+  },
+  {
+    "Name": "Map_Room_030_101_007",
+    "Guid": "05fbb049-afa2-45c7-8da3-4fcd4a7f5db5",
+    "En": "Bunkroom",
+    "Zh": "休憩室"
+  },
+  {
+    "Name": "Map_Room_030_101_008",
+    "Guid": "59c6f9af-f08c-476d-b125-26487e726b14",
+    "En": "Furnace",
+    "Zh": "焚烧室"
+  },
+  {
+    "Name": "Map_Area_440",
+    "Guid": "a1015667-eb48-4f58-bd3e-eb4bdc7c66b5",
+    "En": "Orphanage",
+    "Zh": "孤儿院"
+  },
+  {
+    "Name": "Map_Room_440_001_000",
+    "Guid": "f3b20971-3361-4acb-8435-aaa76a1e1de6",
+    "En": "Director's Room",
+    "Zh": "院长室"
+  },
+  {
+    "Name": "Map_Room_440_001_001",
+    "Guid": "6957116f-bde4-4a7b-9d9d-1749d8118cd0",
+    "En": "Main Hall",
+    "Zh": "大厅"
+  },
+  {
+    "Name": "Map_Room_440_002_000",
+    "Guid": "2b696996-cbc5-41fa-bf84-4f3f51b3eab3",
+    "En": "Bedroom",
+    "Zh": "卧室"
+  },
+  {
+    "Name": "Map_Room_440_002_002",
+    "Guid": "5125b298-2e28-4bef-8595-90a64e29c16e",
+    "En": "Nursery",
+    "Zh": "育儿室"
+  },
+  {
+    "Name": "Map_Room_440_102_000",
+    "Guid": "1e0b885d-da69-4310-83ba-bb0145088d36",
+    "En": "Underground\r\nChapel",
+    "Zh": "地下教堂"
+  },
+  {
+    "Name": "Map_Room_440_102_001",
+    "Guid": "0c2f8d13-e3c4-44c6-b93d-fdab1983af62",
+    "En": "Crypt",
+    "Zh": "太平间"
+  },
+  {
+    "Name": "Map_Room_440_101_000",
+    "Guid": "1e747aee-95c4-4ac9-9886-16725112eb19",
+    "En": "Storage\r\nCloset",
+    "Zh": "储物间"
+  },
+  {
+    "Name": "Map_Room_440_101_001",
+    "Guid": "960f2910-71c7-48c7-b61b-a90876f0c5e1",
+    "En": "Research Lab",
+    "Zh": "研究室"
+  },
+  {
+    "Name": "Map_Room_440_101_002",
+    "Guid": "0001bc66-b3e7-4669-ab01-366e78247c58",
+    "En": "Neonatal\r\nObservation Lab",
+    "Zh": "新生儿观察室"
+  },
+  {
+    "Name": "Map_Room_440_101_003",
+    "Guid": "10f4954e-1161-4f9c-a2d6-a1ac0f4642ea",
+    "En": "Meeting Room",
+    "Zh": "会议室"
+  },
+  {
+    "Name": "Map_Area_031",
+    "Guid": "c0e3b0fb-926e-4f12-88d9-d8123f87b356",
+    "En": "Care Center\r\nCourtyard",
+    "Zh": "疗养院中庭"
+  },
+  {
+    "Name": "Map_Room_031_001_000",
+    "Guid": "caf86f99-fd94-4e56-8ae9-39ad0d3e5ab4",
+    "En": "Courtyard",
+    "Zh": "中庭"
+  },
+  {
+    "Name": "Map_Room_031_001_001",
+    "Guid": "d74b39cd-d267-45f6-9609-42b3bcc7e1ef",
+    "En": "Helipad",
+    "Zh": "直升机坪"
+  },
+  {
+    "Name": "Map_Room_031_001_003",
+    "Guid": "d496463c-716d-46ef-907b-5561c0c895d4",
+    "En": "VIP Suite",
+    "Zh": "贵宾室"
+  },
+  {
+    "Name": "Map_Room_031_001_004",
+    "Guid": "35853d84-6f51-4f4d-a6dc-a44c55ccf162",
+    "En": "Emergency Exit",
+    "Zh": "紧急出口"
+  },
+  {
+    "Name": "Map_Room_031_001_005",
+    "Guid": "d9354f81-0190-451a-aba3-b9c1443d4d83",
+    "En": "Cemetery",
+    "Zh": "墓地"
+  },
+  {
+    "Name": "Map_Room_031_001_006",
+    "Guid": "2c62fa36-3b5a-4780-b7ba-8e71e0445113",
+    "En": "Chapel",
+    "Zh": "教堂"
+  },
+  {
+    "Name": "Map_Room_031_002_000",
+    "Guid": "1300d33c-8ccb-41c6-a329-ed80e6cbab60",
+    "En": "Roof",
+    "Zh": "屋顶"
+  },
+  {
+    "Name": "Map_Area_050",
+    "Guid": "3257d0a2-9d22-44d4-aff7-bc9fce063afa",
+    "En": "Research\r\nFacility",
+    "Zh": "地下研究所"
+  },
+  {
+    "Name": "Map_Room_050_102_000",
+    "Guid": "67333895-396e-4b01-858f-7fa72aaf2444",
+    "En": "Elevator",
+    "Zh": "电梯"
+  },
+  {
+    "Name": "Map_Room_050_102_001",
+    "Guid": "2418ba4f-fec9-4be5-accf-a37f27036306",
+    "En": "Reception",
+    "Zh": "接待室"
+  },
+  {
+    "Name": "Map_Room_050_102_002",
+    "Guid": "e68aed4a-8ab2-4235-a33f-252a368859ea",
+    "En": "Collection & Testing",
+    "Zh": "储血实验室"
+  },
+  {
+    "Name": "Map_Room_050_102_003",
+    "Guid": "2bb3f550-8b09-4dde-bc41-90840cc9f63d",
+    "En": "Development",
+    "Zh": "开发室"
+  },
+  {
+    "Name": "Map_Room_050_102_004",
+    "Guid": "ab700e38-e4de-472c-8fa3-9fc33107103b",
+    "En": "Private Lab",
+    "Zh": "私人实验室"
+  },
+  {
+    "Name": "Map_Room_050_102_005",
+    "Guid": "04c09bd8-eb8c-44c2-a1a2-0e4866638263",
+    "En": "Control Room",
+    "Zh": "控制室"
+  },
+  {
+    "Name": "Map_Room_050_102_006",
+    "Guid": "2fdaf89c-0037-456a-91af-e864b4d33753",
+    "En": "Emergency Evacuation\r\nRoute",
+    "Zh": "逃生通道"
+  },
+  {
+    "Name": "Map_Room_050_101_000",
+    "Guid": "258f79b2-84db-4e16-a21b-ccfd5c3a5c82",
+    "En": "Electrical Room",
+    "Zh": "电力室"
+  },
+  {
+    "Name": "Map_Area_060",
+    "Guid": "908486c5-133f-46b2-91c3-93c94e171c2f",
+    "En": "Water Treatment\r\nPlant",
+    "Zh": "净水场"
+  },
+  {
+    "Name": "Map_Room_060_001_000",
+    "Guid": "28d968ab-f591-4719-acfb-b21dc1c6ad1c",
+    "En": "Storage Bay",
+    "Zh": "资材仓库"
+  },
+  {
+    "Name": "Map_Room_060_101_000",
+    "Guid": "e353de5e-0a6e-454b-9580-ca74cc229ad9",
+    "En": "Filing Room",
+    "Zh": "档案室"
+  },
+  {
+    "Name": "Map_Room_060_101_001",
+    "Guid": "7e2a27c0-3ff6-4db1-bb1e-ffb2efbccbb0",
+    "En": "Storage Area",
+    "Zh": "储物区"
+  },
+  {
+    "Name": "Map_Room_060_101_002",
+    "Guid": "d8ed9d1e-57f9-4ee7-8f41-5e4d4ed7a255",
+    "En": "Control Room",
+    "Zh": "运行控制室"
+  },
+  {
+    "Name": "Map_Room_060_101_003",
+    "Guid": "1da202f0-1bcc-427a-ae61-ab9a432c23fe",
+    "En": "Chemical Treatment",
+    "Zh": "化学处理室"
+  },
+  {
+    "Name": "Map_Room_060_101_004",
+    "Guid": "9cbeb775-76ff-4dd6-96d3-875f64a580b2",
+    "En": "Sedimentation",
+    "Zh": "沉淀池"
+  },
+  {
+    "Name": "Map_Area_070_00",
+    "Guid": "8ce92ed8-7f4f-41f3-a2de-f714fb556247",
+    "En": "East\r\nRaccoon City",
+    "Zh": "浣熊市东部"
+  },
+  {
+    "Name": "Map_Area_070_01",
+    "Guid": "b0e3a5a8-1c8c-405f-b45f-0973fad3863c",
+    "En": "Raccoon City\r\nCenter",
+    "Zh": "浣熊市中心"
+  },
+  {
+    "Name": "Map_Area_070_02",
+    "Guid": "07e2f2a6-46e4-4564-ae50-8e1979ea272a",
+    "En": "R.P.D.",
+    "Zh": "浣熊市警察局"
+  },
+  {
+    "Name": "Map_Room_070_101_000",
+    "Guid": "ab9c49cb-c999-45d8-88f7-33f18d3e8906",
+    "En": "Ridgewood Station",
+    "Zh": "瑞奇伍德站"
+  },
+  {
+    "Name": "Map_Room_070_101_001",
+    "Guid": "a7bcbcb6-6708-4cdb-8c34-8db9598a7220",
+    "En": "Grimstone Building\r\nBasement",
+    "Zh": "格里姆斯通大楼地下"
+  },
+  {
+    "Name": "Map_Room_070_101_002",
+    "Guid": "a85a213e-6719-4428-8005-adadef79fd3f",
+    "En": "Underground\r\nParking Garage",
+    "Zh": "公寓地下停车场"
+  },
+  {
+    "Name": "Map_Room_070_101_003",
+    "Guid": "292d87da-600b-4769-97bb-c9f3c69e7393",
+    "En": "Sewage Facility",
+    "Zh": "污水处理设施"
+  },
+  {
+    "Name": "Map_Room_070_101_004",
+    "Guid": "ff1e5fe9-8747-4bda-8851-3d3e00656a80",
+    "En": "Apartment Electrical Room",
+    "Zh": "公寓电力室"
+  },
+  {
+    "Name": "Map_Room_070_101_005",
+    "Guid": "ce7148fa-b258-424e-a455-99f7e2b57d45",
+    "En": "Sewage Electrical Room",
+    "Zh": "下水电力室"
+  },
+  {
+    "Name": "Map_Room_070_100_000",
+    "Guid": "cc42c67a-c3d6-4ebf-a8f2-1b6b15a70134",
+    "En": "The Applegate\r\nHotel",
+    "Zh": "苹果门酒店"
+  },
+  {
+    "Name": "Map_Room_070_100_001",
+    "Guid": "15e5fa88-368c-4765-9fbe-5c0593c30139",
+    "En": "Café Oasis",
+    "Zh": "绿洲咖啡厅"
+  },
+  {
+    "Name": "Map_Room_070_100_002",
+    "Guid": "64cfbc56-380a-448a-a952-23d12efbb565",
+    "En": "NF Building",
+    "Zh": "NF大厦"
+  },
+  {
+    "Name": "Map_Room_070_100_003",
+    "Guid": "e4c32cfe-d5d4-42c9-8131-1088829520c8",
+    "En": "Gas Station",
+    "Zh": "加油站"
+  },
+  {
+    "Name": "Map_Room_070_100_004",
+    "Guid": "27cb9cf7-9009-43a0-bc05-c13dc2485478",
+    "En": "Grimstone Building\r\nRooftop",
+    "Zh": "格里姆斯通大楼屋顶"
+  },
+  {
+    "Name": "Map_Room_070_100_005",
+    "Guid": "49ddfb1a-01cd-4669-a1f9-897a90ac05b5",
+    "En": "Willis Tower",
+    "Zh": "威利斯大厦"
+  },
+  {
+    "Name": "Map_Room_070_100_006",
+    "Guid": "b458f2aa-d761-40f5-b2f3-0858e7b6d15b",
+    "En": "Logistics Warehouse",
+    "Zh": "鹰之星物流仓库"
+  },
+  {
+    "Name": "Map_Room_070_100_007",
+    "Guid": "b5c0d73e-f134-41c4-843e-ffc0dd7f21b3",
+    "En": "Cedarbrook\r\nApartments",
+    "Zh": "雪松溪公寓"
+  },
+  {
+    "Name": "Map_Room_070_100_008",
+    "Guid": "40d4a5ea-337e-4b03-b7fa-b394f9039f5f",
+    "En": "Central Camp",
+    "Zh": "中央营地"
+  },
+  {
+    "Name": "Map_Room_070_100_009",
+    "Guid": "4f2f2cf2-9d05-489d-9564-4813ba0e0da6",
+    "En": "Zipline",
+    "Zh": "滑索"
+  },
+  {
+    "Name": "Map_Room_070_100_010",
+    "Guid": "39f80b7e-a7a4-4f61-8510-b6be655b48fd",
+    "En": "East Point",
+    "Zh": "东点"
+  },
+  {
+    "Name": "Map_Room_070_100_011",
+    "Guid": "b50ad258-a2cd-4f73-a519-4b415bdf9dd2",
+    "En": "Mid Point",
+    "Zh": "中点"
+  },
+  {
+    "Name": "Map_Room_070_100_012",
+    "Guid": "b2a33087-100e-40fc-819e-5d1999c23d34",
+    "En": "West Point",
+    "Zh": "西点"
+  },
+  {
+    "Name": "Map_Room_070_100_013",
+    "Guid": "d4b6df15-dddb-43ac-a909-cbb57e47484e",
+    "En": "Logistics Warehouse 1F",
+    "Zh": "鹰之星物流仓库1F"
+  },
+  {
+    "Name": "Map_Room_070_100_014",
+    "Guid": "0e31b6aa-62b8-4d0e-a8c0-11ca055cef88",
+    "En": "Logistics Warehouse 2F",
+    "Zh": "鹰之星物流仓库2F"
+  },
+  {
+    "Name": "Map_Room_070_100_015",
+    "Guid": "87f89d1f-0325-4d05-869f-7e24f968c1be",
+    "En": "Logistics Warehouse Roof",
+    "Zh": "鹰之星物流仓库屋顶"
+  },
+  {
+    "Name": "Map_Room_070_100_016",
+    "Guid": "fe5262ac-c45a-422f-96fa-56ba8fef90e4",
+    "En": "Cedarbrook\r\nApartments 1F",
+    "Zh": "雪松溪公寓 1F"
+  },
+  {
+    "Name": "Map_Room_070_100_017",
+    "Guid": "cc16dbc5-0306-4932-87e7-31e92841ed61",
+    "En": "Cedarbrook\r\nApartments Roof",
+    "Zh": "雪松溪公寓屋顶"
+  },
+  {
+    "Name": "Map_Room_400_001_000",
+    "Guid": "8d9a69f6-9258-48f2-bfe2-b2b9ddcc6bcc",
+    "En": "Main Hall",
+    "Zh": "大厅"
+  },
+  {
+    "Name": "Map_Room_400_001_001",
+    "Guid": "db0e86a0-bec9-496b-a6bf-7604939fa7a2",
+    "En": "Entrance",
+    "Zh": "入口"
+  },
+  {
+    "Name": "Map_Room_400_001_002",
+    "Guid": "d3074b3c-d8d5-44c1-b5a4-cc5fca9b4222",
+    "En": "West Office",
+    "Zh": "西侧办公室"
+  },
+  {
+    "Name": "Map_Room_400_001_003",
+    "Guid": "a9e34947-80ca-4534-a9cb-bebc49f1e872",
+    "En": "Operations\r\nRoom",
+    "Zh": "指挥室"
+  },
+  {
+    "Name": "Map_Room_400_001_004",
+    "Guid": "99970d7d-75ef-42a8-a508-bf044f205e1b",
+    "En": "Reception",
+    "Zh": "接待处"
+  },
+  {
+    "Name": "Map_Room_400_001_005",
+    "Guid": "7a6e610c-7e05-4cf3-9683-6d0f8ed29767",
+    "En": "East Office",
+    "Zh": "东侧办公室"
+  },
+  {
+    "Name": "Map_Room_400_001_006",
+    "Guid": "251565fc-5759-4f01-ad1c-010cecabc226",
+    "En": "Press\r\nRoom",
+    "Zh": "记者室"
+  },
+  {
+    "Name": "Map_Room_400_002_000",
+    "Guid": "bd199d2b-b5cf-4290-a2ef-685e3cf16b57",
+    "En": "Library",
+    "Zh": "图书室"
+  },
+  {
+    "Name": "Map_Room_400_002_001",
+    "Guid": "f482be92-0bc2-448f-97dd-31d3df31f8e2",
+    "En": "Lounge",
+    "Zh": "交谊厅"
+  },
+  {
+    "Name": "Map_Room_400_002_002",
+    "Guid": "f490df74-79a3-46f1-b5f7-2dcf7cb57218",
+    "En": "S.T.A.R.S. Office",
+    "Zh": "S.T.A.R.S.办公室"
+  },
+  {
+    "Name": "Map_Room_400_002_003",
+    "Guid": "5153ea77-6529-4e53-9105-3bc235d843ff",
+    "En": "Waiting\r\nRoom",
+    "Zh": "等候室"
+  },
+  {
+    "Name": "Map_Room_400_002_004",
+    "Guid": "5d255e6a-3046-4794-8cfe-df1e732cd6a6",
+    "En": "Private Collection\r\nRoom",
+    "Zh": "私人收藏室"
+  },
+  {
+    "Name": "Map_Room_400_002_005",
+    "Guid": "2846a0ca-ff60-4de3-ab16-6c4f0f0ea116",
+    "En": "Chief's\r\nOffice",
+    "Zh": "局长办公室"
+  },
+  {
+    "Name": "Map_Room_400_003_000",
+    "Guid": "b517e026-7935-43ab-a497-3f29735f89e0",
+    "En": "Library",
+    "Zh": "图书室"
+  },
+  {
+    "Name": "Map_Room_400_101_000",
+    "Guid": "c84f3e26-7c9d-4b7c-aac1-9da4bdec7dff",
+    "En": "Parking Garage",
+    "Zh": "停车场"
+  },
+  {
+    "Name": "Map_Room_080_001_000",
+    "Guid": "96a06db4-0d74-4f32-ae3e-6e0b03ccf16e",
+    "En": "Gun Shop Kendo",
+    "Zh": "肯多枪械店"
+  },
+  {
+    "Name": "Map_Room_080_001_001",
+    "Guid": "8fe4ebc1-577c-456f-923e-d77ad4b04c76",
+    "En": "Basketball Court",
+    "Zh": "篮球场"
+  },
+  {
+    "Name": "Map_Room_080_101",
+    "Guid": "3140930b-69f7-4e6c-9a33-2557a5f9e67d",
+    "En": "Blackthorn Station",
+    "Zh": "布莱克索恩站"
+  },
+  {
+    "Name": "Map_Room_080_102",
+    "Guid": "66535e08-49c3-4b76-9b6e-6cb6ad8f1903",
+    "En": "Blackthorn Station\r\nPlatform",
+    "Zh": "布莱克索恩站站台"
+  },
+  {
+    "Name": "Map_Room_080_103",
+    "Guid": "dce19ce3-d8e0-424c-b79a-1377eac78885",
+    "En": "Service Entrance",
+    "Zh": "装卸入口"
+  },
+  {
+    "Name": "Map_Room_080_104",
+    "Guid": "dd410545-bd4f-49de-9b13-6a7095b71378",
+    "En": "Tunnel",
+    "Zh": "地下坑洞"
+  },
+  {
+    "Name": "Map_Area_090",
+    "Guid": "e7d9ad59-666d-42f4-923b-1d64a16d0a58",
+    "En": "ARK",
+    "Zh": "方舟"
+  },
+  {
+    "Name": "Map_Room_090_001_000",
+    "Guid": "e7a00afe-a9a8-4bdd-b36a-90e223938ab1",
+    "En": "Loading Dock",
+    "Zh": "装卸区"
+  },
+  {
+    "Name": "Map_Room_090_001_003",
+    "Guid": "7ffc6fd8-bb54-4736-adf5-2606cc74d22f",
+    "En": "Staff Room",
+    "Zh": "员工室"
+  },
+  {
+    "Name": "Map_Room_090_001_004",
+    "Guid": "41fc7975-4dbe-4032-bd99-2bc4e092560d",
+    "En": "Server Room",
+    "Zh": "服务器室"
+  },
+  {
+    "Name": "Map_Room_090_001_007",
+    "Guid": "6c7e829e-abbf-4cd7-9a20-cb83238edbbe",
+    "En": "Guest Lounge",
+    "Zh": "会客室"
+  },
+  {
+    "Name": "Map_Room_090_001_008",
+    "Guid": "2f2bbdbf-f97e-4dd3-94fa-8e6a63a54ffc",
+    "En": "Entrance",
+    "Zh": "入口"
+  },
+  {
+    "Name": "Map_Room_090_001_009",
+    "Guid": "64695f09-4f9d-4ba9-a21b-12734d13623e",
+    "En": "Stockroom",
+    "Zh": "库房"
+  },
+  {
+    "Name": "Map_Room_090_001_011",
+    "Guid": "3fd6d296-c1d5-4744-acb8-1a48e70bd2b1",
+    "En": "Central Refining\r\nSystem: PANDORA",
+    "Zh": "中央精炼系统：潘多拉"
+  },
+  {
+    "Name": "Map_Room_090_001_012",
+    "Guid": "de6bf25f-8607-4e33-ad81-d6f03ccc5b63",
+    "En": "PANDORA",
+    "Zh": "潘多拉"
+  },
+  {
+    "Name": "Map_Room_090_101_000",
+    "Guid": "0d09768b-2fea-44ad-8d5b-b83ba2a05e79",
+    "En": "Central Portal",
+    "Zh": "中央入口"
+  },
+  {
+    "Name": "Map_Room_090_101_001",
+    "Guid": "0bd35316-a937-4b5e-8923-b98ab409607c",
+    "En": "Service\r\nCorridor",
+    "Zh": "后勤通道"
+  },
+  {
+    "Name": "Map_Room_090_102_000",
+    "Guid": "a4af2645-2a2b-499b-8ef2-87f8f6330a19",
+    "En": "Anteroom",
+    "Zh": "候见室"
+  },
+  {
+    "Name": "Map_Room_090_102_001",
+    "Guid": "10616813-c166-43a7-87e6-0834745e62ef",
+    "En": "Bioweapon Repository 05",
+    "Zh": "生物武器储存室 05"
+  },
+  {
+    "Name": "Map_Room_090_102_002",
+    "Guid": "921e3407-e363-4844-92f9-5abef86a5fcf",
+    "En": "Operations Room",
+    "Zh": "控制室"
+  },
+  {
+    "Name": "Map_Room_090_102_003",
+    "Guid": "522944d6-3135-43c7-9163-4e8acdd4fceb",
+    "En": "Study",
+    "Zh": "书房"
+  },
+  {
+    "Name": "Map_Room_090_102_004",
+    "Guid": "df313985-6b9f-44e1-86d7-2aa901eea5f2",
+    "En": "Archives",
+    "Zh": "记录管理室"
+  },
+  {
+    "Name": "Map_Room_090_102_005",
+    "Guid": "8beadcec-13fd-43a9-aa90-7aa6ecbd0d7e",
+    "En": "Lobby",
+    "Zh": "大厅"
+  },
+  {
+    "Name": "Map_Room_090_102_006",
+    "Guid": "67c67770-aef1-4727-b388-0b6734db8a80",
+    "En": "Monitor\r\nControl Room",
+    "Zh": "警备室"
+  },
+  {
+    "Name": "Map_Room_090_103_007",
+    "Guid": "77d0cc1b-080f-4adf-99d3-04315e16262a",
+    "En": "Entrance",
+    "Zh": "入口"
+  },
+  {
+    "Name": "Map_Room_090_102_007",
+    "Guid": "33d32e90-19fc-4549-b63a-ff38de54f69c",
+    "En": "Cleanroom",
+    "Zh": "洁净室"
+  },
+  {
+    "Name": "Map_Room_090_102_008",
+    "Guid": "a6b71e55-9838-44e1-b20a-e9b25e0d6b35",
+    "En": "Chemical Storage",
+    "Zh": "化学品储存室"
+  },
+  {
+    "Name": "Map_Room_090_102_009",
+    "Guid": "083c6447-1d34-4389-8329-9ca85d39edbd",
+    "En": "Sterilization\r\nChamber",
+    "Zh": "灭菌室"
+  },
+  {
+    "Name": "Map_Room_090_102_010",
+    "Guid": "a25ddb09-bd25-413c-b61b-596b793d7bda",
+    "En": "Bioweapon Repository 02",
+    "Zh": "生物武器储存室 02"
+  },
+  {
+    "Name": "Map_Room_090_102_011",
+    "Guid": "0477c835-546d-47a3-8b24-e36213292cf5",
+    "En": "Lab Entrance",
+    "Zh": "实验区入口"
+  },
+  {
+    "Name": "Map_Room_090_104_001",
+    "Guid": "04dc1ff6-266e-48d2-90a2-d5d9fd5c95b4",
+    "En": "B4 Staff Room",
+    "Zh": "B4员工室"
+  },
+  {
+    "Name": "Map_Room_090_104_002",
+    "Guid": "aee3591b-9324-4e58-ac2d-271ef8341f36",
+    "En": "Bioweapon Repository 11",
+    "Zh": "生物武器储存室 11"
+  },
+  {
+    "Name": "Map_Room_090_104_003",
+    "Guid": "a06c9aad-e47e-43df-8ddc-7fb28dd4fe37",
+    "En": "Systems\r\nManagement",
+    "Zh": "系统管理室"
+  },
+  {
+    "Name": "Map_Room_090_104_004",
+    "Guid": "9f3bde45-8ba5-4787-9eec-b669c9432613",
+    "En": "Dump\r\nControl Room",
+    "Zh": "废弃场控制室"
+  },
+  {
+    "Name": "Map_Room_090_104_005",
+    "Guid": "8f0ce6cb-d963-4e6e-a64c-53723116c670",
+    "En": "Back Room",
+    "Zh": "后门"
+  },
+  {
+    "Name": "Map_Room_090_104_006",
+    "Guid": "14d81d07-da93-4e9f-b8b1-2c78fc1a1d18",
+    "En": "Dump",
+    "Zh": "废弃场"
+  },
+  {
+    "Name": "Map_Room_090_105_000",
+    "Guid": "d08f4165-db9f-4f67-973f-626e66062124",
+    "En": "Bioweapon Repository 12",
+    "Zh": "生物武器储存室 12"
+  },
+  {
+    "Name": "Map_Room_090_105_001",
+    "Guid": "864cb829-3279-4ef6-8e35-618848e8eeba",
+    "En": "Generator\r\nRoom",
+    "Zh": "供电室"
+  },
+  {
+    "Name": "Map_Room_090_106_000",
+    "Guid": "97cf80a2-8f97-4710-a1f1-c09b126907be",
+    "En": "Central Refining System:\r\nPANDORA Bottom Floor",
+    "Zh": "中央精炼系统：潘多拉最下层"
+  },
+  {
+    "Name": "Map_World_001",
+    "Guid": "0f12ae76-c381-456d-a570-861b00565bd8",
+    "En": "Elbridge",
+    "Zh": "艾尔布里奇"
+  },
+  {
+    "Name": "Map_World_002",
+    "Guid": "6b521a66-2bab-4bf0-bbe2-5ba7245c51de",
+    "En": "Rhodes Hill",
+    "Zh": "罗兹山"
+  },
+  {
+    "Name": "Map_World_003",
+    "Guid": "a7f204e0-dab2-403d-bc4d-870bf78459e9",
+    "En": "Wrenwood",
+    "Zh": "鹪木市"
+  },
+  {
+    "Name": "Map_World_004",
+    "Guid": "2504bf12-c024-4d42-b0bb-1b59d030c04b",
+    "En": "East Raccoon City",
+    "Zh": "浣熊市东部"
+  },
+  {
+    "Name": "Map_World_005",
+    "Guid": "dc1612e3-f9d3-4a55-9f8e-e474c53f7385",
+    "En": "Raccoon City Center",
+    "Zh": "浣熊市中心"
+  },
+  {
+    "Name": "Map_World_006",
+    "Guid": "c1ac69fa-29bb-4522-a841-4b903dd22278",
+    "En": "Crater Center",
+    "Zh": "爆心"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_000",
+    "Guid": "ee4ac2cf-a590-4e28-aef2-0c500fd528bc",
+    "En": "Main Street",
+    "Zh": "鹪木市大街"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_001",
+    "Guid": "e717b103-4f7e-420d-9f77-3cf865a72d76",
+    "En": "Care Center: Rehabilitation Ward",
+    "Zh": "疗养院\u3000多人病房"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_002",
+    "Guid": "a4eb79e4-5d75-451b-a58d-e6a36205d51a",
+    "En": "Care Center",
+    "Zh": "疗养院"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_003",
+    "Guid": "e6d4a900-9e23-4ad1-a53b-4b6faff538f6",
+    "En": "East Raccoon City: Central Camp",
+    "Zh": "浣熊市东部：中央营地"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_004",
+    "Guid": "22869918-f4e7-41c5-8059-37cc28b3aea2",
+    "En": "East Raccoon City: Streets",
+    "Zh": "浣熊市东部：大街"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_005",
+    "Guid": "64f8b2e5-d974-4276-a2bc-66b6567b03a4",
+    "En": "Blister Borne",
+    "Zh": "疱源丧尸"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_006",
+    "Guid": "36038ab0-104d-49ef-bce0-3e33c1ef9bff",
+    "En": "Super Tyrant",
+    "Zh": "超级暴君"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_007",
+    "Guid": "2eb35876-27dc-4b85-b8c6-67cf1861494f",
+    "En": "The Commander",
+    "Zh": "精英卫队指挥官"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_008",
+    "Guid": "b5d1312e-64e4-45af-80b2-2eda8b8ba165",
+    "En": "Victor",
+    "Zh": "维克多"
+  },
+  {
+    "Name": "Map_Gimmick_LMD_000",
+    "Guid": "e4a8895e-a6bf-4c83-aea6-e125f7adda3e",
+    "En": "[Lv.2] Care Center: Rehabilitation Ward",
+    "Zh": "Lv. 2\u3000疗养院\u3000多人病房"
+  },
+  {
+    "Name": "Map_Gimmick_LMD_001",
+    "Guid": "7625eb91-4f66-4132-ae72-8d3bdc287c4b",
+    "En": "[Lv.5] Care Center",
+    "Zh": "Lv. 5 疗养院"
+  },
+  {
+    "Name": "Map_Gimmick_LMD_002",
+    "Guid": "13909720-6ede-489d-9573-549cc254e038",
+    "En": "[Lv.9] East Raccoon City: Central Camp",
+    "Zh": "Lv. 9 浣熊市东部：中央营地"
+  },
+  {
+    "Name": "Map_Gimmick_LMD_003",
+    "Guid": "f8dbc26f-9edf-4bda-8537-2fb19e273d4f",
+    "En": "[Lv.9] East Raccoon City: Streets",
+    "Zh": "Lv. 9 浣熊市东部：大街"
+  },
+  {
+    "Name": "Map_Gimmick_LMD_004",
+    "Guid": "50cf4bd8-e198-41af-9658-a2869602332d",
+    "En": "[Lv.10] Blister Borne",
+    "Zh": "Lv. 10\u3000疱源丧尸"
+  },
+  {
+    "Name": "Map_Gimmick_LMD_005",
+    "Guid": "7b7e36dd-e239-4ffc-95ff-2a84f8143e7a",
+    "En": "[Lv.12] Super Tyrant",
+    "Zh": "Lv. 12\u3000超级暴君"
+  },
+  {
+    "Name": "Map_Gimmick_LMD_006",
+    "Guid": "2f2333e3-7e81-451d-8c5b-b1f7eb9aa896",
+    "En": "[Lv.11] The Commander",
+    "Zh": "Lv. 11\u3000精英卫队指挥官"
+  },
+  {
+    "Name": "Map_Gimmick_LMD_007",
+    "Guid": "26f05e1a-1742-4787-b305-f4e9ecf30846",
+    "En": "[Lv.20] Victor",
+    "Zh": "Lv. 20\u3000维克多"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_Lv_000",
+    "Guid": "d2ca766f-5eee-4e66-a865-b104f297f146",
+    "En": "Lv. 1",
+    "Zh": "Lv. 1"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_Lv_001",
+    "Guid": "08cb675f-a599-492c-b940-c5ed214db84c",
+    "En": "Lv. 2",
+    "Zh": "Lv. 2"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_Lv_002",
+    "Guid": "cb63133f-4abf-4550-b332-ed37cb561126",
+    "En": "Lv. 5",
+    "Zh": "Lv. 5"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_Lv_003",
+    "Guid": "2008aa3b-4902-4108-962f-4be3aa6d8e38",
+    "En": "Lv. 9",
+    "Zh": "Lv. 9"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_Lv_004",
+    "Guid": "8070f4e4-3083-420c-86f0-d668d4f72016",
+    "En": "Lv. 9",
+    "Zh": "Lv. 9"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_Lv_005",
+    "Guid": "29ee00f4-620a-47bf-8064-0b1f782cad99",
+    "En": "Lv. 10",
+    "Zh": "Lv. 10"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_Lv_006",
+    "Guid": "c1c6eea3-bd63-4836-a213-c7c394cb5603",
+    "En": "Lv. 12",
+    "Zh": "Lv. 12"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_Lv_007",
+    "Guid": "ae2891bc-485d-420b-bb67-8461c023094b",
+    "En": "Lv. 11",
+    "Zh": "Lv. 11"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_Lv_008",
+    "Guid": "c4678ca9-f6f8-43da-97db-1ed73c43c537",
+    "En": "Lv. 20",
+    "Zh": "Lv. 20"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_000_1",
+    "Guid": "8e742124-24b4-4dc8-a180-5f8663875f20",
+    "En": "Main Street",
+    "Zh": "鹪木市大街"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_001_1",
+    "Guid": "495198e7-f86d-4e80-9d61-c50e4ec4f025",
+    "En": "Care Center:\r\nRehabilitation Ward",
+    "Zh": "疗养院\u3000多人病房"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_002_1",
+    "Guid": "08f09738-22dd-456f-a12a-1e663b3881c9",
+    "En": "Care Center",
+    "Zh": "疗养院"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_003_1",
+    "Guid": "8b4a77bc-a6fa-4b1e-97e3-9f2c1f5b1269",
+    "En": "East Raccoon City:\r\nCentral Camp",
+    "Zh": "浣熊市东部\r\n中央营地"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_004_1",
+    "Guid": "7b59ce7b-9d6d-42cf-9cf4-20b9773d9c70",
+    "En": "East Raccoon City:\r\nStreets",
+    "Zh": "浣熊市东部\r\n大街"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_005_1",
+    "Guid": "17f1040d-cd7f-49e1-a00a-357278385959",
+    "En": "Blister Borne",
+    "Zh": "疱源丧尸"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_006_1",
+    "Guid": "35875546-5f23-4c2b-af07-d7d93e5bdbc1",
+    "En": "Super Tyrant",
+    "Zh": "超级暴君"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_007_1",
+    "Guid": "aed5ec45-0dd7-4dd0-a8f4-85a83a758ddd",
+    "En": "The Commander",
+    "Zh": "精英卫队指挥官"
+  },
+  {
+    "Name": "End_Contents_LMD_Area_008_1",
+    "Guid": "af2aaf74-9db1-487d-828c-21db63843107",
+    "En": "Victor",
+    "Zh": "维克多"
+  }
+]

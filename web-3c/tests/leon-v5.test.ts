@@ -40,6 +40,7 @@ test('FeelConfig v5 speeds equal the decoded root speeds of the forward loops', 
   near(defaultFeel.movement.walkSpeedMps.value, LEON_ROOT_SPEED.walk, 0.01, 'walk feel');
   near(defaultFeel.movement.sprintSpeedMps.value, LEON_ROOT_SPEED.run, 0.01, 'sprint feel');
   for (const clip of LEON_WALK) near(speed(100, clip.id), 1.10, 0.02, `aim loop ${clip.id}`);
+  // 导出的动作树保留视图所复现的四向环形混合。
   // The exported tree keeps the circular four-way blend that the view reproduces.
   const tree = source.motionTrees.find(({ name }) => name === 'ch0100_Hold_strafe')!;
   const blend = tree.nodes.find(({ type }) => type === 'OctSyncBlendNode')!;
@@ -55,9 +56,9 @@ test('heading turns toward travel while lowered and to camera yaw plus the hold 
   const offset = defaultFeel.movement.holdYawOffsetRad.value;
   const turn = defaultFeel.movement.turnSpeedRadPerS.value / 60;
   const course: Partial<InputSnapshot>[] = [
-    ...Array.from({ length: 40 }, () => ({ moveX: 1 })),        // walk right relative to the camera
-    ...Array.from({ length: 20 }, () => ({})),                  // stop keeps the heading
-    ...Array.from({ length: 240 }, () => ({ aimHeld: true })),  // raise turns back to the camera (aimChaseS lag)
+    ...Array.from({ length: 40 }, () => ({ moveX: 1 })),        // 相对镜头向右走 / walk right relative to the camera
+    ...Array.from({ length: 20 }, () => ({})),                  // 停步时保持角色朝向 / stop keeps the heading
+    ...Array.from({ length: 240 }, () => ({ aimHeld: true })),  // 举枪时转回镜头朝向，带 aimChaseS 滞后 / raise turns back to the camera (aimChaseS lag)
   ];
   const run = await drive(course);
   const yaw = (i: number) => run[i].state.character.yawRad;
@@ -67,8 +68,10 @@ test('heading turns toward travel while lowered and to camera yaw plus the hold 
   }
   near(yaw(39), -Math.PI / 2, 1e-6, 'faces right');
   near(yaw(59), -Math.PI / 2, 1e-6, 'keeps heading when idle');
+  // 镜头偏航叠加了 ±0.25° 的瞄准晃动，允许相应误差。
   // The camera yaw carries the ±0.25° aim sway, so allow that much.
   near(yaw(299), run[299].state.camera.yawRad + offset, 0.006, 'aim heading');
+  // 身体转向滞后时，报告剩余朝向差，供上半身扭转和转身动画混合使用。
   // While the body lags, the remaining difference is reported for the upper-body twist and the wheel blend.
   near(run[299].pose.aim.yawTwistRad, 0, 0.006, 'settled twist');
   assert.ok(Math.abs(run[95].pose.aim.yawTwistRad) > 0.1, 'twist covers the lag once the raise has finished');
@@ -86,6 +89,7 @@ test('lowered travel uses the carry-gun phase, aimed travel the strafe phase, an
   for (let i = 1; i < walking.length; i++) {
     const advance = walking[i].pose.walk.carryCycles - walking[i - 1].pose.walk.carryCycles;
     const { x, z } = walking[i].state.character.velocity;
+    // 碰撞舍入和方向混合使模拟步速度与动画步幅对应速度允许约 1% 的差异。
     // Collision rounding and the direction crossfade allow about 1% between the step speed and the stride.
     near(advance, Math.hypot(x, z) / 60 / LEON_MOVE_WALK[0].distanceM, 0.01 * Math.hypot(x, z) / 60 / LEON_MOVE_WALK[0].distanceM, 'carry phase');
     assert.equal(walking[i].pose.walk.hold, 0);
@@ -94,6 +98,7 @@ test('lowered travel uses the carry-gun phase, aimed travel the strafe phase, an
   const aimed = run.slice(160, 180);
   assert.ok(aimed.every(({ pose }) => pose.walk.hold === 1 && pose.walk.run < 0.01));
   for (let i = 1; i < aimed.length; i++) {
+    // 持枪偏移让身体偏离移动方向 9°，因此环形混合会带入侧向移动循环。
     // The hold offset turns the body 9° off the travel line, so the circular blend mixes in a side loop.
     const { velocity: { x, z }, yawRad } = aimed[i].state.character;
     const right = Math.cos(yawRad) * x - Math.sin(yawRad) * z;
@@ -109,6 +114,7 @@ test('camera kick follows the arm0000 recoil curve after the shot and never move
     { aimHeld: true, firePressed: true },
     ...Array.from({ length: 200 }, () => ({ aimHeld: true })),
   ];
+  // 关闭瞄准晃动后，开火后的俯仰偏移只来自武器后坐。
   // Without the aim sway, the only pitch offset after the shot is the recoil kick.
   const { aimSwayDeg: _sway, ...camera } = defaultFeel.camera;
   void _sway;
@@ -139,6 +145,7 @@ test('optional carry-gun clips and the spine pitch layer drive the Leon view whe
   leon.draw(aimed);
   const pitched = spine();
   leon.draw({ ...aimed, aim: { ...aimed.aim, pitchRad: 0 } });
+  // 腰、腹、胸的权重（0.25 + 0.25 + 0.5）累加，使最上方的脊柱关节获得完整俯仰角。
   // Waist, stomach and chest shares (0.25 + 0.25 + 0.5) add up to the full pitch at the top spine joint.
   near(pitched.angleTo(spine()), Math.abs(aimed.aim.pitchRad), 0.01, 'spine pitch');
   const walking = run[99].pose;

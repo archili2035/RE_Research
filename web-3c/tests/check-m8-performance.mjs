@@ -33,6 +33,7 @@ async function recordRhodes() {
       doorOpened ||= batch.some(event => event.type === 'door.changed' && event.subjectId === rhodesFixture.door && event.open);
     },
   });
+  // 录制路线前先在出生点稳定下来。浏览器预热时也在此处空跑。
   // Settle at the spawn before recording the route. The browser also idles there during warmup.
   let state = room.initial;
   for (let i = 0; i < 120; i++) state = step();
@@ -45,6 +46,7 @@ async function recordRhodes() {
   }
   assert.ok(doorOpened && navigator.reached(state.character.position), 'Rhodes must finish in the medication room');
   route.at(-1)[0] = 'medication-room';
+  // 逐步输入记录中只需要最后一个检查点。
   // Only the final checkpoint is needed from the per-tick input recording.
   const end = state.character.position;
   return {
@@ -143,6 +145,7 @@ const profile = await mkdtemp(join(tempRoot, 'web-3c-m8-'));
 let chrome;
 let exited;
 try {
+  // 常规启动 Chromium 时，默认上下文会保留真实的标签页可见性。
   // A normal Chromium launch preserves genuine tab visibility in its default context.
   chrome = spawn(process.env.CHROMIUM_EXECUTABLE || chromium.executablePath(), [
     '--user-data-dir=' + profile, '--remote-debugging-port=0', '--no-first-run',

@@ -92,6 +92,7 @@ function installRecorder() {
         ctx.drawImage(source, 0, 0, output.width, output.height);
         const pixel = [...ctx.getImageData(...center, 1, 1).data];
 
+        // 将实际 DOM 准星的位置和固定步进标签绘入录制画面。
         // Burn in the position of the actual DOM crosshair and the fixed-step labels.
         ctx.strokeStyle = '#eef8f9';
         ctx.lineWidth = 1;

@@ -45,6 +45,8 @@ function showError(message: string) {
   errorMessage.hidden = !message;
 }
 
+// 文件、站内样本和粘贴共用一个递增编号，防止较早的异步读取覆盖最新导入。
+// Files, samples and pasted input share a sequence number so an older asynchronous read cannot replace a newer import.
 function beginImport() {
   showError('');
   sampleStatus.textContent = '';

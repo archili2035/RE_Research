@@ -119,7 +119,7 @@ def parse_pak(path):
         entries.append((h64, offset, csize, dsize, attr, checksum))
     return f, entries, feature, chunk_map
 
-def extract(f, entry, feature, chunk_map):
+def extract(f, entry, feature, chunk_map, decompress_zstd=None):
     h64, offset, csize, dsize, attr, checksum = entry
     comp = attr & 0xF
     enc = (attr & 0x00FF0000) >> 16
@@ -127,7 +127,7 @@ def extract(f, entry, feature, chunk_map):
     if comp == 0:  # NONE
         if feature in (40, 44) and attr in (0x1000000, 0x1000400, 0x1000800, 0x1000C00):
             # chunked
-            data = unwrap_chunks(f, csize, dsize, offset, chunk_map)
+            data = unwrap_chunks(f, csize, dsize, offset, chunk_map, decompress_zstd)
         else:
             data = f.read(csize)
     elif comp in (1, 2):
@@ -138,19 +138,24 @@ def extract(f, entry, feature, chunk_map):
             import zlib
             data = zlib.decompress(raw, -15)  # raw deflate
         else:
-            import zstandard
-            data = zstandard.ZstdDecompressor().decompress(raw, max_output_size=dsize)
+            if decompress_zstd is None:
+                import zstandard
+                data = zstandard.ZstdDecompressor().decompress(raw, max_output_size=dsize)
+            else:
+                data = decompress_zstd(raw, dsize)
     else:
         raise Exception(f"unknown comp {comp}")
     return data
 
-def unwrap_chunks(f, csize, dsize, start_chunk_id, chunk_map):
-    import zstandard
+def unwrap_chunks(f, csize, dsize, start_chunk_id, chunk_map, decompress_zstd=None):
     remain = csize
     cid = start_chunk_id
     out = bytearray()
     MAXC = 524288
-    dctx = zstandard.ZstdDecompressor()
+    if decompress_zstd is None:
+        import zstandard
+        dctx = zstandard.ZstdDecompressor()
+        decompress_zstd = lambda data, size: dctx.decompress(data)
     while remain > 0:
         coff, csz = chunk_map[cid]
         f.seek(coff, 0)
@@ -158,7 +163,7 @@ def unwrap_chunks(f, csize, dsize, start_chunk_id, chunk_map):
         if csz == MAXC:
             out += buf
         else:
-            out += dctx.decompress(buf)
+            out += decompress_zstd(buf, MAXC)
         cid += 1
         remain -= csz
     return bytes(out[:dsize])

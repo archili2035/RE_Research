@@ -37,6 +37,7 @@ function prepareAdditive(animation: AnimationClip, reference: AnimationClip, tim
       throw new Error(`基准姿态缺少轨道：${track.name}`);
     }
   }
+  // 设为 1 fps 后，Three.js 的参考帧参数可直接以秒表示时间。
   // Using 1 fps lets the Three.js reference-frame parameter express time directly in seconds.
   return AnimationUtils.makeClipAdditive(additive, timeS, reference, 1);
 }

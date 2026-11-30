@@ -9,6 +9,7 @@ import { createSimulation } from '../src/simulation.ts';
 import { targetLook } from './test-room-route.mjs';
 
 test('M6 fixed route hits the target, reloads and crosses a repeatable collision door', async () => {
+  // 下面手写的路线沿用 v4 步数，发布的 v5 路线由 M7 覆盖。
   // The hand-written route below keeps the v4 step counts; the shipped v5 route is covered by M7.
   const room = await createTestRoom(testRoom, undefined, withLegacyMovement(defaultFeel));
   const door = testRoom.doors[0];
@@ -47,6 +48,7 @@ test('M6 fixed route hits the target, reloads and crosses a repeatable collision
   const raise = advance({ aimHeld: true, firePressed: true, ...targetLook });
   assert.equal(raise.action.phase, 'raising');
   assert.deepEqual([raise.action.magazine, raise.action.reserve], [8, 16]);
+  // 在 HoldStartShoot 分支中，举枪达到 holdStartShootS（0.25 秒，15 步）后，缓冲的射击请求会结束举枪。
   // HoldStartShoot: the buffered shot ends the raise once it has run holdStartShootS (0.25 s, 15 steps).
   advance({ aimHeld: true }, 15);
   assert.deepEqual(events.map(({ type }) => type), ['action.recovered', 'action.accepted']);

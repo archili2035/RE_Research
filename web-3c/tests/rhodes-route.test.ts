@@ -73,6 +73,7 @@ test('Rhodes Hill greybox: 2F gallery -> stairs -> Central Hall -> guard office 
   assert.ok(enteredGuardOffice, 'walked through the guard office');
   assert.ok(Math.hypot(last.x - end.x, last.z - end.z) < 0.6, `reached medication room (${end.x.toFixed(2)}, ${end.y.toFixed(2)}, ${end.z.toFixed(2)}) wp ${navigator.index}/${points.length}`);
   assert.ok(end.y < 1.7, 'stepped down into the medication room');
+  // 步行下陡台阶进入药品室时，下落速度接近 4.5 米/秒。真从楼廊掉下时，下落速度将超过 6 米/秒。
   // Walking down the steep steps into the medication room peaks near -4.5 m/s; a real drop off the gallery would exceed -6.
   assert.ok(minVy > -6, `no long falls (min vy ${minVy.toFixed(2)} at ${JSON.stringify(worst)})`);
   console.log(JSON.stringify({ ticks, seconds: +(ticks / 60).toFixed(1), minHallY: +minHallY.toFixed(3), minVy: +minVy.toFixed(2), end }));

@@ -1,3 +1,4 @@
+// 在 M4 视频校准所用的站立瞄准姿势下，将 wp0100 枪口（vfx_muzzle1）投影到画面并与准星比较。参考枪口在准星左侧约 9–10% 画面宽度、下方约 4–5% 画面高度，见 reports/web-3c/m4-video-calibration.md。在 web-3c 下运行 node tests/record-muzzle-offset.ts。
 // Projects the wp0100 muzzle (vfx_muzzle1) against the crosshair after the standing aim used by the
 // M4 video calibration (reports/web-3c/m4-video-calibration.md: reference muzzle about 9–10% W left, 4–5% H below).
 // Run from web-3c: node tests/record-muzzle-offset.ts
@@ -32,6 +33,7 @@ for (const offsetDeg of [0, -9, 9]) {
   cam.position.set(s.camera.position.x, s.camera.position.y, s.camera.position.z);
   cam.rotation.set(s.camera.pitchRad, s.camera.yawRad, 0, 'YXZ'); cam.updateMatrixWorld();
   const p = muzzle.clone().project(cam);
+  // 以角色脚底为原点、按右、上、前方向表示枪口位置，供两段式射击射线查询使用。
   // Muzzle in the character frame (right, up, forward from the feet), used by the two-segment shot ray.
   const d = muzzle.clone().sub(new Vector3(s.character.position.x, s.character.position.y, s.character.position.z));
   const yaw = s.character.yawRad;
