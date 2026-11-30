@@ -800,6 +800,120 @@ test('Leon ready directional gait survives diagonals, reversal, wall contact and
   await checkDirectionalGait(false, process.env.LEON_READY_EVIDENCE);
 });
 
+test('M5 capture sequence: Leon layers moving and standing shots, then hands off lower to normal reload', async () => {
+  const assets = loadLeonAssets();
+  const leon = createLeonView(assets, undefined, { upperBodyPitch: false });
+  const player = createPlayerView(leon);
+  const room = await createTestRoom(undefined, manifest);
+  const neutral = createInputBuffer().sample(0);
+  // Web fixed steps. Capture callback intervals identify the behaviors in action-rules.md.
+  const raise = 16, movingFire = 67, stop = 95, standingFire = 146, lower = 170, reload = 190;
+  const events: GameEvent[] = [];
+  const step = createSimulation(room.initial, room.queries, {
+    ...room.stages,
+    sampleInput: (tick) => ({
+      ...neutral, tick, aimHeld: tick >= raise && tick < lower, moveY: tick < stop ? 1 : 0,
+      firePressed: tick === movingFire || tick === standingFire, reloadPressed: tick === reload,
+    }),
+    publish: (_state, _input, batch) => { events.push(...batch); },
+  });
+  const samples = Array.from({ length: reload + 84 }, () => ({ state: step(), pose: room.readActionPose() }));
+  const at = (tick: number) => samples[tick - 1];
+  const draw = ({ state, pose }: ReturnType<typeof at>, overrides: Partial<typeof pose> = {}) =>
+    player.draw(state.character.position, state.character.yawRad, { ...pose, ...overrides }, { x: -10, y: 1.5, z: 5 });
+  const joint = (name: string) => leon.readJoint(name)!;
+  const local = (name: string, parent: string) => {
+    const matrix = joint(parent).invert().multiply(joint(name));
+    return { p: new Vector3().setFromMatrixPosition(matrix), q: new Quaternion().setFromRotationMatrix(matrix).normalize() };
+  };
+  const sourceClip = (id: number) => assets.MOTION_DATA.clips.find((clip) => clip.bank === 100 && clip.id === id)!;
+  const hold = sourceClip(160);
+  const fire = sourceClip(1100);
+  const hand = 'R_Arm_Hand';
+  const handPose = () => local(hand, 'R_Arm_Lower');
+  const assertPose = (actual: ReturnType<typeof local>, expected: ReturnType<typeof local>, message: string) =>
+    assert.ok(actual.p.distanceTo(expected.p) < 1e-6 && actual.q.angleTo(expected.q) < 1e-6, message);
+
+  const raised = events.find((event) => event.type === 'action.recovered' && event.action === 'raise')!.tick;
+  assert.ok(raised < movingFire && at(raised - 1).pose.clip === 'raise');
+  assert.equal(at(raised).state.action.phase, 'aiming');
+  for (let tick = raised; tick <= movingFire + 15; tick++) {
+    const curr = at(tick);
+    const prev = at(tick - 1);
+    const { x, z } = curr.state.character.position;
+    const old = prev.state.character.position;
+    assert.ok(Math.hypot(x - old.x, z - old.z) > 0.001, `ground travel at ${tick}`);
+    assert.ok(curr.pose.walk.cycles > prev.pose.walk.cycles, `gait phase at ${tick}`);
+  }
+
+  const stopped = at(standingFire - 1);
+  assert.equal(stopped.state.action.phase, 'aiming');
+  assert.equal(stopped.pose.walk.blend, 0);
+  assert.equal(stopped.pose.aim.stationaryBlend, 1);
+  const { x: stopX, z: stopZ } = stopped.state.character.position;
+  const { x: endX, z: endZ } = at(standingFire + 15).state.character.position;
+  assert.equal(Math.hypot(endX - stopX, endZ - stopZ), 0);
+  assert.equal(stopped.pose.walk.cycles, at(standingFire + 15).pose.walk.cycles);
+  for (const start of [movingFire, standingFire]) {
+    const shot = at(start + 4);
+    assert.equal(shot.pose.clip, 'fire');
+    assert.equal(shot.pose.holdStartShoot, false);
+    draw(shot);
+    const firedHand = handPose();
+    const firedFoot = joint('L_Leg_Toes');
+    draw(shot, { clip: null });
+    assert.deepEqual(joint('L_Leg_Toes').elements, firedFoot.elements);
+    const base = handPose();
+    const track = fire.tracks.find(({ bone }) => fire.bones[bone].name === hand)!;
+    const time = shot.pose.progress * fire.duration;
+    base.p.add(new Vector3().fromArray(assets.MotionMath.sample(track.position, time, [0, 0, 0])));
+    base.q.multiply(new Quaternion().fromArray(assets.MotionMath.sample(track.rotation, time, [0, 0, 0, 1], true))).normalize();
+    assertPose(firedHand, base, `1100 over the current base at tick ${start + 4}`);
+    if (start === standingFire) {
+      const { idleTimeS, turn, turnTimeS } = shot.pose.aim;
+      const expected = sourceJointPose(assets, hold, hand, idleTimeS % hold.duration);
+      const turnClip = sourceClip(turn > 0 ? 165 : 167);
+      const turned = sourceJointPose(assets, turnClip, hand, turnTimeS % turnClip.duration);
+      expected.p.lerp(turned.p, Math.abs(turn));
+      expected.q.slerp(turned.q, Math.abs(turn));
+      assertPose(handPose(), expected, 'standing shot base samples the hold loop');
+    }
+    assert.equal(at(start + 15).state.action.phase, 'aiming');
+  }
+
+  assert.equal(at(lower).state.action.phase, 'lowering');
+  const outgoing = at(reload - 1);
+  assert.equal(outgoing.state.action.phase, 'ready');
+  assert.ok(outgoing.pose.lowerS > at(lower).pose.lowerS);
+  draw(outgoing);
+  const lastHand = handPose();
+  draw(outgoing, { lowerS: -1 });
+  assert.ok(lastHand.q.angleTo(handPose().q) > 0.01, '161 still provides the outgoing hold-end pose');
+  assert.equal(at(reload).state.action.aiming, false);
+  draw(at(reload));
+  assertPose(handPose(), lastHand, 'reload starts with the last sample of 161');
+  for (let tick = reload; tick < reload + 84; tick++) {
+    assert.equal(at(tick).state.action.phase, 'reloading');
+    assert.equal(at(tick).pose.lowerS, outgoing.pose.lowerS, 'outgoing 161 no longer advances');
+  }
+  const settled = at(reload + 9);
+  draw(settled);
+  const reloadClip = sourceClip(1200);
+  assertPose(handPose(), sourceJointPose(assets, reloadClip, hand, reloadClip.duration * settled.pose.progress),
+    'normal reload samples 1200 on the hand');
+  const spine = local('Spine_1', 'Spine_0');
+  draw(settled, { lowerS: -1 });
+  assertPose(local('Spine_1', 'Spine_0'), spine, 'reload torso no longer mixes 161 after fade-in');
+  assert.equal(at(reload + 84).state.action.phase, 'ready');
+  assert.equal(at(reload + 84).pose.lowerS, -1, 'lower does not return after the reload recovers');
+  assert.deepEqual(events.filter(({ type }) => type === 'weapon.fired' || type === 'ammo.committed')
+    .map((event) => [event.tick, event.order, event.type, ...('magazine' in event ? [event.magazine, event.reserve] : [])]), [
+    [movingFire + 4, 0, 'weapon.fired'], [movingFire + 4, 1, 'ammo.committed', 7, 16],
+    [standingFire + 4, 0, 'weapon.fired'], [standingFire + 4, 1, 'ammo.committed', 6, 16],
+    [reload + 44, 0, 'ammo.committed', 8, 14],
+  ]);
+});
+
 test('Leon follows the full fixed route without altering collisions or ordered weapon and ammo events', async () => {
   const clips = await rehearsalClips();
   const weapon = await loadWeapon();

@@ -1,6 +1,11 @@
 // Usage: node runtime/capture_to_csv.cjs capture.json [output.csv]
 const fs = require('node:fs');
 
+const layer7Fields = [
+  'get_JointMaskID', 'get_ActiveJointMaskID', 'get_JointMaskIDMode', 'get_BlendMode',
+  'get_AppendBlendMode', 'get_AppendBlendRate', 'get_BaseLayerNo', 'get_WorldRotationBlend', 'get_JointCount',
+];
+
 const header = [
   'sample_index', 'unix_seconds', 'status', 'character_hint', 'updater_type', 'x', 'y', 'z',
   'layer_index', 'layer_status', 'motion_bank', 'motion_id', 'motion_frame', 'end_frame', 'speed', 'weight',
@@ -9,15 +14,22 @@ const header = [
   'camera_x', 'camera_y', 'camera_z', 'camera_rotation_x', 'camera_rotation_y', 'camera_rotation_z',
   'camera_rotation_w', 'camera_fov', 'camera_fov_getter',
   'game_delta', 'game_delta_source', 'game_delta_unit', 'game_delta_validation',
+  'camera_source', 'camera_transform_source',
+  'primary_camera_source', 'primary_camera_transform_source', 'primary_camera_object_type', 'primary_camera_status',
+  'primary_camera_x', 'primary_camera_y', 'primary_camera_z',
+  'primary_camera_rotation_x', 'primary_camera_rotation_y', 'primary_camera_rotation_z', 'primary_camera_rotation_w',
+  'primary_camera_fov', 'primary_camera_fov_getter',
+  ...layer7Fields.map(name => 'layer7_' + name), 'layer7_joints_json',
 ];
 function convert(data) {
   if (data.schema !== 're9-3c-capture/1' || !Array.isArray(data.samples)) throw Error('Not a collector capture');
   const rows = [header];
   const delta = data.timing?.game_delta;
   for (const sample of data.samples) {
-    const { position, camera } = sample;
+    const { position, camera, primary_camera: primary } = sample;
     const layers = Array.isArray(sample.layers) && sample.layers.length ? sample.layers : [{}];
     for (const layer of layers) {
+      const layer7 = layer.index === 7 ? layer : undefined;
       rows.push([
         sample.sample_index, sample.unix_seconds, sample.status, sample.character_hint, sample.updater_type,
         position?.x, position?.y, position?.z,
@@ -29,6 +41,13 @@ function convert(data) {
         camera?.rotation?.x, camera?.rotation?.y, camera?.rotation?.z, camera?.rotation?.w,
         camera?.fov, camera?.fov_getter,
         sample.game_delta, delta?.source, delta?.unit, delta?.validation,
+        camera?.source, camera?.transform_source,
+        primary?.source, primary?.transform_source, primary?.object_type, primary?.status,
+        primary?.position?.x, primary?.position?.y, primary?.position?.z,
+        primary?.rotation?.x, primary?.rotation?.y, primary?.rotation?.z, primary?.rotation?.w,
+        primary?.fov, primary?.fov_getter,
+        ...layer7Fields.map(name => layer7?.[name]),
+        Array.isArray(layer7?.joints) ? JSON.stringify(layer7.joints) : undefined,
       ]);
     }
   }

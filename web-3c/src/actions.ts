@@ -31,9 +31,9 @@ export interface ActionPose {
    */
   readonly holdStartShoot: boolean;
   /**
-   * 自上次放低武器开始后的秒数，无记录时为 −1。驱动 100/161 Hold_End。
+   * 100/161 Hold_End 的采样时间。换弹接管时保留末次采样用于淡出，无收枪姿态时为 −1。
    *
-   * Seconds since the last lower began, or -1. Drives 100/161 Hold_End.
+   * Sample time for 100/161 Hold_End, held at the last sample for the reload crossfade, or -1.
    */
   readonly lowerS: number;
 }
@@ -382,7 +382,7 @@ export function createActions(parameters: FeelConfig['actions'], manifest?: Clip
   // 所有可变动作状态集中存放，便于模拟快照保存和恢复。
   // All mutable action state lives here so a simulation snapshot can save and restore it.
   type State = {
-    active: { id: WeaponAction; started: number; length: number; fromLift: number } | undefined;
+    active: { id: WeaponAction; started: number; length: number; fromLift: number; fromLowerS?: number } | undefined;
     aimWasHeld: boolean; fireUntil: number; lift: number; gaitPhaseRad: number; turnRateRadS: number;
     raiseTurnRad: number; holdStartShoot: boolean; lowerStartedTick: number; pose: ActionPose;
   };
@@ -482,7 +482,9 @@ export function createActions(parameters: FeelConfig['actions'], manifest?: Clip
     if (fireRequested && (state.active?.id === 'raise' || (!state.active && state.lift < 1))) state.fireUntil = tick + fireBufferTicks;
 
     function accept(id: WeaponAction, fraction = 1) {
-      state.active = { id, started: tick, length: Math.max(1, Math.ceil(durationTicks[id] * fraction)), fromLift: state.lift };
+      const fromLowerS = id === 'reload' && state.lowerStartedTick >= 0 ? state.pose.lowerS : undefined;
+      if (fromLowerS !== undefined) state.lowerStartedTick = -1;
+      state.active = { id, started: tick, length: Math.max(1, Math.ceil(durationTicks[id] * fraction)), fromLift: state.lift, fromLowerS };
       emit(subject, { type: 'action.accepted', action: id });
     }
 
@@ -528,7 +530,7 @@ export function createActions(parameters: FeelConfig['actions'], manifest?: Clip
       gaitPhaseRad: state.gaitPhaseRad, gaitWeight,
       walk: walk.update(character, speed, lift, moveRequested, options.cameraYaw?.()), aim: state.pose.aim, clockS: tick * STEP_S,
       raiseTurnRad: state.raiseTurnRad, holdStartShoot: state.holdStartShoot,
-      lowerS: state.lowerStartedTick >= 0 ? (tick - state.lowerStartedTick) * STEP_S : -1,
+      lowerS: state.active?.fromLowerS ?? (state.lowerStartedTick >= 0 ? (tick - state.lowerStartedTick) * STEP_S : -1),
     };
     return { id: subject, phase, aiming, magazine, reserve };
   };

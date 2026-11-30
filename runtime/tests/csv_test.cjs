@@ -4,7 +4,8 @@ const { convert } = require('../capture_to_csv.cjs');
 function readRows(text) {
   assert.ok(text.startsWith('\ufeff'));
   const records = text.slice(1).trimEnd().split('\r\n').map(line =>
-    line.split(',').map(cell => cell.replace(/^"|"$/g, '')));
+    Array.from(line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^",]*))/g),
+      ([, quoted, unquoted]) => quoted === undefined ? unquoted : quoted.replaceAll('""', '"')));
   const [header, ...rows] = records;
   return {
     header,
@@ -76,6 +77,51 @@ for (const row of [base, missing, overlay]) {
 assert.deepEqual([empty.layer_count, empty.layer_count_status, empty.game_delta], ['0', 'read', '']);
 assert.deepEqual([fallback.layer_count, fallback.layer_count_status, fallback.layer_truncated], ['', 'read_failed', '']);
 assert.deepEqual([fallback.camera_status, fallback.camera_x, fallback.camera_fov], ['partial', '5', '']);
+assert.equal(base.camera_source, '');
+assert.equal(base.primary_camera_status, '');
+assert.equal(base.layer7_joints_json, '');
+
+const joints = [
+  { name: 'Hip', status: 'read', position: { x: 0, y: 1, z: 2 }, layer_joint_index: 0, getJointBlendRate: 0 },
+  { name: 'L_Arm_Hand', status: 'unavailable' },
+];
+const dual = readRows(convert({ schema, version: '0.3.0', samples: [
+  {
+    sample_index: 1, layer_count: 9,
+    camera: { source: 'getPlayerCameraController().get_Camera()', status: 'read', primary_match: false,
+      position: { x: 3, y: 4, z: 5 }, fov: 40 },
+    primary_camera: { source: 'sdk.get_primary_camera()', status: 'read', object_type: 'via.Camera',
+      transform_source: 'get_GameObject().get_Transform()', position: { x: 9, y: 8, z: 7 },
+      rotation: { x: 0, y: 0, z: 1, w: 0 }, fov: 55, fov_getter: 'get_FOV' },
+    layers: Array.from({ length: 9 }, (_, index) => index === 7
+      ? { index, get_JointMaskID: 0, get_ActiveJointMaskID: 11, get_BlendMode: 2, get_AppendBlendMode: 'PreAdd_candidate',
+          get_AppendBlendRate: 0, get_WorldRotationBlend: false, joints }
+      : { index }),
+  },
+  {
+    sample_index: 2, status: 'player_unavailable', layers: [],
+    camera: { source: 'getPlayerCameraController().get_Camera()', status: 'unavailable' },
+    primary_camera: { source: 'sdk.get_primary_camera()', status: 'partial', position: { x: 6, y: 0, z: 0 } },
+  },
+] }));
+assert.deepEqual(dual.header.slice(0, 38), next.header.slice(0, 38));
+assert.deepEqual(dual.rows.slice(0, 9).map(row => row.layer_index), ['0', '1', '2', '3', '4', '5', '6', '7', '8']);
+for (const row of dual.rows.slice(0, 9)) {
+  assert.deepEqual([row.camera_source, row.camera_primary_match, row.camera_fov, row.primary_camera_source],
+    ['getPlayerCameraController().get_Camera()', 'false', '40', 'sdk.get_primary_camera()']);
+  assert.deepEqual([row.primary_camera_transform_source, row.primary_camera_object_type, row.primary_camera_status,
+    row.primary_camera_x, row.primary_camera_rotation_w, row.primary_camera_fov, row.primary_camera_fov_getter],
+  ['get_GameObject().get_Transform()', 'via.Camera', 'read', '9', '0', '55', 'get_FOV']);
+  if (row.layer_index !== '7') assert.equal(row.layer7_joints_json, '');
+}
+const masked = dual.rows[7];
+assert.deepEqual([masked.layer7_get_JointMaskID, masked.layer7_get_ActiveJointMaskID, masked.layer7_get_BlendMode,
+  masked.layer7_get_AppendBlendMode, masked.layer7_get_AppendBlendRate, masked.layer7_get_WorldRotationBlend,
+  masked.layer7_get_JointMaskIDMode], ['0', '11', '2', 'PreAdd_candidate', '0', 'false', '']);
+assert.deepEqual(JSON.parse(masked.layer7_joints_json), joints);
+assert.deepEqual([dual.rows[9].layer_index, dual.rows[9].camera_status, dual.rows[9].primary_camera_status,
+  dual.rows[9].primary_camera_x, dual.rows[9].primary_camera_fov], ['', 'unavailable', 'partial', '6', '']);
+
 assert.throws(() => convert({}));
 assert.ok(convert({ schema, samples: [{ status: 'a,"b"' }] }).includes('"a,""b"""'));
-console.log('PASS: CSV preserves v0.1 columns, v0.2 layers/camera/delta, and missing versus zero/false');
+console.log('PASS: CSV preserves v0.1/v0.2 columns and exports dual cameras, layer 7, joints, and missing versus zero/false');

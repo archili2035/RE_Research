@@ -1,12 +1,20 @@
--- RE9 research collector v0.2. Read-only game queries.
+-- RE9 research collector v0.3. Read-only game queries.
 local C = { active = false, frames = {}, status = 'Ready (runtime fields unverified)',
     limit = 3600, tick = 0, sequence = 0, pending = false }
-local VERSION = '0.2.0'
+local VERSION = '0.3.0'
 local LAYER_LIMIT = 16
 local LAYER_GETTERS = {'get_MotionBankID', 'get_MotionID', 'get_Frame', 'get_EndFrame', 'get_Speed', 'get_BlendRate'}
-local FOV_GETTERS = {'get_Fov', 'get_FOV', 'get_FieldOfView'}
-local GAME_DELTA = {source='app.AppBehaviorBase.get_DeltaSecond (player updater)',
-    unit='seconds', validation='unverified'}
+local LAYER7_GETTERS = {'get_JointMaskID', 'get_ActiveJointMaskID', 'get_JointMaskIDMode',
+    'get_BlendMode', 'get_AppendBlendMode', 'get_AppendBlendRate', 'get_BaseLayerNo', 'get_WorldRotationBlend', 'get_JointCount'}
+local JOINTS = {'Hip', 'Spine_2', 'L_Arm_Hand', 'R_Arm_Hand', 'L_Leg_Toes', 'R_Leg_Toes'}
+local FOV_GETTERS = {'get_FOV', 'get_Fov', 'get_FieldOfView'}
+local CONTROLLER_CAMERA_SOURCE = 'getPlayerCameraController().get_Camera()'
+local PRIMARY_CAMERA_SOURCE = 'sdk.get_primary_camera()'
+local TIMING = {
+    sample_index={source='REFramework re.on_frame', unit='callback', validation='callback_counter'},
+    unix_seconds={source='Lua os.time()', unit='seconds', validation='coarse_wall_clock'},
+    game_delta={source='app.AppBehaviorBase.get_DeltaSecond (player updater)', unit='seconds', validation='unverified'},
+}
 local function attempt(fn)
     local ok, value = pcall(fn)
     if ok then return value end
@@ -74,11 +82,16 @@ local function collect_layers(motion, result, visit)
     end
 end
 
-local function collect_camera(camera, transform)
-    local result = {status='unavailable'}
+local function camera_transform(camera)
+    return read(read(camera, 'get_GameObject'), 'get_Transform')
+end
+
+local function collect_camera(camera, transform, source)
+    local result = {status='unavailable', source=source}
     if not camera then return result end
 
     result.object_type = typename(camera)
+    if transform then result.transform_source = 'get_GameObject().get_Transform()' end
     result.position = components(read(transform, 'get_Position'), XYZ)
     result.rotation = components(read(transform, 'get_Rotation'), XYZW)
     for _, name in ipairs(FOV_GETTERS) do
@@ -89,16 +102,6 @@ local function collect_camera(camera, transform)
             break
         end
     end
-    -- Compare identities without persisting addresses or substituting a different camera.
-    result.primary_match = attempt(function()
-        local primary = sdk.get_primary_camera()
-        local address = camera:get_address()
-        local primary_address = primary and primary:get_address()
-        if address and address ~= 0 and primary_address and primary_address ~= 0 then
-            return address == primary_address
-        end
-    end)
-
     if result.position and result.rotation and result.fov ~= nil then
         result.status = 'read'
     elseif result.position or result.rotation or result.fov ~= nil then
@@ -108,6 +111,61 @@ local function collect_camera(camera, transform)
     end
     return result
 end
+local function collect_cameras(objects, result)
+    local camera, primary = objects.camera_object, objects.primary_camera
+    result.camera = collect_camera(camera, objects.camera_transform, CONTROLLER_CAMERA_SOURCE)
+    result.primary_camera = collect_camera(primary, objects.primary_camera_transform, PRIMARY_CAMERA_SOURCE)
+    -- Compare the two objects sampled here without storing addresses.
+    if camera and primary then
+        result.camera.primary_match = attempt(function()
+            local address, primary_address = camera:get_address(), primary:get_address()
+            if address and address ~= 0 and primary_address and primary_address ~= 0 then
+                return address == primary_address
+            end
+        end)
+    end
+end
+
+local function layer7_fields(layer, row)
+    for _, name in ipairs(LAYER7_GETTERS) do
+        local value = read(layer, name)
+        if type(value) == 'boolean' or type(value) == 'string' then
+            row[name] = value
+        else
+            row[name] = finite(value)
+        end
+    end
+end
+
+local function collect_joints(transform, layer, joint_count, inspect)
+    local result = {}
+    joint_count = finite(joint_count)
+    for _, name in ipairs(JOINTS) do
+        local joint = read(transform, 'getJointByName', name)
+        local row = {name=name, status='unavailable'}
+        if joint then
+            row.position = components(read(joint, 'get_Position'), XYZ)
+            row.rotation = components(read(joint, 'get_Rotation'), XYZW)
+            row.status = row.position and row.rotation and 'read'
+                or ((row.position or row.rotation) and 'partial' or 'values_unavailable')
+            if inspect then inspect(joint) end
+
+            local hash = finite(read(joint, 'get_NameHash'))
+            if hash and hash >= 0 and hash <= 4294967295 and hash % 1 == 0 then
+                local index = finite(read(layer, 'getJointIndexByNameHash', hash))
+                -- Validate the index in this layer's namespace before passing it back to the engine.
+                if joint_count and joint_count % 1 == 0 and index and
+                    index >= 0 and index < joint_count and index < 4294967295 and index % 1 == 0 then
+                    row.layer_joint_index = index
+                    row.getJointBlendRate = finite(read(layer, 'getJointBlendRate', index))
+                end
+            end
+        end
+        result[#result + 1] = row
+    end
+    return result
+end
+
 local function resolve()
     local cm = attempt(function() return sdk.get_managed_singleton('app.CharacterManager') end)
     local pc = read(cm, 'get_PlayerContextFast')
@@ -118,10 +176,10 @@ local function resolve()
     local motion = motion_type and read(go, 'getComponent(System.Type)', motion_type) or nil
     local camera = read(updater, 'getPlayerCameraController')
     local camera_object = read(camera, 'get_Camera')
-    local camera_game_object = read(camera_object, 'get_GameObject')
+    local primary_camera = attempt(function() return sdk.get_primary_camera() end)
     return {manager=cm, context=pc, updater=updater, game_object=go, transform=transform,
-        motion=motion, camera=camera, camera_object=camera_object,
-        camera_transform=read(camera_game_object, 'get_Transform')}
+        motion=motion, camera=camera, camera_object=camera_object, camera_transform=camera_transform(camera_object),
+        primary_camera=primary_camera, primary_camera_transform=camera_transform(primary_camera)}
 end
 local function inventory(obj)
     local result = {type=typename(obj) or 'unavailable', methods={}}
@@ -159,17 +217,26 @@ function C.probe()
     local objects=resolve()
     local report={schema='re9-3c-probe/1',version=VERSION,objects={},
         note='Method inventory and selected read-only candidates. Runtime meaning requires validation.',
-        timing={game_delta=GAME_DELTA}, game_delta=game_delta(objects.updater)}
+        timing=TIMING, game_delta=game_delta(objects.updater)}
     for _,name in ipairs({'manager','context','updater','game_object','transform','motion','camera',
-        'camera_object','camera_transform'}) do
+        'camera_object','camera_transform','primary_camera','primary_camera_transform'}) do
         report.objects[name]=inventory(objects[name])
     end
     collect_layers(objects.motion, report, function(layer, row)
         row.type=typename(layer)
         if row.index == 0 then report.objects.layer0=inventory(layer) end
+        if row.index == 7 then
+            report.objects.layer7=inventory(layer)
+            layer7_fields(layer, row)
+            row.joints=collect_joints(objects.transform, layer, row.get_JointCount, function(joint)
+                if not report.objects.joint then report.objects.joint=inventory(joint) end
+            end)
+        end
     end)
-    if not report.objects.layer0 then report.objects.layer0=inventory(nil) end
-    report.camera=collect_camera(objects.camera_object, objects.camera_transform)
+    for _,name in ipairs({'layer0','layer7','joint'}) do
+        if not report.objects[name] then report.objects[name]=inventory(nil) end
+    end
+    collect_cameras(objects, report)
     local path=unique('re9_3c_probe')
     C.status=dump(path, report) and ('Probe saved: '..path) or 'Probe save failed; retry'
     return report
@@ -187,12 +254,14 @@ function C.save()
     C.pending=true
     local payload={schema='re9-3c-capture/1',version=VERSION,started_utc=C.started,
         clock='sample_index: on_frame callback; unix_seconds: coarse wall clock; no latency measurement',
-        timing={game_delta=GAME_DELTA},
+        timing=TIMING,
         field_status={motion='candidate getters; validate with video',position='candidate get_Position',
             layer_blend='get_BlendRate is an unverified layer getter',
             direction_weights='unavailable; motion-tree direction weights were not identified',
             ammo='unavailable',input='unavailable',
-            camera='controller camera component; pose and FOV are unverified render candidates'},
+            camera='controller and engine primary camera read in the same on_frame callback; render timing unverified',
+            layer7='raw mask and composition getters; enum and weight meanings unverified',
+            layer7_joints='player skeleton pose candidates and separate layer-local getJointBlendRate; unverified'},
         samples=C.frames}
     if dump(C.session_path,payload) then
         C.pending=false; C.status='Saved: '..C.session_path; C.session_path=nil
@@ -212,14 +281,18 @@ function C.sample()
             or (row.updater_type == 'app.Cp_A100Updater' and 'Grace_candidate' or 'unknown')
         row.status=o.updater and 'player_found' or 'player_unavailable'
         row.position=components(read(o.transform,'get_Position'), XYZ)
+        row.camera_type=typename(o.camera)
+        collect_cameras(o, row)
+        row.game_delta=game_delta(o.updater)
         collect_layers(o.motion, row, function(layer, record)
             for _, name in ipairs(LAYER_GETTERS) do
                 record[name]=finite(read(layer, name))
             end
+            if record.index == 7 then
+                layer7_fields(layer, record)
+                record.joints=collect_joints(o.transform, layer, record.get_JointCount)
+            end
         end)
-        row.camera_type=typename(o.camera)
-        row.camera=collect_camera(o.camera_object, o.camera_transform)
-        row.game_delta=game_delta(o.updater)
     end)
     if not ok then row.status='sample_error'; row.error=tostring(err) end
     C.frames[#C.frames+1]=row
@@ -230,7 +303,7 @@ re.on_draw_ui(function()
     if not imgui.tree_node('RE9 3C Collector v'..VERSION) then return end
     imgui.text(C.status)
     imgui.text('Samples: '..#C.frames..' / '..C.limit)
-    imgui.text('Layer, camera and game-delta candidates. Video and input sync are pending.')
+    imgui.text('Controller and primary cameras, layer 7 and game-delta candidates.')
     if not C.active and not C.pending and imgui.button('Probe interfaces') then C.probe() end
     if not C.active and not C.pending and imgui.button('Start capture') then C.start() end
     if C.active and imgui.button('Stop and save') then C.save() end

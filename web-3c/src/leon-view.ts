@@ -288,7 +288,7 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
         last.walk.weights.every((weight, i) => weight === gait.weights[i]) &&
         last.walk.hold === gait.hold && last.walk.run === gait.run && last.walk.carryCycles === gait.carryCycles &&
         last.aim.pitchRad === aimMotion.pitchRad &&
-        (!carry || last.clockS === pose.clockS) && !gait.transition && !gait.turn && pose.lowerS < 0 &&
+        (!carry || last.clockS === pose.clockS) && !gait.transition && !gait.turn && last.lowerS === pose.lowerS &&
         last.aim.yawTwistRad === aimMotion.yawTwistRad &&
         (pose.lift !== 1 || (last.aim.idleTimeS === aimMotion.idleTimeS &&
           last.aim.stationaryBlend === aimMotion.stationaryBlend &&
@@ -331,7 +331,8 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
     const turnTimeS = aimMotion.turnTimeS % turn.duration;
     const action = pose.clip === 'fire' ? fire : pose.clip === 'reload' ? reload : undefined;
     const actionTimeS = action ? action.duration * pose.progress : 0;
-    const actionWeight = action === reload ? Math.min(1, 10 * pose.progress, 10 * (1 - pose.progress)) : 1;
+    const reloadFadeIn = Math.min(1, 10 * pose.progress);
+    const actionWeight = action === reload ? Math.min(reloadFadeIn, 10 * (1 - pose.progress)) : 1;
     const actionMask = action === reload ? reloadMask : holdMask;
 
     const carryMoving = moveShare > 0 ? movingClips.filter(({ clip }) => carryClips.has(clip)) : [];
@@ -411,10 +412,11 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
       const weight = Math.min(1, turnState.elapsedS / 0.15) * (1 - THREE.MathUtils.smoothstep(time, turnItem.duration - 0.6, turnItem.duration));
       overlays.push({ clip: turnItem, time, weight });
     }
-    // 放低武器时，161 Hold_End 替代倒放的举枪动作，最后落到持枪站姿。
-    // 161 Hold_End replaces the reversed raise while lowering and settles into the carry stance.
+    // 换弹接管时，用既有的淡入窗口淡出 161 Hold_End 的最后一个采样。
+    // When reload takes over, fade out the last 161 Hold_End sample over the existing reload fade-in.
+    const lowerShare = action === reload ? 1 - reloadFadeIn : 1;
     const lowerWeight = holdEnd && pose.lowerS >= 0 && pose.clip !== 'raise' && pose.lowerS < holdEnd.duration
-      ? 1 - THREE.MathUtils.smoothstep(pose.lowerS, holdEnd.duration - 0.6, holdEnd.duration) : 0;
+      ? lowerShare * (1 - THREE.MathUtils.smoothstep(pose.lowerS, holdEnd.duration - 0.6, holdEnd.duration)) : 0;
     const lowerHip = lowerWeight ? inverseHip.clone().multiply(new THREE.Quaternion().fromArray(sample(holdEnd!, pose.lowerS, hip).rotation)) : undefined;
     const torsoAdd = action === reload && reloadAddClip ? reloadAddClip : undefined;
 
