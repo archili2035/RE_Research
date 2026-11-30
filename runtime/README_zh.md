@@ -11,7 +11,7 @@
 ## 安装与短实机复测
 
 1. 安装支持 Resident Evil Requiem / RE9 的 REFramework 构建。已有可用框架可直接使用。 [REFramework 官方发布页](https://github.com/praydog/REFramework/releases)
-2. 将 [re9_3c_collector.lua](re9_3c_collector.lua) 复制到游戏的 `reframework\autorun\`。已有同名脚本时，可从仓库根目录运行 `powershell -ExecutionPolicy Bypass -File .\runtime\install.ps1` 自动备份并替换。
+2. 将 [re9_3c_collector.lua](re9_3c_collector.lua) 复制到游戏的 `reframework\autorun\`。已有同名脚本时，可从仓库根目录运行 `powershell -ExecutionPolicy Bypass -File .\runtime\install.ps1` 自动备份并替换。安装脚本会自动检测 Steam 默认目录与 C–G 盘 SteamLibrary，未找到时会提示输入游戏目录。
 3. 进入可控制 Leon 的场景。打开 **Script Generated UI → RE9 3C Collector v0.2.0**，点击 **Probe interfaces**，再点 **Start capture**。关闭面板后站立约两秒，举枪，保持瞄准持续横移约两秒，停步，单发。
 4. 重新打开面板，点击 **Stop and save**。看到 `Saved:` 后，从 `reframework\data\` 取本轮的 `re9_3c_probe_*.json` 和 `re9_3c_capture_*.json`。若写入失败，点击 **Retry save** 保存保留在内存中的样本。
 
