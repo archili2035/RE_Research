@@ -133,6 +133,8 @@ node runtime/web-3c-leon-stability.tmp/record.mjs after
 
 改前 `161` 在换弹开始后仍随固定步推进，Mask 2 未覆盖的脊柱仍会混入收枪姿态。本轮只调整收枪轨的采样交接。移动瞄准的 38% 上身权重、0.25 s 开火门槛、受理后第 4 步开火与扣弹、第 44 步补弹均沿用原型参数。碰撞、镜头、动作受理顺序和回放事件契约沿用现有实现。 [动作采样状态](../../web-3c/src/actions.ts) · [里昂分层](../../web-3c/src/leon-view.ts)
 
+Web 3C 全量 49/49。正式路线的 854 个固定步输入和 31 条有序事件与基线一致，第 523 步依次开火、扣至 `7/16`、命中，第 591 步补至 `8/15`。生产构建号为 `63bbb1b76d08`。Chromium 的 M5 用例与三段键鼠复测通过，三段复测的弹量依次为 `7/16 → 6/16 → 8/14`。Leon 组合浏览器脚本停在收枪前的低枪停步断言，独立键鼠复测在减速结束后确认站立单发期间水平位置稳定。本机全量日志、逐步回放和浏览器状态分别在 `runtime/web-3c-leon-layer-evidence.tmp/tests.log`、`route.json` 和 `browser-sequence.json`。
+
 ```powershell
 node --test --test-name-pattern="M5 capture sequence" web-3c/tests/leon-route.test.ts
 npm.cmd --prefix web-3c test
