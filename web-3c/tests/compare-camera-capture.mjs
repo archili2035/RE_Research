@@ -11,9 +11,14 @@ import { createTestRoom, defaultFeel, testRoom } from '../src/level.ts';
 import { createSimulation } from '../src/simulation.ts';
 
 const input = process.argv[2] ?? new URL('../captures/re9_3c_capture_20261130T163608Z_1.json', import.meta.url);
-const out = resolve(process.argv[3] ?? 'reports/web-3c/evidence/m4-controller-camera');
 const capture = JSON.parse(readFileSync(input, 'utf8'));
 assert.equal(capture.schema, 're9-3c-capture/1');
+const usePrimary = capture.started_utc === '2026-11-30T17:03:27Z';
+const cameraChannel = usePrimary ? 'primary_camera' : 'camera';
+const curveName = usePrimary ? 'primary-curves' : 'controller-curves';
+assert.equal(capture.started_utc, usePrimary ? '2026-11-30T17:03:27Z' : '2026-11-30T16:36:08Z',
+  'Set reviewed action and steady windows for this capture before comparing it');
+const out = resolve(process.argv[3] ?? `reports/web-3c/evidence/m4-${usePrimary ? 'primary' : 'controller'}-camera`);
 mkdirSync(out, { recursive: true });
 const write = (name, text) => writeFileSync(resolve(out, name), text, 'utf8');
 const json = (name, value) => write(name, JSON.stringify(value, null, 2) + '\n');
@@ -29,16 +34,37 @@ let accumulated = 0;
 const samples = capture.samples.map((sample, index) => {
   assert.equal(sample.sample_index, index + 1);
   assert.ok(Number.isFinite(sample.game_delta) && sample.game_delta > 0);
-  const { camera } = sample;
+  const camera = sample[cameraChannel];
   assert.equal(camera.status, 'read');
   assert.ok(Number.isFinite(camera.fov));
   if (index > 0) accumulated += sample.game_delta;
-  return { ...sample, captureS: accumulated, relative: vec(camera.position).sub(vec(sample.position)) };
+  return { ...sample, selectedCamera: camera, captureS: accumulated, relative: vec(camera.position).sub(vec(sample.position)) };
 });
 const sampleAt = (oneBased) => samples[oneBased - 1];
+const primaryMatches = [...new Set(samples.map((r) => r.camera.primary_match))];
+const dualCameraComparison = usePrimary ? {
+  samePosition: 0, sameRotation: 0, sameFov: 0, sameAll: 0,
+} : null;
+if (dualCameraComparison) {
+  const sameComponents = (a, b, keys) => keys.every((key) => Number.isFinite(a[key]) && a[key] === b[key]);
+  for (const { camera, primary_camera: primary } of samples) {
+    assert.equal(camera.status, 'read');
+    assert.equal(camera.fov_getter, primary.fov_getter);
+    const position = sameComponents(camera.position, primary.position, ['x', 'y', 'z']);
+    const rotation = sameComponents(camera.rotation, primary.rotation, ['x', 'y', 'z', 'w']);
+    const fov = camera.fov === primary.fov;
+    dualCameraComparison.samePosition += Number(position);
+    dualCameraComparison.sameRotation += Number(rotation);
+    dualCameraComparison.sameFov += Number(fov);
+    dualCameraComparison.sameAll += Number(position && rotation && fov);
+  }
+}
 
 // Last sample before the action, first sample with the action marker, and the end of the review window.
-const ranges = [
+const ranges = usePrimary ? [
+  ['A1', 'raise', 1298, 1299, 1322, 'layer3 10/7; layer7 100/6001 begins at 1300'],
+  ['R1', 'release', 1600, 1601, 1711, 'layer3 100/161; layer8 0/6040 begins at 1632'],
+] : [
   ['A1', 'raise', 76, 77, 110, 'layer3 10/6'],
   ['R1', 'release', 133, 134, 182, 'layer3 100/161'],
   ['A2', 'raise', 182, 183, 216, 'layer3 10/6'],
@@ -48,6 +74,11 @@ const ranges = [
   ['A4', 'raise', 1406, 1407, 1440, 'layer3 100/140; starts during R3'],
   ['R4', 'release', 1488, 1489, 1665, 'layer3 100/161; 100/1200 starts at 1495'],
 ];
+const steadyRanges = usePrimary ? [
+  ['L0', 'steady-low', 1, 34],
+  ['H1', 'steady-aim', 1590, 1600],
+  ['L1', 'steady-recovered', 2115, 2144],
+] : [];
 
 function crossing(rows, value, from, to, fraction) {
   if (from === to) return null;
@@ -66,49 +97,79 @@ const rawColumns = [
   'player_x', 'player_y', 'player_z', 'relative_x', 'relative_y', 'relative_z',
   'relative_horizontal', 'rotation_from_start_deg', 'layer3_bank', 'layer3_motion', 'layer3_frame',
 ];
+if (usePrimary) rawColumns.push('camera_source', 'transform_source');
 const raw = [rawColumns.join(',')];
-const segments = ranges.map(([id, phase, first, actionStart, last, marker]) => {
+function reviewRows(first, last) {
   const start = sampleAt(first);
-  const startQ = quat(start.camera.rotation);
-  const rows = samples.slice(first - 1, last).map((row) => ({
+  const startQ = quat(start.selectedCamera.rotation);
+  return samples.slice(first - 1, last).map((row) => ({
     ...row, t: row.captureS - start.captureS,
     horizontal: Math.hypot(row.relative.x, row.relative.z),
-    angleDeg: degrees(startQ.angleTo(quat(row.camera.rotation))),
+    angleDeg: degrees(startQ.angleTo(quat(row.selectedCamera.rotation))),
   }));
-  const fov0 = start.camera.fov;
+}
+
+function appendRaw(id, phase, rows) {
+  for (const r of rows) {
+    const c = r.selectedCamera;
+    const layer = r.layers.find(({ index }) => index === 3);
+    const columns = [id, phase, r.sample_index, r.captureS, r.t, r.unix_seconds, r.game_delta, r.camera_type,
+      c.object_type, c.fov_getter, r.camera.primary_match, c.fov, ...vec(c.position), c.rotation.x, c.rotation.y,
+      c.rotation.z, c.rotation.w, ...vec(r.position), ...r.relative, r.horizontal, r.angleDeg,
+      layer?.get_MotionBankID, layer?.get_MotionID, layer?.get_Frame];
+    if (usePrimary) columns.push(c.source, c.transform_source);
+    raw.push(columns.join(','));
+  }
+}
+
+function sampleValues(row) {
+  return { sample: row.sample_index, captureS: row.captureS, fov: row.selectedCamera.fov,
+    relative: row.relative.toArray(), horizontal: row.horizontal };
+}
+
+const steady = steadyRanges.map(([id, phase, first, last]) => {
+  const rows = reviewRows(first, last);
+  appendRaw(id, phase, rows);
+  const minMax = (values) => [Math.min(...values), Math.max(...values)];
+  return { id, phase, first, last, startS: rows[0].captureS, endS: rows.at(-1).captureS,
+    durationS: rows.at(-1).t, maxPlayerTravel: Math.max(...rows.map((r) => vec(r.position).distanceTo(vec(rows[0].position)))),
+    fovRange: minMax(rows.map((r) => r.selectedCamera.fov)),
+    relativeMedian: ['x', 'y', 'z'].map((axis) => median(rows.map((r) => r.relative[axis]))),
+    horizontalRange: minMax(rows.map((r) => r.horizontal)) };
+});
+const segments = ranges.map(([id, phase, first, actionStart, last, marker]) => {
+  const rows = reviewRows(first, last);
+  const start = rows[0];
+  const fov0 = start.selectedCamera.fov;
   const goal = phase === 'raise' ? 25 : 40;
-  const nearGoal = rows.find((r) => Math.abs(r.camera.fov - goal) <= 0.15);
+  const field = (r) => r.selectedCamera.fov;
+  const nearGoal = rows.find((r) => Math.abs(field(r) - goal) <= 0.15);
   const endpoint = nearGoal ?? rows.at(-1);
   const referenceWindow = rows.filter((r) => r.sample_index <= endpoint.sample_index);
-  const field = (r) => r.camera.fov;
-  for (const r of rows) {
-    const c = r.camera;
-    const layer = r.layers.find(({ index }) => index === 3);
-    raw.push([id, phase, r.sample_index, r.captureS, r.t, r.unix_seconds, r.game_delta, r.camera_type,
-      c.object_type, c.fov_getter, c.primary_match, c.fov, ...vec(c.position), c.rotation.x, c.rotation.y,
-      c.rotation.z, c.rotation.w, ...vec(r.position), ...r.relative, r.horizontal, r.angleDeg,
-      layer?.get_MotionBankID, layer?.get_MotionID, layer?.get_Frame].join(','));
-  }
+  appendRaw(id, phase, rows);
   const net = {
-    world: vec(endpoint.camera.position).sub(vec(start.camera.position)).toArray(),
+    world: vec(endpoint.selectedCamera.position).sub(vec(start.selectedCamera.position)).toArray(),
     relative: endpoint.relative.clone().sub(start.relative).toArray(),
     horizontal: endpoint.horizontal - rows[0].horizontal,
     rotationDeg: endpoint.angleDeg,
     maxRotationDeg: Math.max(...referenceWindow.map((r) => r.angleDeg)),
     playerTravel: vec(endpoint.position).distanceTo(vec(start.position)),
   };
+  const near40 = usePrimary && phase === 'raise' ? rows.find((r) => Math.abs(field(r) - 40) <= 0.15) : null;
   return {
     id, phase, marker, first, actionStart, last, alignedCaptureS: start.captureS,
     actionCaptureS: sampleAt(actionStart).captureS, coarseUnixSeconds: sampleAt(actionStart).unix_seconds,
-    fov0, goal, endpointSample: endpoint.sample_index, fovEnd: endpoint.camera.fov, tEnd: endpoint.t,
+    fov0, goal, endpointSample: endpoint.sample_index, fovEnd: field(endpoint), tEnd: endpoint.t,
     reachedWithin015: Boolean(nearGoal), t10: crossing(rows, field, fov0, goal, 0.1),
     t90: crossing(rows, field, fov0, goal, 0.9), net,
-    curve: rows.map((r) => ({ t: r.t, fov: r.camera.fov,
+    ...(usePrimary && { start: sampleValues(start), endpoint: sampleValues(endpoint), windowEnd: sampleValues(rows.at(-1)) }),
+    ...(near40 && { near40: sampleValues(near40), near40ToGoalS: endpoint.t - near40.t }),
+    curve: rows.map((r) => ({ t: r.t, fov: field(r),
       offsetDelta: r.relative.clone().sub(start.relative).toArray(),
       horizontalDelta: r.horizontal - rows[0].horizontal, angleDeg: r.angleDeg })),
   };
 });
-write('controller-curves.csv', raw.join('\n') + '\n');
+write(`${curveName}.csv`, raw.join('\n') + '\n');
 
 const assetDir = new URL('../../docs/player/', import.meta.url);
 const context = createContext({ window: {} });
@@ -224,9 +285,13 @@ for (const [label, cameraProfile, sourceFovHorizontal] of [['fit', 0, 1], ['sour
 write('web-curves.csv', webRows.join('\n') + '\n');
 json('comparison.json', {
   source: capture.started_utc, sampleCount: samples.length, controllerTypes: [...new Set(samples.map((r) => r.camera_type))],
-  objectTypes: [...new Set(samples.map((r) => r.camera.object_type))],
-  fovGetters: [...new Set(samples.map((r) => r.camera.fov_getter))],
-  primaryMatches: [...new Set(samples.map((r) => r.camera.primary_match))], sampleClock: capture.timing.game_delta,
+  objectTypes: [...new Set(samples.map((r) => r.selectedCamera.object_type))],
+  fovGetters: [...new Set(samples.map((r) => r.selectedCamera.fov_getter))],
+  primaryMatches, sampleClock: capture.timing.game_delta,
+  ...(usePrimary && { captureVersion: capture.version, cameraChannel,
+    cameraSources: [...new Set(samples.map((r) => r.selectedCamera.source))],
+    transformSources: [...new Set(samples.map((r) => r.selectedCamera.transform_source))],
+    dualCameraComparison, clockSources: capture.timing, cameraTiming: capture.field_status.camera, steady }),
   medianRaiseToPlateauS: median(segments.filter((s) => s.phase === 'raise').map((s) => s.tEnd)),
   framingSetup: { width, height, playerStart: flat.spawn.position, yawRad: 0, pitchRad: controlledPitch, aimSwayDeg: 0 },
   segments, profiles, candidateOptics,
@@ -255,24 +320,33 @@ function chart(x, y, title, curves, key, xTicks, yTicks) {
 
 const raises = segments.filter(({ phase }) => phase === 'raise');
 const releases = segments.filter(({ phase }) => phase === 'release');
-const legend = palette.map((color, i) => {
+const legend = palette.slice(0, raises.length).map((color, i) => {
   const x = 74 + i * 112;
   return `<path d="M${x} 118h24" stroke="${color}" stroke-width="3"/><text x="${x + 32}" y="123">A${i + 1} / R${i + 1}</text>`;
 }).join('');
-const raiseTicks = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6];
-const releaseTicks = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.2];
+const raiseTicks = usePrimary ? [0, 0.1, 0.2, 0.3, 0.4, 0.5] : [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6];
+const releaseTicks = usePrimary ? [0, 0.5, 1, 1.5, 2] : [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.2];
+function axisTicks(curves, key, step) {
+  const values = curves.flatMap(({ curve }) => curve.map((row) => row[key]));
+  const first = Math.floor(Math.min(...values) / step);
+  const last = Math.max(first + 1, Math.ceil(Math.max(...values) / step));
+  return Array.from({ length: last - first + 1 }, (_, i) => Number(((first + i) * step).toFixed(4)));
+}
+const subtitle = usePrimary
+  ? `动作层切换前最后一条采样对齐 · 双通道 XYZ、XYZW 与 FOV 相同 ${dualCameraComparison.sameAll}/${samples.length} 条`
+  : '每段从动作层切换前最后一条采样对齐 · 2,104 条 primary_match = false';
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 987" width="1300" height="987" role="img" aria-labelledby="title">
 <rect width="1300" height="987" fill="#fafcfd"/>
 <g font-family="Microsoft YaHei, sans-serif" fill="#163044" font-size="15">
-<text id="title" x="72" y="48" font-size="32" font-weight="700">控制器相机举枪与恢复曲线</text>
-<text x="72" y="82" font-size="18">每段从动作层切换前最后一条采样对齐 · 2,104 条 primary_match = false</text>
+<text id="title" x="72" y="48" font-size="32" font-weight="700">${usePrimary ? '主相机' : '控制器相机'}举枪与恢复曲线</text>
+<text x="72" y="82" font-size="18">${subtitle}</text>
 ${legend}
 ${chart(72, 177, '举枪 · get_FOV 原值', raises, 'fov', raiseTicks, [24, 28, 32, 36, 40, 44])}
 ${chart(702, 177, '收枪 · get_FOV 原值', releases, 'fov', releaseTicks, [24, 28, 32, 36, 40, 44])}
-${chart(72, 435, '举枪 · 角色相对水平距离变化', raises, 'horizontalDelta', raiseTicks, [-1.4, -1, -0.6, -0.2, 0.2])}
-${chart(702, 435, '收枪 · 角色相对水平距离变化', releases, 'horizontalDelta', releaseTicks, [-0.2, 0.2, 0.6, 1.0])}
-${chart(72, 693, '举枪 · 与起点的四元数夹角（°）', raises, 'angleDeg', raiseTicks, [0, 1, 2, 3, 4])}
-${chart(702, 693, '收枪 · 与起点的四元数夹角（°）', releases, 'angleDeg', releaseTicks, [0, 5, 10, 15, 20])}
-<text x="72" y="948">横轴为累计 game_delta 的候选秒数。R3 在 A4 前中断，R4 与换弹重叠。位置 XYZ 和旋转 XYZW 见逐样本 CSV。</text>
+${chart(72, 435, '举枪 · 角色相对水平距离变化', raises, 'horizontalDelta', raiseTicks, usePrimary ? axisTicks(raises, 'horizontalDelta', 0.05) : [-1.4, -1, -0.6, -0.2, 0.2])}
+${chart(702, 435, '收枪 · 角色相对水平距离变化', releases, 'horizontalDelta', releaseTicks, usePrimary ? axisTicks(releases, 'horizontalDelta', 0.15) : [-0.2, 0.2, 0.6, 1.0])}
+${chart(72, 693, '举枪 · 与起点的四元数夹角（°）', raises, 'angleDeg', raiseTicks, usePrimary ? axisTicks(raises, 'angleDeg', 3) : [0, 1, 2, 3, 4])}
+${chart(702, 693, '收枪 · 与起点的四元数夹角（°）', releases, 'angleDeg', releaseTicks, usePrimary ? axisTicks(releases, 'angleDeg', 15) : [0, 5, 10, 15, 20])}
+<text x="72" y="948">横轴为累计 game_delta 的候选秒数。${usePrimary ? '放下枪时相机也在转动。' : 'R3 在 A4 前中断，R4 与换弹重叠。'}位置 XYZ 和旋转 XYZW 见逐样本 CSV。</text>
 </g></svg>`;
-write('controller-curves.svg', svg + '\n');
+write(`${curveName}.svg`, svg + '\n');

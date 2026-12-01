@@ -3,13 +3,13 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { test } from 'node:test';
 import { createContext, runInContext } from 'node:vm';
-import { Quaternion, Vector3 } from 'three';
+import { Matrix4, Quaternion, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import manifest from '../public/assets/clips.json' with { type: 'json' };
 import routeJson from '../fixtures/route.replay.json' with { type: 'json' };
 import cameraSource from '../src/camera-source.json' with { type: 'json' };
 import { reDamping } from '../src/camera.ts';
-import type { FeelConfig, InputSnapshot, LevelDefinition, ReplayTrace } from '../src/contracts.ts';
+import type { FeelConfig, GameEvent, InputSnapshot, LevelDefinition, ReplayTrace } from '../src/contracts.ts';
 import { createInputBuffer, MAX_LOOK_EVENT_PX } from '../src/input.ts';
 import { createTestRoom, defaultFeel, testRoom } from '../src/level.ts';
 import { LEON_START_TRAVEL_M, raiseWeights, startLeg } from '../src/leon-locomotion.ts';
@@ -40,10 +40,12 @@ const withCamera = (patch: Partial<Record<string, number>>): FeelConfig => ({
 
 async function drive(level: LevelDefinition, course: Partial<InputSnapshot>[], feel = defaultFeel) {
   const room = await createTestRoom(level, manifest, feel);
+  const events: GameEvent[] = [];
   const step = createSimulation(room.initial, room.queries, {
-    ...room.stages, sampleInput: (tick) => ({ ...neutral, ...course[tick - 1], tick }), publish() {},
+    ...room.stages, sampleInput: (tick) => ({ ...neutral, ...course[tick - 1], tick }),
+    publish(_state, _input, batch) { events.push(...batch); },
   });
-  return { room, run: course.map(() => ({ state: step(), pose: room.readActionPose() })) };
+  return { room, run: course.map(() => ({ state: step(), pose: room.readActionPose() })), events };
 }
 
 test('movement ramps the intended speed with accelS/decelS and the stop predicts the remaining travel', async () => {
@@ -283,6 +285,132 @@ test('Leon low-gun idle uses VerB and retains the older and no-extra fallbacks',
     };
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, JSON.stringify({ start, stop, raise, idleCaution: measure(fallback), idleVerB: measure(preferred) }) + '\n');
+  }
+});
+
+const breathBones = ['root', 'Hip', 'Spine_0', 'Spine_1', 'Spine_2', 'L_Arm_Clavicle', 'R_Arm_Clavicle',
+  'L_Arm_Hand', 'R_Arm_Hand', 'L_Leg_Toes', 'R_Leg_Toes', 'R_Wep'] as const;
+
+function compareBreath() {
+  const assets = loadLeonAssets();
+  const extra = assets.MOTION_EXTRA_DATA!;
+  const clip = extra.clips.find(({ bank, id }) => bank === 200 && id === 6040);
+  assert.ok(clip, '6040 is exported with the local extra clips');
+  const old = { ...assets, MOTION_EXTRA_DATA: { clips: extra.clips.filter((item) => item !== clip) } };
+  const views = [old, assets].map((pack) => {
+    const leon = createLeonView(pack);
+    return { leon, player: createPlayerView(leon) };
+  });
+  const rotation = (matrix: Matrix4) => new Quaternion().setFromRotationMatrix(matrix).normalize();
+  const track = clip.tracks.find(({ bone }) => clip.bones[bone].name === 'Spine_1')!.rotation!;
+  const sourceDelta = (clockS: number) => new Quaternion().fromArray(assets.MotionMath.sample(
+    track, clockS % clip.duration, [0, 0, 0, 1], true)).normalize();
+  const close = (a: Matrix4, b: Matrix4, label: string) => {
+    const error = Math.max(...a.elements.map((value, i) => Math.abs(value - b.elements[i])));
+    assert.ok(error < 1e-6, `${label}, matrix difference ${error}`);
+  };
+  function sample({ state, pose }: Awaited<ReturnType<typeof drive>>['run'][number]) {
+    const { character, camera } = state;
+    const [before, after] = views.map(({ leon, player }) => {
+      player.draw(character.position, character.yawRad, pose, camera.position);
+      return Object.fromEntries(breathBones.map((name) => [name, leon.readJoint(name)!])) as Record<typeof breathBones[number], Matrix4>;
+    });
+    for (const name of ['root', 'Hip', 'L_Leg_Toes', 'R_Leg_Toes'] as const) {
+      close(before[name], after[name], name);
+    }
+    const relativeHand = (joints: typeof after, name: 'L_Arm_Hand' | 'R_Wep') =>
+      joints.R_Arm_Hand.clone().invert().multiply(joints[name]);
+    close(relativeHand(before, 'L_Arm_Hand'), relativeHand(after, 'L_Arm_Hand'), 'two-hand grip');
+    close(relativeHand(before, 'R_Wep'), relativeHand(after, 'R_Wep'), 'weapon socket');
+    const spineLocal = (joints: typeof after) => rotation(joints.Spine_0.clone().invert().multiply(joints.Spine_1));
+    return { tick: state.tick, state, pose, before, after, spineBefore: spineLocal(before), spineAfter: spineLocal(after) };
+  }
+  return { clip, sample, sourceDelta };
+}
+
+test('M5 6040 closes two loops and fades through low-gun start, stop, raise and lower', { skip: !existsSync(extraMotions) }, async () => {
+  const { clip, sample, sourceDelta } = compareBreath();
+  const start = 575, stop = 675, raise = 920, fire = 960, lower = 990, reload = 1012;
+  const { run, events } = await drive(flat, Array.from({ length: reload + 94 }, (_, i) => {
+    const tick = i + 1;
+    return { moveY: tick >= start && tick < stop ? 1 : 0, aimHeld: tick >= raise && tick < lower,
+      firePressed: tick === fire, reloadPressed: tick === reload };
+  }));
+  const at = (tick: number) => run[tick - 1];
+  const observed = (tick: number) => sample(at(tick));
+  const loopSteps = Math.round(clip.duration * 60);
+  assert.equal(loopSteps, 274);
+  for (const tick of [54, 54 + loopSteps]) {
+    const { spineBefore, spineAfter, pose } = observed(tick);
+    const delta = new Quaternion().slerp(sourceDelta(pose.clockS), 0.35);
+    assert.ok(spineAfter.angleTo(spineBefore.clone().multiply(delta)) < 1e-6);
+    assert.ok(spineAfter.angleTo(spineBefore) > 0.002);
+  }
+  for (const seam of [loopSteps, loopSteps * 2]) {
+    assert.ok(observed(seam - 1).spineAfter.angleTo(observed(seam + 1).spineAfter) < 0.002, `loop seam ${seam}`);
+  }
+  assert.equal(at(start).pose.walk.transition?.kind, 'start');
+  assert.equal(at(stop).pose.walk.transition?.kind, 'stop');
+  assert.equal(at(raise).pose.clip, 'raise');
+  assert.equal(at(lower).pose.clip, 'lower');
+  const unchangedSpine = (tick: number) => {
+    const { spineBefore, spineAfter } = observed(tick);
+    assert.ok(spineBefore.angleTo(spineAfter) < 1e-6, `no breath at tick ${tick}`);
+  };
+  unchangedSpine(start + 50);
+  unchangedSpine(raise + 16);
+  unchangedSpine(lower + 17);
+  for (const tick of [start - 1, start, start + 12, stop, stop + 25, raise - 1, raise, lower, reload, reload + 83, reload + 84]) {
+    observed(tick);
+  }
+  assert.deepEqual(events.filter(({ type }) => type === 'weapon.fired' || type === 'ammo.committed')
+    .map((event) => [event.tick, event.order, event.type, ...('magazine' in event ? [event.magazine, event.reserve] : [])]), [
+    [fire + 4, 0, 'weapon.fired'], [fire + 4, 1, 'ammo.committed', 7, 16], [reload + 44, 0, 'ammo.committed', 8, 15],
+  ]);
+
+  const out = process.env.LEON_BREATH_EVIDENCE;
+  if (out) {
+    const keyframes = [[54, '呼吸第一轮'], [328, '呼吸第二轮'], [548, '第二次回绕'], [587, '起步'], [700, '停步'],
+      [919, '站稳'], [935, '举枪'], [1004, '收枪'], [1095, '换弹尾段'], [1096, '换弹恢复']] as const;
+    const samples = run.map(sample);
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, JSON.stringify({ clipDurationS: clip.duration, start, stop, raise, lower, reload, keyframes, samples, events }) + '\n');
+  }
+});
+
+// v0.2 callbacks 1774–1803 show L8 0/6040 together with L3 100/1200.
+test('M5 6040 overlaps the tail of ordinary reload and leaves the weapon and ammo events intact', { skip: !existsSync(extraMotions) }, async () => {
+  const { sample, sourceDelta } = compareBreath();
+  const lower = 65, reload = 85;
+  const { run, events } = await drive(flat, Array.from({ length: reload + 84 }, (_, i) => {
+    const tick = i + 1;
+    return { aimHeld: tick < lower, firePressed: tick === 37, reloadPressed: tick === reload };
+  }));
+  const finish = reload + 84;
+  const at = (tick: number) => sample(run[tick - 1]);
+  const middle = at(reload + 44);
+  assert.equal(middle.state.action.phase, 'reloading');
+  assert.ok(middle.spineBefore.angleTo(middle.spineAfter) < 1e-6);
+  const tail = Array.from({ length: 8 }, (_, i) => at(finish - 8 + i));
+  for (const { state, pose, spineBefore, spineAfter } of tail) {
+    assert.equal(state.action.phase, 'reloading');
+    assert.equal(state.action.aiming, false);
+    const weight = 0.35 * (1 - 10 * (1 - pose.progress));
+    const expected = new Quaternion().slerp(sourceDelta(pose.clockS), weight).angleTo(new Quaternion());
+    assert.ok(Math.abs(spineBefore.angleTo(spineAfter) - expected) < 1e-6);
+  }
+  const recovered = at(finish);
+  assert.equal(recovered.state.action.phase, 'ready');
+  const last = tail.at(-1)!;
+  const handoff = Math.abs(last.spineAfter.angleTo(recovered.spineAfter) - last.spineBefore.angleTo(recovered.spineBefore));
+  assert.ok(handoff < 0.003, `breathing changes reload recovery by ${handoff} rad`);
+  assert.ok(tail.some(({ spineBefore, spineAfter }) => spineBefore.angleTo(spineAfter) > 0.001));
+  assert.deepEqual(events.filter(({ type }) => type === 'ammo.committed').map(({ tick, magazine, reserve }) =>
+    [tick, magazine, reserve]), [[41, 7, 16], [reload + 44, 8, 15]]);
+  const out = process.env.LEON_BREATH_OVERLAP;
+  if (out) {
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, JSON.stringify({ middle, tail, recovered, handoff, events }, null, 2) + '\n');
   }
 });
 

@@ -4,11 +4,11 @@
 
 ## 素材对照
 
-三段均来自 `re_chunk_000.pak` 中的 `ch0100_handgun00m.motlist.1047`。解析清单与本机二进制回读的 ID、槽位、名称、帧数及轨数相符，`Switch=0`，三个条目均内嵌主 MOT。表中帧数为 MOT 头读数，实机窗口使用 v0.2 的 `sample_index`，包含起止两端。当前网页基础清单有 14 条，额外清单有 63 条，两个清单均无这三个 ID。[动作清单](../phase2/parsed/ch0100_handgun00m.motlist.1047.json) · [有效文件索引](../phase2/effective_files.json) · [基础清单](../../docs/player/motions.js) · [额外清单](../../docs/player/motions-extra.js)
+三段均来自 `re_chunk_000.pak` 中的 `ch0100_handgun00m.motlist.1047`。解析清单与本机二进制回读的 ID、槽位、名称、帧数及轨数相符，`Switch=0`，三个条目均内嵌主 MOT。表中帧数为 MOT 头读数，实机窗口使用 v0.2 的 `sample_index`，包含起止两端。M5 在额外清单中导出并接入了 `200/6040`。[动作清单](../phase2/parsed/ch0100_handgun00m.motlist.1047.json) · [有效文件索引](../phase2/effective_files.json) · [基础清单](../../docs/player/motions.js) · [额外清单](../../docs/player/motions-extra.js) · [M5 呼吸规则](action-rules.md#低枪呼吸与动作交接)
 
 | Handgun00M | 素材名称尾段 | 槽位／MOTLIST 内字节偏移 | MOT 帧数／时长 | 头部骨骼数／轨数 | 当前可读范围 |
 | --- | --- | ---: | ---: | ---: | --- |
-| 6040 | `idle_Loop_Add_VerA` | 223／3289776 | 274 @ 60 Hz／4.567 s | 75／67 | 本地完整局部轨。实机 L8 `0/6040`，样本 1–76、1774–2104。网页清单缺项。 |
+| 6040 | `idle_Loop_Add_VerA` | 223／3289776 | 274 @ 60 Hz／4.567 s | 75／67 | 本地完整局部轨。实机 L8 `0/6040`，样本 1–76、1774–2104。网页额外清单 `200/6040`。 |
 | 5500 | `run_Lleg_End` | 190／2953984 | 205 @ 60 Hz／3.417 s | 76／67 | 本地完整局部轨和一份内嵌 CLIP。实机 L0 `0/5500`，样本 1194–1215。网页清单缺项。 |
 | 5505 | `run_Rleg_End` | 191／2970000 | 211 @ 60 Hz／3.517 s | 76／67 | 本地完整局部轨和一份内嵌 CLIP。实机 L0 `0/5505`，样本 300–321、739–759、858–878、1095–1116。网页清单缺项。 |
 

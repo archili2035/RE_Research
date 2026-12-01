@@ -20,13 +20,27 @@ const header = [
   'primary_camera_rotation_x', 'primary_camera_rotation_y', 'primary_camera_rotation_z', 'primary_camera_rotation_w',
   'primary_camera_fov', 'primary_camera_fov_getter',
   ...layer7Fields.map(name => 'layer7_' + name), 'layer7_joints_json',
+  'root_rotation_x', 'root_rotation_y', 'root_rotation_z', 'root_rotation_w', 'root_rotation_source',
+  'primary_camera_projection_status', 'primary_camera_projection_source', 'primary_camera_projection_matrix_json',
+  'render_view_status', 'render_view_source', 'render_width_px', 'render_height_px', 'render_aspect',
+  'input_raw_status', 'input_raw_source', 'input_menu_open', 'input_keys_json', 'input_edges_json',
+  'input_edges_source', 'input_edges_unit', 'input_edges_validation',
+  'action_acceptance_status', 'action_acceptance_json', 'ammo_status', 'ammo_magazine', 'ammo_reserve',
 ];
+function jsonCell(value) {
+  return value == null ? undefined : JSON.stringify(value);
+}
+
 function convert(data) {
   if (data.schema !== 're9-3c-capture/1' || !Array.isArray(data.samples)) throw Error('Not a collector capture');
   const rows = [header];
   const delta = data.timing?.game_delta;
+  const inputTiming = data.timing?.input_edges;
   for (const sample of data.samples) {
-    const { position, camera, primary_camera: primary } = sample;
+    const {
+      position, camera, primary_camera: primary, root_rotation: root,
+      render_view: view, input_raw: input, ammo,
+    } = sample;
     const layers = Array.isArray(sample.layers) && sample.layers.length ? sample.layers : [{}];
     for (const layer of layers) {
       const layer7 = layer.index === 7 ? layer : undefined;
@@ -48,6 +62,12 @@ function convert(data) {
         primary?.fov, primary?.fov_getter,
         ...layer7Fields.map(name => layer7?.[name]),
         Array.isArray(layer7?.joints) ? JSON.stringify(layer7.joints) : undefined,
+        root?.x, root?.y, root?.z, root?.w, root && data.field_status?.root_rotation,
+        primary?.projection_status, primary?.projection_source, jsonCell(primary?.projection_matrix),
+        view?.status, view?.source, view?.width_px, view?.height_px, view?.aspect,
+        input?.status, input?.source, input?.menu_open, jsonCell(input?.keys), jsonCell(input?.edges),
+        inputTiming?.source, inputTiming?.unit, inputTiming?.validation,
+        sample.action_acceptance_status, jsonCell(sample.action_acceptance), sample.ammo_status, ammo?.magazine, ammo?.reserve,
       ]);
     }
   }

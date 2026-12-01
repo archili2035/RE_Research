@@ -1,0 +1,4308 @@
+{
+  "file": "re9_3c_capture_20261130T170327Z_2.json",
+  "version": "0.3.0",
+  "key_findings": [
+    "共 2144 份样本，`sample_index` 连续无重复，`game_delta` 累计 35.734 s、`unix_seconds` 跨度 36 s，隐含 60.00 fps —— 可按累计 delta 重建秒级时间轴。",
+    "角色 / 相机类型全程固定：`app.Cp_A000Updater` / `app.PlayerTPSCameraController`，`status=player_found`；异常样本 0 份。",
+    "双路相机：`camera` 与 `primary_camera` 的 position / rotation / fov 逐样本完全一致（2144 份），但 `camera.primary_match` 全为 `False`。两路不构成独立证据，对象地址不同不等于渲染画面不同。",
+    "FOV 实测 25.00–43.78°（均值 38.53°），getter 为 `get_FOV`；`100/6001` 段均值 25.80°、空层段 40.38°，相差 14.57°，是「举枪收窄视角」的候选证据（FOV 轴向 / 单位待录像确认）。",
+    "越肩几何：相机距角色根 1.892–2.644 m（均值 2.309 m），高出 1.822 m，沿视线在角色后方 1.719 m，侧向偏移 0.442 m。",
+    "由 `position` 差分 / `game_delta` 得速度 0.000–4.910 m/s（均值 1.023、p95 3.569），约 1186 份样本在移动；`position.y` 波动 0.0010 m，可视为平地。",
+    "9 层共 19296 条层记录，19296 条 `status=found`；第 0 层有 19 组 Bank/Motion、49 个状态段；恒为 `0/4294967295` 空层的索引 [1, 2, 5, 6]。",
+    "`get_BlendRate` 全域取值集合 [0.0, 1.0]（恒 0 的层 [1]）；`get_Speed` 全域取值集合 [1.0] —— 两者不能当作层混合权重或播放倍率使用。",
+    "`get_Frame` 量纲按层不同：第 0 层最大到 494.1（帧号），归一化相位层 [4, 7] 恒在 0–1（累计回绕 39 次）。不可统一换算。",
+    "第 7 层掩码取值 {'0': 1299, '20': 845}；首次非 0 出现在 sample 1300，此后取值 {'20': 845}（粘滞，不随动作回到 idle 而复位），因此 mask 值不能当作「当前正在举枪」的判据。",
+    "第 7 层 joints 采样 12864 条、6 个骨骼名，`getJointBlendRate` 有效读数 0 条（采集器因方法签名校验未通过而主动跳过权重读取）。",
+    "输入 / 弹药 / 动作接受：`input_raw=无`、`ammo=无`、`action_acceptance=无`、`render_view=无`。因此本份数据无法做「输入 → 动作接受」的延迟分析，只能对齐录像。"
+  ],
+  "analysis": {
+    "meta": {
+      "top_keys": [
+        "clock",
+        "field_status",
+        "samples",
+        "schema",
+        "started_utc",
+        "timing",
+        "version"
+      ],
+      "schema": "re9-3c-capture/1",
+      "version": "0.3.0",
+      "started_utc": "2026-11-30T17:03:27Z",
+      "clock": "sample_index: on_frame callback; unix_seconds: coarse wall clock; no latency measurement",
+      "timing": {
+        "game_delta": {
+          "source": "app.AppBehaviorBase.get_DeltaSecond (player updater)",
+          "unit": "seconds",
+          "validation": "unverified"
+        },
+        "sample_index": {
+          "source": "REFramework re.on_frame",
+          "unit": "callback",
+          "validation": "callback_counter"
+        },
+        "unix_seconds": {
+          "source": "Lua os.time()",
+          "unit": "seconds",
+          "validation": "coarse_wall_clock"
+        }
+      },
+      "field_status": {
+        "ammo": "unavailable",
+        "camera": "controller and engine primary camera read in the same on_frame callback; render timing unverified",
+        "direction_weights": "unavailable; motion-tree direction weights were not identified",
+        "input": "unavailable",
+        "layer7": "raw mask and composition getters; enum and weight meanings unverified",
+        "layer7_joints": "player skeleton pose candidates and separate layer-local getJointBlendRate; unverified",
+        "layer_blend": "get_BlendRate is an unverified layer getter",
+        "motion": "candidate getters; validate with video",
+        "position": "candidate get_Position"
+      },
+      "input_bindings": null,
+      "sample_count": 2144,
+      "problems": [],
+      "top_profile": [
+        {
+          "field": "clock",
+          "present": 1,
+          "total": 1,
+          "types": {
+            "str": 1
+          },
+          "numeric": null,
+          "top": [
+            [
+              "sample_index: on_frame callback; unix_seconds: coarse wall clock; no latency measurement",
+              1
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "field_status",
+          "present": 1,
+          "total": 1,
+          "types": {
+            "dict": 1
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "input_bindings",
+          "present": 0,
+          "total": 1,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "samples",
+          "present": 1,
+          "total": 1,
+          "types": {
+            "list": 1
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "schema",
+          "present": 1,
+          "total": 1,
+          "types": {
+            "str": 1
+          },
+          "numeric": null,
+          "top": [
+            [
+              "re9-3c-capture/1",
+              1
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "started_utc",
+          "present": 1,
+          "total": 1,
+          "types": {
+            "str": 1
+          },
+          "numeric": null,
+          "top": [
+            [
+              "2026-11-30T17:03:27Z",
+              1
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "timing",
+          "present": 1,
+          "total": 1,
+          "types": {
+            "dict": 1
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "version",
+          "present": 1,
+          "total": 1,
+          "types": {
+            "str": 1
+          },
+          "numeric": null,
+          "top": [
+            [
+              "0.3.0",
+              1
+            ]
+          ],
+          "distinct": 1
+        }
+      ]
+    },
+    "availability": {
+      "top": [
+        {
+          "field": "clock",
+          "present": 1,
+          "total": 1,
+          "types": {
+            "str": 1
+          },
+          "numeric": null,
+          "top": [
+            [
+              "sample_index: on_frame callback; unix_seconds: coarse wall clock; no latency measurement",
+              1
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "field_status",
+          "present": 1,
+          "total": 1,
+          "types": {
+            "dict": 1
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "input_bindings",
+          "present": 0,
+          "total": 1,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "samples",
+          "present": 1,
+          "total": 1,
+          "types": {
+            "list": 1
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "schema",
+          "present": 1,
+          "total": 1,
+          "types": {
+            "str": 1
+          },
+          "numeric": null,
+          "top": [
+            [
+              "re9-3c-capture/1",
+              1
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "started_utc",
+          "present": 1,
+          "total": 1,
+          "types": {
+            "str": 1
+          },
+          "numeric": null,
+          "top": [
+            [
+              "2026-11-30T17:03:27Z",
+              1
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "timing",
+          "present": 1,
+          "total": 1,
+          "types": {
+            "dict": 1
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "version",
+          "present": 1,
+          "total": 1,
+          "types": {
+            "str": 1
+          },
+          "numeric": null,
+          "top": [
+            [
+              "0.3.0",
+              1
+            ]
+          ],
+          "distinct": 1
+        }
+      ],
+      "sample": [
+        {
+          "field": "action_acceptance",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "action_acceptance_status",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "ammo",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "ammo_status",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "camera",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "dict": 2144
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "camera_type",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "app.PlayerTPSCameraController",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "character_hint",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "Leon_candidate",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "error",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "game_delta",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "float": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.011534200049936771,
+            "max": 0.05991729721426964,
+            "mean": 0.01666676317325988,
+            "median": 0.01662440039217472,
+            "p95": 0.018108801916241646,
+            "unique": 2097
+          },
+          "top": [],
+          "distinct": 2097
+        },
+        {
+          "field": "input_raw",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "layer_count",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 9.0,
+            "max": 9.0,
+            "mean": 9.0,
+            "median": 9.0,
+            "p95": 9.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "layer_count_status",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "read",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "layer_limit",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 16.0,
+            "max": 16.0,
+            "mean": 16.0,
+            "median": 16.0,
+            "p95": 16.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "layer_truncated",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "bool": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "False",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "layers",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "list": 2144
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "position",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "dict": 2144
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "primary_camera",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "dict": 2144
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "render_view",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "root_rotation",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "sample_index",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 1.0,
+            "max": 2144.0,
+            "mean": 1072.5,
+            "median": 1072.5,
+            "p95": 2037.0,
+            "unique": 2144
+          },
+          "top": [],
+          "distinct": 2144
+        },
+        {
+          "field": "status",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "player_found",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "unix_seconds",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 1796058207.0,
+            "max": 1796058243.0,
+            "mean": 1796058224.8306904,
+            "median": 1796058225.0,
+            "p95": 1796058241.0,
+            "unique": 37
+          },
+          "top": [],
+          "distinct": 37
+        },
+        {
+          "field": "updater_type",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "app.Cp_A000Updater",
+              2144
+            ]
+          ],
+          "distinct": 1
+        }
+      ],
+      "camera": [
+        {
+          "field": "fov",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "float": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 25.0,
+            "max": 43.78058624267578,
+            "mean": 38.53302217775316,
+            "median": 40.15640830993652,
+            "p95": 42.97890090942383,
+            "unique": 1775
+          },
+          "top": [],
+          "distinct": 1775
+        },
+        {
+          "field": "fov_getter",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "get_FOV",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "object_type",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "via.Camera",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "position",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "dict": 2144
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "primary_match",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "bool": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "False",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "projection_matrix",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "projection_source",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "projection_status",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "rotation",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "dict": 2144
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "source",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "getPlayerCameraController().get_Camera()",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "status",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "read",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "transform_source",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "get_GameObject().get_Transform()",
+              2144
+            ]
+          ],
+          "distinct": 1
+        }
+      ],
+      "primary_camera": [
+        {
+          "field": "fov",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "float": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 25.0,
+            "max": 43.78058624267578,
+            "mean": 38.53302217775316,
+            "median": 40.15640830993652,
+            "p95": 42.97890090942383,
+            "unique": 1775
+          },
+          "top": [],
+          "distinct": 1775
+        },
+        {
+          "field": "fov_getter",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "get_FOV",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "object_type",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "via.Camera",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "position",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "dict": 2144
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "primary_match",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "projection_matrix",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "projection_source",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "projection_status",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "rotation",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "dict": 2144
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "source",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "sdk.get_primary_camera()",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "status",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "read",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "transform_source",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "get_GameObject().get_Transform()",
+              2144
+            ]
+          ],
+          "distinct": 1
+        }
+      ],
+      "layer": [
+        {
+          "field": "get_ActiveJointMaskID",
+          "present": 2144,
+          "total": 19296,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 20.0,
+            "mean": 7.882462686567164,
+            "median": 0.0,
+            "p95": 20.0,
+            "unique": 2
+          },
+          "top": [],
+          "distinct": 2
+        },
+        {
+          "field": "get_AppendBlendMode",
+          "present": 2144,
+          "total": 19296,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "get_AppendBlendRate",
+          "present": 2144,
+          "total": 19296,
+          "types": {
+            "float": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "get_BaseLayerNo",
+          "present": 2144,
+          "total": 19296,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "get_BlendMode",
+          "present": 2144,
+          "total": 19296,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "get_BlendRate",
+          "present": 19296,
+          "total": 19296,
+          "types": {
+            "float": 19296
+          },
+          "numeric": {
+            "n": 19296,
+            "min": 0.0,
+            "max": 1.0,
+            "mean": 0.8888888888888888,
+            "median": 1.0,
+            "p95": 1.0,
+            "unique": 2
+          },
+          "top": [],
+          "distinct": 2
+        },
+        {
+          "field": "get_EndFrame",
+          "present": 19296,
+          "total": 19296,
+          "types": {
+            "float": 19296
+          },
+          "numeric": {
+            "n": 19296,
+            "min": 0.0,
+            "max": 517.0,
+            "mean": 20.290580392872318,
+            "median": 0.0,
+            "p95": 205.0,
+            "unique": 320
+          },
+          "top": [],
+          "distinct": 320
+        },
+        {
+          "field": "get_Frame",
+          "present": 19296,
+          "total": 19296,
+          "types": {
+            "float": 19296
+          },
+          "numeric": {
+            "n": 19296,
+            "min": 0.0,
+            "max": 494.1186828613281,
+            "mean": 6.042568128321252,
+            "median": 0.0,
+            "p95": 45.016910552978516,
+            "unique": 4339
+          },
+          "top": [],
+          "distinct": 4339
+        },
+        {
+          "field": "get_JointCount",
+          "present": 2144,
+          "total": 19296,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 101.0,
+            "max": 101.0,
+            "mean": 101.0,
+            "median": 101.0,
+            "p95": 101.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "get_JointMaskID",
+          "present": 2144,
+          "total": 19296,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 20.0,
+            "mean": 7.882462686567164,
+            "median": 0.0,
+            "p95": 20.0,
+            "unique": 2
+          },
+          "top": [],
+          "distinct": 2
+        },
+        {
+          "field": "get_JointMaskIDMode",
+          "present": 2144,
+          "total": 19296,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "get_MotionBankID",
+          "present": 19296,
+          "total": 19296,
+          "types": {
+            "int": 19296
+          },
+          "numeric": {
+            "n": 19296,
+            "min": 0.0,
+            "max": 100.0,
+            "mean": 13.383602819237147,
+            "median": 0.0,
+            "p95": 100.0,
+            "unique": 3
+          },
+          "top": [],
+          "distinct": 3
+        },
+        {
+          "field": "get_MotionID",
+          "present": 19296,
+          "total": 19296,
+          "types": {
+            "int": 19296
+          },
+          "numeric": {
+            "n": 19296,
+            "min": 1.0,
+            "max": 4294967295.0,
+            "mean": 2718633812.256478,
+            "median": 4294967295.0,
+            "p95": 4294967295.0,
+            "unique": 28
+          },
+          "top": [],
+          "distinct": 28
+        },
+        {
+          "field": "get_Speed",
+          "present": 19296,
+          "total": 19296,
+          "types": {
+            "float": 19296
+          },
+          "numeric": {
+            "n": 19296,
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "p95": 1.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "get_Weight",
+          "present": 0,
+          "total": 19296,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "get_WorldRotationBlend",
+          "present": 2144,
+          "total": 19296,
+          "types": {
+            "bool": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "False",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "index",
+          "present": 19296,
+          "total": 19296,
+          "types": {
+            "int": 19296
+          },
+          "numeric": {
+            "n": 19296,
+            "min": 0.0,
+            "max": 8.0,
+            "mean": 4.0,
+            "median": 4.0,
+            "p95": 8.0,
+            "unique": 9
+          },
+          "top": [],
+          "distinct": 9
+        },
+        {
+          "field": "joints",
+          "present": 2144,
+          "total": 19296,
+          "types": {
+            "list": 2144
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "status",
+          "present": 19296,
+          "total": 19296,
+          "types": {
+            "str": 19296
+          },
+          "numeric": null,
+          "top": [
+            [
+              "found",
+              19296
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "type",
+          "present": 0,
+          "total": 19296,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        }
+      ],
+      "layer7": [
+        {
+          "field": "get_ActiveJointMaskID",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 20.0,
+            "mean": 7.882462686567164,
+            "median": 0.0,
+            "p95": 20.0,
+            "unique": 2
+          },
+          "top": [],
+          "distinct": 2
+        },
+        {
+          "field": "get_AppendBlendMode",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "get_AppendBlendRate",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "float": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "get_BaseLayerNo",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "get_BlendMode",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "get_BlendRate",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "float": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "p95": 1.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "get_EndFrame",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "float": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 1.0,
+            "mean": 0.14039179104477612,
+            "median": 0.0,
+            "p95": 1.0,
+            "unique": 2
+          },
+          "top": [],
+          "distinct": 2
+        },
+        {
+          "field": "get_Frame",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "float": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 1.0,
+            "mean": 0.14039179104477612,
+            "median": 0.0,
+            "p95": 1.0,
+            "unique": 2
+          },
+          "top": [],
+          "distinct": 2
+        },
+        {
+          "field": "get_JointCount",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 101.0,
+            "max": 101.0,
+            "mean": 101.0,
+            "median": 101.0,
+            "p95": 101.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "get_JointMaskID",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 20.0,
+            "mean": 7.882462686567164,
+            "median": 0.0,
+            "p95": 20.0,
+            "unique": 2
+          },
+          "top": [],
+          "distinct": 2
+        },
+        {
+          "field": "get_JointMaskIDMode",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "p95": 0.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "get_MotionBankID",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 0.0,
+            "max": 100.0,
+            "mean": 14.039179104477611,
+            "median": 0.0,
+            "p95": 100.0,
+            "unique": 2
+          },
+          "top": [],
+          "distinct": 2
+        },
+        {
+          "field": "get_MotionID",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 6001.0,
+            "max": 4294967295.0,
+            "mean": 3691989986.467351,
+            "median": 4294967295.0,
+            "p95": 4294967295.0,
+            "unique": 2
+          },
+          "top": [],
+          "distinct": 2
+        },
+        {
+          "field": "get_Speed",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "float": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 1.0,
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "p95": 1.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "get_Weight",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "get_WorldRotationBlend",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "bool": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "False",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "index",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "int": 2144
+          },
+          "numeric": {
+            "n": 2144,
+            "min": 7.0,
+            "max": 7.0,
+            "mean": 7.0,
+            "median": 7.0,
+            "p95": 7.0,
+            "unique": 1
+          },
+          "top": [],
+          "distinct": 1
+        },
+        {
+          "field": "joints",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "list": 2144
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "status",
+          "present": 2144,
+          "total": 2144,
+          "types": {
+            "str": 2144
+          },
+          "numeric": null,
+          "top": [
+            [
+              "found",
+              2144
+            ]
+          ],
+          "distinct": 1
+        },
+        {
+          "field": "type",
+          "present": 0,
+          "total": 2144,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        }
+      ],
+      "joint": [
+        {
+          "field": "getJointBlendRate",
+          "present": 0,
+          "total": 12864,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "layer_joint_index",
+          "present": 12864,
+          "total": 12864,
+          "types": {
+            "int": 12864
+          },
+          "numeric": {
+            "n": 12864,
+            "min": 1.0,
+            "max": 80.0,
+            "mean": 27.833333333333332,
+            "median": 19.0,
+            "p95": 80.0,
+            "unique": 6
+          },
+          "top": [],
+          "distinct": 6
+        },
+        {
+          "field": "name",
+          "present": 12864,
+          "total": 12864,
+          "types": {
+            "str": 12864
+          },
+          "numeric": null,
+          "top": [
+            [
+              "Hip",
+              2144
+            ],
+            [
+              "Spine_2",
+              2144
+            ],
+            [
+              "L_Arm_Hand",
+              2144
+            ],
+            [
+              "R_Arm_Hand",
+              2144
+            ],
+            [
+              "L_Leg_Toes",
+              2144
+            ],
+            [
+              "R_Leg_Toes",
+              2144
+            ]
+          ],
+          "distinct": 6
+        },
+        {
+          "field": "position",
+          "present": 12864,
+          "total": 12864,
+          "types": {
+            "dict": 12864
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "rotation",
+          "present": 12864,
+          "total": 12864,
+          "types": {
+            "dict": 12864
+          },
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "status",
+          "present": 12864,
+          "total": 12864,
+          "types": {
+            "str": 12864
+          },
+          "numeric": null,
+          "top": [
+            [
+              "read",
+              12864
+            ]
+          ],
+          "distinct": 1
+        }
+      ],
+      "render_view": [
+        {
+          "field": "aspect",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "height_px",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "source",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "status",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "width_px",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        }
+      ],
+      "input_raw": [
+        {
+          "field": "edges",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "keys",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "menu_open",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "source",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "status",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        }
+      ],
+      "ammo": [
+        {
+          "field": "equipped_weapon_id",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "magazine",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "raw",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "reserve",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "unit",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        },
+        {
+          "field": "validation",
+          "present": 0,
+          "total": 0,
+          "types": {},
+          "numeric": null,
+          "top": [],
+          "distinct": 0
+        }
+      ]
+    },
+    "time": {
+      "index": {
+        "n": 2144,
+        "min": 1.0,
+        "max": 2144.0,
+        "mean": 1072.5,
+        "median": 1072.5,
+        "p95": 2037.0,
+        "unique": 2144
+      },
+      "index_monotonic": true,
+      "index_duplicates": 0,
+      "unix": {
+        "n": 2144,
+        "min": 1796058207.0,
+        "max": 1796058243.0,
+        "mean": 1796058224.8306904,
+        "median": 1796058225.0,
+        "p95": 1796058241.0,
+        "unique": 37
+      },
+      "unix_span_s": 36,
+      "unix_distinct": 37,
+      "delta": {
+        "n": 2144,
+        "min": 0.011534200049936771,
+        "max": 0.05991729721426964,
+        "mean": 0.01666676317325988,
+        "median": 0.01662440039217472,
+        "p95": 0.018108801916241646,
+        "unique": 2097
+      },
+      "delta_sum_s": 35.73354024346918,
+      "implied_fps": 59.99965257827615,
+      "delta_vs_unix_diff_s": -0.2664597565308213
+    },
+    "pose": {
+      "x": {
+        "n": 2144,
+        "min": -24.0030517578125,
+        "max": -16.973636627197266,
+        "mean": -19.81611780444188,
+        "median": -19.450143814086914,
+        "p95": -17.03949737548828,
+        "unique": 1320
+      },
+      "y": {
+        "n": 2144,
+        "min": 16.77939796447754,
+        "max": 16.7804012298584,
+        "mean": 16.77996969578871,
+        "median": 16.779970169067383,
+        "p95": 16.779970169067383,
+        "unique": 14
+      },
+      "z": {
+        "n": 2144,
+        "min": 21.777727127075195,
+        "max": 24.42047691345215,
+        "mean": 23.30065131810174,
+        "median": 23.476521492004395,
+        "p95": 23.825620651245117,
+        "unique": 1303
+      },
+      "speed": {
+        "n": 2143,
+        "min": 0.0,
+        "max": 4.909840690420131,
+        "mean": 1.0227658945270786,
+        "median": 0.6809719939908367,
+        "p95": 3.5694034542425928,
+        "unique": 1327
+      },
+      "moving_over_0_3": 1186,
+      "buckets": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.7859904380886925
+        ],
+        [
+          200,
+          0.8054648283301263
+        ],
+        [
+          300,
+          1.6295115686980486
+        ],
+        [
+          400,
+          1.2830513214404045
+        ],
+        [
+          500,
+          1.3442148028539052
+        ],
+        [
+          600,
+          1.185661710165208
+        ],
+        [
+          700,
+          1.6417562636729264
+        ],
+        [
+          800,
+          2.6763855661790554
+        ],
+        [
+          900,
+          3.4390970687750606
+        ],
+        [
+          1000,
+          1.3183679640129393
+        ],
+        [
+          1100,
+          1.2398016988415517
+        ],
+        [
+          1200,
+          2.318442644445469
+        ],
+        [
+          1300,
+          0.33097074979456204
+        ],
+        [
+          1400,
+          0.0
+        ],
+        [
+          1500,
+          0.0
+        ],
+        [
+          1600,
+          0.0
+        ],
+        [
+          1700,
+          0.5803644745042994
+        ],
+        [
+          1800,
+          1.3387724701518622
+        ],
+        [
+          1900,
+          0.0
+        ],
+        [
+          2000,
+          1.9549761183848183e-05
+        ],
+        [
+          2100,
+          0.0
+        ]
+      ],
+      "has_root_rotation": false
+    },
+    "camera": {
+      "fov": {
+        "n": 2144,
+        "min": 25.0,
+        "max": 43.78058624267578,
+        "mean": 38.53302217775316,
+        "median": 40.15640830993652,
+        "p95": 42.97890090942383,
+        "unique": 1775
+      },
+      "yaw": {
+        "n": 2144,
+        "min": -177.69086856352075,
+        "max": 176.74118483051564,
+        "mean": 77.32344568567872,
+        "median": 87.44436090895215,
+        "p95": 104.53190103301971,
+        "unique": 915
+      },
+      "pitch": {
+        "n": 2144,
+        "min": -20.865729465735598,
+        "max": 5.094571849152261,
+        "mean": -13.881075775213368,
+        "median": -18.243953993859563,
+        "p95": 2.7931991411464865,
+        "unique": 915
+      },
+      "roll": {
+        "n": 2144,
+        "min": -2.335185727688573e-06,
+        "max": 3.538959273784867e-06,
+        "mean": 2.4239268824204565e-07,
+        "median": 1.8236842873923061e-07,
+        "p95": 1.5500041487216644e-06,
+        "unique": 915
+      },
+      "quat_norm": {
+        "n": 2144,
+        "min": 0.9999999354413137,
+        "max": 1.0000001111471184,
+        "mean": 1.000000009370153,
+        "median": 1.0000000099081903,
+        "p95": 1.0000000625163372,
+        "unique": 915
+      },
+      "pos_x": {
+        "n": 2144,
+        "min": -22.466571807861328,
+        "max": -16.32406997680664,
+        "mean": -18.681183636188507,
+        "median": -18.31546974182129,
+        "p95": -16.447053909301758,
+        "unique": 2069
+      },
+      "pos_y": {
+        "n": 2144,
+        "min": 18.142608642578125,
+        "max": 18.858015060424805,
+        "mean": 18.6020816155334,
+        "median": 18.612186431884766,
+        "p95": 18.796741485595703,
+        "unique": 2004
+      },
+      "pos_z": {
+        "n": 2144,
+        "min": 21.402175903320312,
+        "max": 24.18051528930664,
+        "mean": 22.93294410029454,
+        "median": 23.11403465270996,
+        "p95": 23.649818420410156,
+        "unique": 2043
+      },
+      "rot_x": {
+        "n": 2144,
+        "min": -0.13128884136676788,
+        "max": 0.03062349557876587,
+        "mean": -0.08415447022512194,
+        "median": -0.10841216146945953,
+        "p95": 0.019905341789126396,
+        "unique": 905
+      },
+      "rot_y": {
+        "n": 2144,
+        "min": -0.9940381050109863,
+        "max": 0.9935133457183838,
+        "mean": 0.6047188102670792,
+        "median": 0.6808059215545654,
+        "p95": 0.7895381450653076,
+        "unique": 791
+      },
+      "rot_z": {
+        "n": 2144,
+        "min": -0.10715537518262863,
+        "max": 0.13471706211566925,
+        "mean": 0.08073375895649527,
+        "median": 0.11512287706136703,
+        "p95": 0.1251579225063324,
+        "unique": 872
+      },
+      "rot_w": {
+        "n": 2144,
+        "min": 0.020033547654747963,
+        "max": 0.9374269247055054,
+        "mean": 0.6938169537695931,
+        "median": 0.7083995938301086,
+        "p95": 0.8179244995117188,
+        "unique": 801
+      },
+      "rel_x": {
+        "n": 2144,
+        "min": -1.7779045104980469,
+        "max": 1.8069171905517578,
+        "mean": 1.134934168253372,
+        "median": 1.3639945983886719,
+        "p95": 1.733663558959961,
+        "unique": 2066
+      },
+      "rel_y": {
+        "n": 2144,
+        "min": 1.3626384735107422,
+        "max": 2.078044891357422,
+        "mean": 1.8221119197446909,
+        "median": 1.8322162628173828,
+        "p95": 2.0167713165283203,
+        "unique": 2004
+      },
+      "rel_z": {
+        "n": 2144,
+        "min": -1.2083244323730469,
+        "max": 0.8976707458496094,
+        "mean": -0.3677072178072004,
+        "median": -0.4052391052246094,
+        "p95": 0.10294151306152344,
+        "unique": 2034
+      },
+      "distance": {
+        "n": 2144,
+        "min": 1.8919430895274771,
+        "max": 2.6438133251262403,
+        "mean": 2.3089180596857397,
+        "median": 2.361712817817059,
+        "p95": 2.5965785387370395,
+        "unique": 2085
+      },
+      "behind": {
+        "n": 2144,
+        "min": 1.1000312035990738,
+        "max": 2.2108153886787814,
+        "mean": 1.718896059304946,
+        "median": 1.788775591404344,
+        "p95": 2.1354635306256817,
+        "unique": 2109
+      },
+      "side": {
+        "n": 2144,
+        "min": 0.2658774186957277,
+        "max": 0.5501664445692337,
+        "mean": 0.4418088563931914,
+        "median": 0.4671356019210676,
+        "p95": 0.5238766214861339,
+        "unique": 2109
+      },
+      "height": {
+        "n": 2144,
+        "min": 1.3626384735107422,
+        "max": 2.078044891357422,
+        "mean": 1.8221119197446909,
+        "median": 1.8322162628173828,
+        "p95": 2.0167713165283203,
+        "unique": 2004
+      },
+      "dual": {
+        "has_primary": true,
+        "exact": {
+          "n": 2144,
+          "fields": {
+            "position.x": 2144,
+            "position.y": 2144,
+            "position.z": 2144,
+            "rotation.x": 2144,
+            "rotation.y": 2144,
+            "rotation.z": 2144,
+            "rotation.w": 2144,
+            "fov": 2144
+          }
+        },
+        "max_abs_diff": {
+          "position.x": 0.0,
+          "position.y": 0.0,
+          "position.z": 0.0,
+          "rotation.x": 0.0,
+          "rotation.y": 0.0,
+          "rotation.z": 0.0,
+          "rotation.w": 0.0,
+          "fov": 0.0
+        },
+        "primary_match": {
+          "False": 2144
+        },
+        "primary_status": {
+          "read": 2144
+        }
+      },
+      "fov_groups": {
+        "INVALID(空层) / mask=0": {
+          "n": 1299,
+          "min": 40.0,
+          "max": 43.78058624267578,
+          "mean": 40.95349492578895,
+          "median": 40.311588287353516,
+          "p95": 43.44241714477539,
+          "unique": 1209
+        },
+        "100/6001 / mask=20": {
+          "n": 301,
+          "min": 25.0,
+          "max": 42.259769439697266,
+          "mean": 25.803428725942823,
+          "median": 25.0,
+          "p95": 32.326087951660156,
+          "unique": 23
+        },
+        "INVALID(空层) / mask=20": {
+          "n": 544,
+          "min": 25.895475387573242,
+          "max": 40.66545104980469,
+          "mean": 39.796649988959814,
+          "median": 40.205801010131836,
+          "p95": 40.62821578979492,
+          "unique": 544
+        }
+      },
+      "fov_getters": {
+        "get_FOV": 2144
+      },
+      "status": {
+        "read": 2144
+      },
+      "camera_type": {
+        "app.PlayerTPSCameraController": 2144
+      },
+      "primary_match": {
+        "False": 2144
+      }
+    },
+    "layers": {
+      "0": {
+        "frame": {
+          "n": 2144,
+          "min": 0.006426095962524414,
+          "max": 494.1186828613281,
+          "mean": 39.445364866350126,
+          "median": 24.900760650634766,
+          "p95": 143.92063903808594,
+          "unique": 2144
+        },
+        "endframe": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 517.0,
+          "mean": 134.81531681943295,
+          "median": 110.0,
+          "p95": 302.6283264160156,
+          "unique": 315
+        },
+        "blend": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "speed": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "pairs": [
+          {
+            "bank": 0,
+            "motion": 1,
+            "count": 321,
+            "label": "0/1"
+          },
+          {
+            "bank": 10,
+            "motion": 21,
+            "count": 290,
+            "label": "10/21"
+          },
+          {
+            "bank": 10,
+            "motion": 4,
+            "count": 271,
+            "label": "10/4"
+          },
+          {
+            "bank": 10,
+            "motion": 143,
+            "count": 204,
+            "label": "10/143"
+          },
+          {
+            "bank": 10,
+            "motion": 120,
+            "count": 201,
+            "label": "10/120"
+          },
+          {
+            "bank": 10,
+            "motion": 121,
+            "count": 136,
+            "label": "10/121"
+          },
+          {
+            "bank": 10,
+            "motion": 101,
+            "count": 125,
+            "label": "10/101"
+          },
+          {
+            "bank": 10,
+            "motion": 124,
+            "count": 107,
+            "label": "10/124"
+          },
+          {
+            "bank": 10,
+            "motion": 123,
+            "count": 86,
+            "label": "10/123"
+          },
+          {
+            "bank": 0,
+            "motion": 5505,
+            "count": 86,
+            "label": "0/5505"
+          },
+          {
+            "bank": 10,
+            "motion": 122,
+            "count": 77,
+            "label": "10/122"
+          },
+          {
+            "bank": 10,
+            "motion": 125,
+            "count": 67,
+            "label": "10/125"
+          },
+          {
+            "bank": 0,
+            "motion": 5600,
+            "count": 66,
+            "label": "0/5600"
+          },
+          {
+            "bank": 10,
+            "motion": 140,
+            "count": 40,
+            "label": "10/140"
+          },
+          {
+            "bank": 10,
+            "motion": 2,
+            "count": 31,
+            "label": "10/2"
+          },
+          {
+            "bank": 0,
+            "motion": 5500,
+            "count": 21,
+            "label": "0/5500"
+          },
+          {
+            "bank": 10,
+            "motion": 141,
+            "count": 9,
+            "label": "10/141"
+          },
+          {
+            "bank": 10,
+            "motion": 128,
+            "count": 5,
+            "label": "10/128"
+          },
+          {
+            "bank": 0,
+            "motion": 2270,
+            "count": 1,
+            "label": "0/2270"
+          }
+        ],
+        "frame_unit": "帧号（浮点累计帧）",
+        "blend_values": {
+          "1.0": 2144
+        },
+        "speed_values": {
+          "1.0": 2144
+        },
+        "wraps": 89,
+        "segments": [
+          {
+            "start_index": 1,
+            "end_index": 106,
+            "samples": 106,
+            "t_start_s": 0.0,
+            "t_end_s": 1.7495186980813742,
+            "duration_s": 1.7495186980813742,
+            "signature": "0/1",
+            "_delta_first": 0.02071000076830387
+          },
+          {
+            "start_index": 107,
+            "end_index": 113,
+            "samples": 7,
+            "t_start_s": 1.7495186980813742,
+            "t_end_s": 1.8664571037515998,
+            "duration_s": 0.11693840567022562,
+            "signature": "10/123",
+            "_delta_first": 0.016859102994203568
+          },
+          {
+            "start_index": 114,
+            "end_index": 122,
+            "samples": 9,
+            "t_start_s": 1.8664571037515998,
+            "t_end_s": 2.0206484105437994,
+            "duration_s": 0.1541913067921996,
+            "signature": "10/143",
+            "_delta_first": 0.018889199942350388
+          },
+          {
+            "start_index": 123,
+            "end_index": 135,
+            "samples": 13,
+            "t_start_s": 2.0206484105437994,
+            "t_end_s": 2.2360504223033786,
+            "duration_s": 0.21540201175957918,
+            "signature": "10/124",
+            "_delta_first": 0.015278001315891743
+          },
+          {
+            "start_index": 136,
+            "end_index": 136,
+            "samples": 1,
+            "t_start_s": 2.2360504223033786,
+            "t_end_s": 2.251447924412787,
+            "duration_s": 0.015397502109408379,
+            "signature": "10/121",
+            "_delta_first": 0.015397502109408379
+          },
+          {
+            "start_index": 137,
+            "end_index": 137,
+            "samples": 1,
+            "t_start_s": 2.251447924412787,
+            "t_end_s": 2.2700926242396235,
+            "duration_s": 0.018644699826836586,
+            "signature": "0/2270",
+            "_delta_first": 0.018644699826836586
+          },
+          {
+            "start_index": 138,
+            "end_index": 163,
+            "samples": 26,
+            "t_start_s": 2.2700926242396235,
+            "t_end_s": 2.7087190449237823,
+            "duration_s": 0.4386264206841588,
+            "signature": "10/121",
+            "_delta_first": 0.014796599745750427
+          },
+          {
+            "start_index": 164,
+            "end_index": 189,
+            "samples": 26,
+            "t_start_s": 2.7087190449237823,
+            "t_end_s": 3.133360169827938,
+            "duration_s": 0.42464112490415573,
+            "signature": "10/120",
+            "_delta_first": 0.017312200739979744
+          },
+          {
+            "start_index": 190,
+            "end_index": 195,
+            "samples": 6,
+            "t_start_s": 3.133360169827938,
+            "t_end_s": 3.232725476846099,
+            "duration_s": 0.09936530701816082,
+            "signature": "10/140",
+            "_delta_first": 0.016016501933336258
+          },
+          {
+            "start_index": 196,
+            "end_index": 214,
+            "samples": 19,
+            "t_start_s": 3.232725476846099,
+            "t_end_s": 3.5531264934688807,
+            "duration_s": 0.32040101662278175,
+            "signature": "10/124",
+            "_delta_first": 0.01675950177013874
+          },
+          {
+            "start_index": 215,
+            "end_index": 245,
+            "samples": 31,
+            "t_start_s": 3.5531264934688807,
+            "t_end_s": 4.064537618309259,
+            "duration_s": 0.5114111248403788,
+            "signature": "10/140",
+            "_delta_first": 0.013279099948704243
+          },
+          {
+            "start_index": 246,
+            "end_index": 320,
+            "samples": 75,
+            "t_start_s": 4.064537618309259,
+            "t_end_s": 5.314418782480061,
+            "duration_s": 1.2498811641708016,
+            "signature": "10/124",
+            "_delta_first": 0.01722550019621849
+          },
+          {
+            "start_index": 321,
+            "end_index": 429,
+            "samples": 109,
+            "t_start_s": 5.314418782480061,
+            "t_end_s": 7.130039268173277,
+            "duration_s": 1.8156204856932163,
+            "signature": "10/120",
+            "_delta_first": 0.017100999131798744
+          },
+          {
+            "start_index": 430,
+            "end_index": 438,
+            "samples": 9,
+            "t_start_s": 7.130039268173277,
+            "t_end_s": 7.280031776055694,
+            "duration_s": 0.14999250788241625,
+            "signature": "10/141",
+            "_delta_first": 0.016986601054668427
+          },
+          {
+            "start_index": 439,
+            "end_index": 512,
+            "samples": 74,
+            "t_start_s": 7.280031776055694,
+            "t_end_s": 8.513832044787705,
+            "duration_s": 1.2338002687320113,
+            "signature": "10/123",
+            "_delta_first": 0.016912100836634636
+          },
+          {
+            "start_index": 513,
+            "end_index": 606,
+            "samples": 94,
+            "t_start_s": 8.513832044787705,
+            "t_end_s": 10.080009922385216,
+            "duration_s": 1.5661778775975108,
+            "signature": "10/121",
+            "_delta_first": 0.01640080101788044
+          },
+          {
+            "start_index": 607,
+            "end_index": 615,
+            "samples": 9,
+            "t_start_s": 10.080009922385216,
+            "t_end_s": 10.230281429365277,
+            "duration_s": 0.15027150698006153,
+            "signature": "10/143",
+            "_delta_first": 0.01662440039217472
+          },
+          {
+            "start_index": 616,
+            "end_index": 669,
+            "samples": 54,
+            "t_start_s": 10.230281429365277,
+            "t_end_s": 11.12917447462678,
+            "duration_s": 0.8988930452615023,
+            "signature": "10/122",
+            "_delta_first": 0.018093902617692947
+          },
+          {
+            "start_index": 670,
+            "end_index": 672,
+            "samples": 3,
+            "t_start_s": 11.12917447462678,
+            "t_end_s": 11.179181477054954,
+            "duration_s": 0.05000700242817402,
+            "signature": "10/140",
+            "_delta_first": 0.017125500366091728
+          },
+          {
+            "start_index": 673,
+            "end_index": 739,
+            "samples": 67,
+            "t_start_s": 11.179181477054954,
+            "t_end_s": 12.321719425730407,
+            "duration_s": 1.1425379486754537,
+            "signature": "10/125",
+            "_delta_first": 0.016999201849102974
+          },
+          {
+            "start_index": 740,
+            "end_index": 762,
+            "samples": 23,
+            "t_start_s": 12.321719425730407,
+            "t_end_s": 12.697718042880297,
+            "duration_s": 0.37599861714988947,
+            "signature": "10/122",
+            "_delta_first": 0.011772200465202332
+          },
+          {
+            "start_index": 763,
+            "end_index": 845,
+            "samples": 83,
+            "t_start_s": 12.697718042880297,
+            "t_end_s": 14.081943911500275,
+            "duration_s": 1.3842258686199784,
+            "signature": "10/21",
+            "_delta_first": 0.014624400064349174
+          },
+          {
+            "start_index": 846,
+            "end_index": 866,
+            "samples": 21,
+            "t_start_s": 14.081943911500275,
+            "t_end_s": 14.435536223463714,
+            "duration_s": 0.353592311963439,
+            "signature": "0/5500",
+            "_delta_first": 0.018829800188541412
+          },
+          {
+            "start_index": 867,
+            "end_index": 907,
+            "samples": 41,
+            "t_start_s": 14.435536223463714,
+            "t_end_s": 15.111636060290039,
+            "duration_s": 0.6760998368263245,
+            "signature": "10/21",
+            "_delta_first": 0.016712700948119164
+          },
+          {
+            "start_index": 908,
+            "end_index": 994,
+            "samples": 87,
+            "t_start_s": 15.111636060290039,
+            "t_end_s": 16.567229735665023,
+            "duration_s": 1.4555936753749847,
+            "signature": "10/101",
+            "_delta_first": 0.01716330274939537
+          },
+          {
+            "start_index": 995,
+            "end_index": 1016,
+            "samples": 22,
+            "t_start_s": 16.567229735665023,
+            "t_end_s": 16.92812815401703,
+            "duration_s": 0.36089841835200787,
+            "signature": "0/5505",
+            "_delta_first": 0.01715650036931038
+          },
+          {
+            "start_index": 1017,
+            "end_index": 1056,
+            "samples": 40,
+            "t_start_s": 16.92812815401703,
+            "t_end_s": 17.600262093357742,
+            "duration_s": 0.6721339393407106,
+            "signature": "10/21",
+            "_delta_first": 0.017185699194669724
+          },
+          {
+            "start_index": 1057,
+            "end_index": 1069,
+            "samples": 13,
+            "t_start_s": 17.600262093357742,
+            "t_end_s": 17.81690450478345,
+            "duration_s": 0.21664241142570972,
+            "signature": "10/101",
+            "_delta_first": 0.016116401180624962
+          },
+          {
+            "start_index": 1070,
+            "end_index": 1135,
+            "samples": 66,
+            "t_start_s": 17.81690450478345,
+            "t_end_s": 18.911718552932143,
+            "duration_s": 1.0948140481486917,
+            "signature": "0/5600",
+            "_delta_first": 0.016573401167988777
+          },
+          {
+            "start_index": 1136,
+            "end_index": 1152,
+            "samples": 17,
+            "t_start_s": 18.911718552932143,
+            "t_end_s": 19.192957567051053,
+            "duration_s": 0.28123901411890984,
+            "signature": "10/21",
+            "_delta_first": 0.016292301937937737
+          },
+          {
+            "start_index": 1153,
+            "end_index": 1173,
+            "samples": 21,
+            "t_start_s": 19.192957567051053,
+            "t_end_s": 19.54460208490491,
+            "duration_s": 0.3516445178538561,
+            "signature": "0/5505",
+            "_delta_first": 0.017184102907776833
+          },
+          {
+            "start_index": 1174,
+            "end_index": 1211,
+            "samples": 38,
+            "t_start_s": 19.54460208490491,
+            "t_end_s": 20.176906418055296,
+            "duration_s": 0.6323043331503868,
+            "signature": "10/21",
+            "_delta_first": 0.01594340242445469
+          },
+          {
+            "start_index": 1212,
+            "end_index": 1214,
+            "samples": 3,
+            "t_start_s": 20.176906418055296,
+            "t_end_s": 20.226915722712874,
+            "duration_s": 0.05000930465757847,
+            "signature": "10/101",
+            "_delta_first": 0.017145400866866112
+          },
+          {
+            "start_index": 1215,
+            "end_index": 1235,
+            "samples": 21,
+            "t_start_s": 20.226915722712874,
+            "t_end_s": 20.57766154780984,
+            "duration_s": 0.35074582509696484,
+            "signature": "0/5505",
+            "_delta_first": 0.01683570072054863
+          },
+          {
+            "start_index": 1236,
+            "end_index": 1276,
+            "samples": 41,
+            "t_start_s": 20.57766154780984,
+            "t_end_s": 21.26796559523791,
+            "duration_s": 0.6903040474280715,
+            "signature": "10/21",
+            "_delta_first": 0.01653970032930374
+          },
+          {
+            "start_index": 1277,
+            "end_index": 1298,
+            "samples": 22,
+            "t_start_s": 21.26796559523791,
+            "t_end_s": 21.63043651729822,
+            "duration_s": 0.36247092206031084,
+            "signature": "10/101",
+            "_delta_first": 0.01353200152516365
+          },
+          {
+            "start_index": 1299,
+            "end_index": 1325,
+            "samples": 27,
+            "t_start_s": 21.63043651729822,
+            "t_end_s": 22.09027543757111,
+            "duration_s": 0.45983892027288675,
+            "signature": "10/4",
+            "_delta_first": 0.016310200095176697
+          },
+          {
+            "start_index": 1326,
+            "end_index": 1356,
+            "samples": 31,
+            "t_start_s": 22.09027543757111,
+            "t_end_s": 22.594241864047945,
+            "duration_s": 0.5039664264768362,
+            "signature": "10/2",
+            "_delta_first": 0.016309602186083794
+          },
+          {
+            "start_index": 1357,
+            "end_index": 1600,
+            "samples": 244,
+            "t_start_s": 22.594241864047945,
+            "t_end_s": 26.663065683096647,
+            "duration_s": 4.068823819048703,
+            "signature": "10/4",
+            "_delta_first": 0.016116000711917877
+          },
+          {
+            "start_index": 1601,
+            "end_index": 1736,
+            "samples": 136,
+            "t_start_s": 26.663065683096647,
+            "t_end_s": 28.933660596609116,
+            "duration_s": 2.2705949135124683,
+            "signature": "0/1",
+            "_delta_first": 0.017257900908589363
+          },
+          {
+            "start_index": 1737,
+            "end_index": 1741,
+            "samples": 5,
+            "t_start_s": 28.933660596609116,
+            "t_end_s": 29.01458909828216,
+            "duration_s": 0.08092850167304277,
+            "signature": "10/128",
+            "_delta_first": 0.016508499160408974
+          },
+          {
+            "start_index": 1742,
+            "end_index": 1787,
+            "samples": 46,
+            "t_start_s": 29.01458909828216,
+            "t_end_s": 29.78020274080336,
+            "duration_s": 0.7656136425212026,
+            "signature": "10/120",
+            "_delta_first": 0.014941300265491009
+          },
+          {
+            "start_index": 1788,
+            "end_index": 1802,
+            "samples": 15,
+            "t_start_s": 29.78020274080336,
+            "t_end_s": 30.028676753863692,
+            "duration_s": 0.24847401306033134,
+            "signature": "10/121",
+            "_delta_first": 0.018457802012562752
+          },
+          {
+            "start_index": 1803,
+            "end_index": 1822,
+            "samples": 20,
+            "t_start_s": 30.028676753863692,
+            "t_end_s": 30.363613170571625,
+            "duration_s": 0.33493641670793295,
+            "signature": "10/120",
+            "_delta_first": 0.016504202038049698
+          },
+          {
+            "start_index": 1823,
+            "end_index": 1852,
+            "samples": 30,
+            "t_start_s": 30.363613170571625,
+            "t_end_s": 30.858296499587595,
+            "duration_s": 0.49468332901597023,
+            "signature": "10/21",
+            "_delta_first": 0.015956800431013107
+          },
+          {
+            "start_index": 1853,
+            "end_index": 1874,
+            "samples": 22,
+            "t_start_s": 30.858296499587595,
+            "t_end_s": 31.224651616066694,
+            "duration_s": 0.3663551164790988,
+            "signature": "0/5505",
+            "_delta_first": 0.016473600640892982
+          },
+          {
+            "start_index": 1875,
+            "end_index": 1879,
+            "samples": 5,
+            "t_start_s": 31.224651616066694,
+            "t_end_s": 31.308548221364617,
+            "duration_s": 0.08389660529792309,
+            "signature": "10/123",
+            "_delta_first": 0.01688309945166111
+          },
+          {
+            "start_index": 1880,
+            "end_index": 2065,
+            "samples": 186,
+            "t_start_s": 31.308548221364617,
+            "t_end_s": 34.40801637247205,
+            "duration_s": 3.0994681511074305,
+            "signature": "10/143",
+            "_delta_first": 0.01607069931924343
+          },
+          {
+            "start_index": 2066,
+            "end_index": 2144,
+            "samples": 79,
+            "t_start_s": 34.40801637247205,
+            "t_end_s": 35.73354024346918,
+            "duration_s": 1.3255238709971309,
+            "signature": "0/1",
+            "_delta_first": 0.015314401127398014
+          }
+        ],
+        "segment_count": 49,
+        "l7_getters": {}
+      },
+      "1": {
+        "frame": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "unique": 1
+        },
+        "endframe": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "unique": 1
+        },
+        "blend": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "unique": 1
+        },
+        "speed": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "pairs": [
+          {
+            "bank": 0,
+            "motion": 4294967295,
+            "count": 2144,
+            "label": "INVALID(空层)"
+          }
+        ],
+        "frame_unit": "空层（Frame 恒 0）",
+        "blend_values": {
+          "0.0": 2144
+        },
+        "speed_values": {
+          "1.0": 2144
+        },
+        "wraps": 0,
+        "segments": [
+          {
+            "start_index": 1,
+            "end_index": 2144,
+            "samples": 2144,
+            "t_start_s": 0.0,
+            "t_end_s": 35.73354024346918,
+            "duration_s": 35.73354024346918,
+            "signature": "INVALID(空层)",
+            "_delta_first": 0.02071000076830387
+          }
+        ],
+        "segment_count": 1,
+        "l7_getters": {}
+      },
+      "2": {
+        "frame": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "unique": 1
+        },
+        "endframe": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "unique": 1
+        },
+        "blend": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "speed": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "pairs": [
+          {
+            "bank": 0,
+            "motion": 4294967295,
+            "count": 2144,
+            "label": "INVALID(空层)"
+          }
+        ],
+        "frame_unit": "空层（Frame 恒 0）",
+        "blend_values": {
+          "1.0": 2144
+        },
+        "speed_values": {
+          "1.0": 2144
+        },
+        "wraps": 0,
+        "segments": [
+          {
+            "start_index": 1,
+            "end_index": 2144,
+            "samples": 2144,
+            "t_start_s": 0.0,
+            "t_end_s": 35.73354024346918,
+            "duration_s": 35.73354024346918,
+            "signature": "INVALID(空层)",
+            "_delta_first": 0.02071000076830387
+          }
+        ],
+        "segment_count": 1,
+        "l7_getters": {}
+      },
+      "3": {
+        "frame": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 109.0,
+          "mean": 2.851139037605764,
+          "median": 0.0,
+          "p95": 2.9864940643310547,
+          "unique": 113
+        },
+        "endframe": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 109.0,
+          "mean": 5.664179104477612,
+          "median": 0.0,
+          "p95": 109.0,
+          "unique": 3
+        },
+        "blend": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "speed": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "pairs": [
+          {
+            "bank": 10,
+            "motion": 5000,
+            "count": 2032,
+            "label": "10/5000"
+          },
+          {
+            "bank": 100,
+            "motion": 161,
+            "count": 110,
+            "label": "100/161"
+          },
+          {
+            "bank": 10,
+            "motion": 7,
+            "count": 2,
+            "label": "10/7"
+          }
+        ],
+        "frame_unit": "帧号（浮点累计帧）",
+        "blend_values": {
+          "1.0": 2144
+        },
+        "speed_values": {
+          "1.0": 2144
+        },
+        "wraps": 2,
+        "segments": [
+          {
+            "start_index": 1,
+            "end_index": 1298,
+            "samples": 1298,
+            "t_start_s": 0.0,
+            "t_end_s": 21.63043651729822,
+            "duration_s": 21.63043651729822,
+            "signature": "10/5000",
+            "_delta_first": 0.02071000076830387
+          },
+          {
+            "start_index": 1299,
+            "end_index": 1300,
+            "samples": 2,
+            "t_start_s": 21.63043651729822,
+            "t_end_s": 21.665408918634057,
+            "duration_s": 0.03497240133583546,
+            "signature": "10/7",
+            "_delta_first": 0.016310200095176697
+          },
+          {
+            "start_index": 1301,
+            "end_index": 1600,
+            "samples": 300,
+            "t_start_s": 21.665408918634057,
+            "t_end_s": 26.663065683096647,
+            "duration_s": 4.99765676446259,
+            "signature": "10/5000",
+            "_delta_first": 0.015598000027239323
+          },
+          {
+            "start_index": 1601,
+            "end_index": 1710,
+            "samples": 110,
+            "t_start_s": 26.663065683096647,
+            "t_end_s": 28.49426558148116,
+            "duration_s": 1.8311998983845115,
+            "signature": "100/161",
+            "_delta_first": 0.017257900908589363
+          },
+          {
+            "start_index": 1711,
+            "end_index": 2144,
+            "samples": 434,
+            "t_start_s": 28.49426558148116,
+            "t_end_s": 35.73354024346918,
+            "duration_s": 7.23927466198802,
+            "signature": "10/5000",
+            "_delta_first": 0.018528901040554047
+          }
+        ],
+        "segment_count": 5,
+        "l7_getters": {}
+      },
+      "4": {
+        "frame": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 0.9994639158248901,
+          "mean": 0.5248447615208466,
+          "median": 0.6815516948699951,
+          "p95": 0.9440844058990479,
+          "unique": 1733
+        },
+        "endframe": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.8078358208955224,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 2
+        },
+        "blend": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "speed": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "pairs": [
+          {
+            "bank": 100,
+            "motion": 6000,
+            "count": 1732,
+            "label": "100/6000"
+          },
+          {
+            "bank": 10,
+            "motion": 5011,
+            "count": 412,
+            "label": "10/5011"
+          }
+        ],
+        "frame_unit": "归一化相位 0–1",
+        "blend_values": {
+          "1.0": 2144
+        },
+        "speed_values": {
+          "1.0": 2144
+        },
+        "wraps": 38,
+        "segments": [
+          {
+            "start_index": 1,
+            "end_index": 1298,
+            "samples": 1298,
+            "t_start_s": 0.0,
+            "t_end_s": 21.63043651729822,
+            "duration_s": 21.63043651729822,
+            "signature": "100/6000",
+            "_delta_first": 0.02071000076830387
+          },
+          {
+            "start_index": 1299,
+            "end_index": 1710,
+            "samples": 412,
+            "t_start_s": 21.63043651729822,
+            "t_end_s": 28.49426558148116,
+            "duration_s": 6.863829064182937,
+            "signature": "10/5011",
+            "_delta_first": 0.016310200095176697
+          },
+          {
+            "start_index": 1711,
+            "end_index": 2144,
+            "samples": 434,
+            "t_start_s": 28.49426558148116,
+            "t_end_s": 35.73354024346918,
+            "duration_s": 7.23927466198802,
+            "signature": "100/6000",
+            "_delta_first": 0.018528901040554047
+          }
+        ],
+        "segment_count": 3,
+        "l7_getters": {}
+      },
+      "5": {
+        "frame": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "unique": 1
+        },
+        "endframe": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "unique": 1
+        },
+        "blend": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "speed": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "pairs": [
+          {
+            "bank": 0,
+            "motion": 4294967295,
+            "count": 2144,
+            "label": "INVALID(空层)"
+          }
+        ],
+        "frame_unit": "空层（Frame 恒 0）",
+        "blend_values": {
+          "1.0": 2144
+        },
+        "speed_values": {
+          "1.0": 2144
+        },
+        "wraps": 0,
+        "segments": [
+          {
+            "start_index": 1,
+            "end_index": 2144,
+            "samples": 2144,
+            "t_start_s": 0.0,
+            "t_end_s": 35.73354024346918,
+            "duration_s": 35.73354024346918,
+            "signature": "INVALID(空层)",
+            "_delta_first": 0.02071000076830387
+          }
+        ],
+        "segment_count": 1,
+        "l7_getters": {}
+      },
+      "6": {
+        "frame": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "unique": 1
+        },
+        "endframe": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "unique": 1
+        },
+        "blend": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "speed": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "pairs": [
+          {
+            "bank": 0,
+            "motion": 4294967295,
+            "count": 2144,
+            "label": "INVALID(空层)"
+          }
+        ],
+        "frame_unit": "空层（Frame 恒 0）",
+        "blend_values": {
+          "1.0": 2144
+        },
+        "speed_values": {
+          "1.0": 2144
+        },
+        "wraps": 0,
+        "segments": [
+          {
+            "start_index": 1,
+            "end_index": 2144,
+            "samples": 2144,
+            "t_start_s": 0.0,
+            "t_end_s": 35.73354024346918,
+            "duration_s": 35.73354024346918,
+            "signature": "INVALID(空层)",
+            "_delta_first": 0.02071000076830387
+          }
+        ],
+        "segment_count": 1,
+        "l7_getters": {}
+      },
+      "7": {
+        "frame": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.14039179104477612,
+          "median": 0.0,
+          "p95": 1.0,
+          "unique": 2
+        },
+        "endframe": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.14039179104477612,
+          "median": 0.0,
+          "p95": 1.0,
+          "unique": 2
+        },
+        "blend": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "speed": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "pairs": [
+          {
+            "bank": 0,
+            "motion": 4294967295,
+            "count": 1843,
+            "label": "INVALID(空层)"
+          },
+          {
+            "bank": 100,
+            "motion": 6001,
+            "count": 301,
+            "label": "100/6001"
+          }
+        ],
+        "frame_unit": "归一化相位 0–1",
+        "blend_values": {
+          "1.0": 2144
+        },
+        "speed_values": {
+          "1.0": 2144
+        },
+        "wraps": 1,
+        "segments": [
+          {
+            "start_index": 1,
+            "end_index": 1299,
+            "samples": 1299,
+            "t_start_s": 0.0,
+            "t_end_s": 21.6467467173934,
+            "duration_s": 21.6467467173934,
+            "signature": "INVALID(空层)",
+            "_delta_first": 0.02071000076830387
+          },
+          {
+            "start_index": 1300,
+            "end_index": 1600,
+            "samples": 301,
+            "t_start_s": 21.6467467173934,
+            "t_end_s": 26.663065683096647,
+            "duration_s": 5.016318965703249,
+            "signature": "100/6001",
+            "_delta_first": 0.01866220124065876
+          },
+          {
+            "start_index": 1601,
+            "end_index": 2144,
+            "samples": 544,
+            "t_start_s": 26.663065683096647,
+            "t_end_s": 35.73354024346918,
+            "duration_s": 9.070474560372531,
+            "signature": "INVALID(空层)",
+            "_delta_first": 0.017257900908589363
+          }
+        ],
+        "segment_count": 3,
+        "l7_getters": {
+          "get_JointMaskID": {
+            "numeric": {
+              "n": 2144,
+              "min": 0.0,
+              "max": 20.0,
+              "mean": 7.882462686567164,
+              "median": 0.0,
+              "p95": 20.0,
+              "unique": 2
+            },
+            "top": [
+              [
+                "0",
+                1299
+              ],
+              [
+                "20",
+                845
+              ]
+            ],
+            "present": 2144
+          },
+          "get_ActiveJointMaskID": {
+            "numeric": {
+              "n": 2144,
+              "min": 0.0,
+              "max": 20.0,
+              "mean": 7.882462686567164,
+              "median": 0.0,
+              "p95": 20.0,
+              "unique": 2
+            },
+            "top": [
+              [
+                "0",
+                1299
+              ],
+              [
+                "20",
+                845
+              ]
+            ],
+            "present": 2144
+          },
+          "get_JointMaskIDMode": {
+            "numeric": {
+              "n": 2144,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "unique": 1
+            },
+            "top": [
+              [
+                "0",
+                2144
+              ]
+            ],
+            "present": 2144
+          },
+          "get_BlendMode": {
+            "numeric": {
+              "n": 2144,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "unique": 1
+            },
+            "top": [
+              [
+                "0",
+                2144
+              ]
+            ],
+            "present": 2144
+          },
+          "get_AppendBlendMode": {
+            "numeric": {
+              "n": 2144,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "unique": 1
+            },
+            "top": [
+              [
+                "0",
+                2144
+              ]
+            ],
+            "present": 2144
+          },
+          "get_AppendBlendRate": {
+            "numeric": {
+              "n": 2144,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "unique": 1
+            },
+            "top": [
+              [
+                "0.0",
+                2144
+              ]
+            ],
+            "present": 2144
+          },
+          "get_BaseLayerNo": {
+            "numeric": {
+              "n": 2144,
+              "min": 0.0,
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "p95": 0.0,
+              "unique": 1
+            },
+            "top": [
+              [
+                "0",
+                2144
+              ]
+            ],
+            "present": 2144
+          },
+          "get_WorldRotationBlend": {
+            "numeric": null,
+            "top": [
+              [
+                "False",
+                2144
+              ]
+            ],
+            "present": 2144
+          },
+          "get_JointCount": {
+            "numeric": {
+              "n": 2144,
+              "min": 101.0,
+              "max": 101.0,
+              "mean": 101.0,
+              "median": 101.0,
+              "p95": 101.0,
+              "unique": 1
+            },
+            "top": [
+              [
+                "101",
+                2144
+              ]
+            ],
+            "present": 2144
+          }
+        }
+      },
+      "8": {
+        "frame": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 170.43788146972656,
+          "mean": 11.421372698369757,
+          "median": 0.0,
+          "p95": 92.72383117675781,
+          "unique": 350
+        },
+        "endframe": {
+          "n": 2144,
+          "min": 0.0,
+          "max": 274.0,
+          "mean": 41.1875,
+          "median": 0.0,
+          "p95": 274.0,
+          "unique": 3
+        },
+        "blend": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "speed": {
+          "n": 2144,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "pairs": [
+          {
+            "bank": 0,
+            "motion": 4294967295,
+            "count": 1795,
+            "label": "INVALID(空层)"
+          },
+          {
+            "bank": 0,
+            "motion": 6040,
+            "count": 319,
+            "label": "0/6040"
+          },
+          {
+            "bank": 100,
+            "motion": 1100,
+            "count": 30,
+            "label": "100/1100"
+          }
+        ],
+        "frame_unit": "帧号（浮点累计帧）",
+        "blend_values": {
+          "1.0": 2144
+        },
+        "speed_values": {
+          "1.0": 2144
+        },
+        "wraps": 3,
+        "segments": [
+          {
+            "start_index": 1,
+            "end_index": 106,
+            "samples": 106,
+            "t_start_s": 0.0,
+            "t_end_s": 1.7495186980813742,
+            "duration_s": 1.7495186980813742,
+            "signature": "0/6040",
+            "_delta_first": 0.02071000076830387
+          },
+          {
+            "start_index": 107,
+            "end_index": 1495,
+            "samples": 1389,
+            "t_start_s": 1.7495186980813742,
+            "t_end_s": 24.911517093889415,
+            "duration_s": 23.16199839580804,
+            "signature": "INVALID(空层)",
+            "_delta_first": 0.016859102994203568
+          },
+          {
+            "start_index": 1496,
+            "end_index": 1525,
+            "samples": 30,
+            "t_start_s": 24.911517093889415,
+            "t_end_s": 25.418507914990187,
+            "duration_s": 0.5069908211007714,
+            "signature": "100/1100",
+            "_delta_first": 0.016479400917887688
+          },
+          {
+            "start_index": 1526,
+            "end_index": 1631,
+            "samples": 106,
+            "t_start_s": 25.418507914990187,
+            "t_end_s": 27.17669270839542,
+            "duration_s": 1.7581847934052348,
+            "signature": "INVALID(空层)",
+            "_delta_first": 0.015807000920176506
+          },
+          {
+            "start_index": 1632,
+            "end_index": 1736,
+            "samples": 105,
+            "t_start_s": 27.17669270839542,
+            "t_end_s": 28.933660596609116,
+            "duration_s": 1.756967888213694,
+            "signature": "0/6040",
+            "_delta_first": 0.03933490067720413
+          },
+          {
+            "start_index": 1737,
+            "end_index": 2036,
+            "samples": 300,
+            "t_start_s": 28.933660596609116,
+            "t_end_s": 33.92404704820365,
+            "duration_s": 4.9903864515945315,
+            "signature": "INVALID(空层)",
+            "_delta_first": 0.016508499160408974
+          },
+          {
+            "start_index": 2037,
+            "end_index": 2144,
+            "samples": 108,
+            "t_start_s": 33.92404704820365,
+            "t_end_s": 35.73354024346918,
+            "duration_s": 1.8094931952655315,
+            "signature": "0/6040",
+            "_delta_first": 0.016643699258565903
+          }
+        ],
+        "segment_count": 7,
+        "l7_getters": {}
+      }
+    },
+    "layer7": {
+      "mask_present": true,
+      "mask_distribution": {
+        "0": 1299,
+        "20": 845
+      },
+      "mask_first_nonzero_index": 1300,
+      "mask_values_after_first_nonzero": {
+        "20": 845
+      },
+      "mask_id_equals_active": 0,
+      "joint_count": 12864,
+      "joint_names": [
+        "Hip",
+        "L_Arm_Hand",
+        "L_Leg_Toes",
+        "R_Arm_Hand",
+        "R_Leg_Toes",
+        "Spine_2"
+      ],
+      "missing_v04_joint_names": [
+        "L_Hand_Palm",
+        "R_Hand_Palm",
+        "L_Hand_IndexF_1",
+        "R_Hand_IndexF_1"
+      ],
+      "joints": {
+        "Hip": {
+          "count": 2144,
+          "status": {
+            "read": 2144
+          },
+          "layer_joint_index": {
+            "1": 2144
+          },
+          "weight": null,
+          "world_x": {
+            "n": 2144,
+            "min": -24.07084846496582,
+            "max": -16.973697662353516,
+            "mean": -19.818436665321464,
+            "median": -19.446948051452637,
+            "p95": -17.060321807861328,
+            "unique": 2116
+          },
+          "world_y": {
+            "n": 2144,
+            "min": 17.489511489868164,
+            "max": 17.76813507080078,
+            "mean": 17.667750355023056,
+            "median": 17.67776584625244,
+            "p95": 17.716415405273438,
+            "unique": 2102
+          },
+          "world_z": {
+            "n": 2144,
+            "min": 21.730905532836914,
+            "max": 24.41994857788086,
+            "mean": 23.302264140613044,
+            "median": 23.469743728637695,
+            "p95": 23.824939727783203,
+            "unique": 2131
+          },
+          "rel_x": {
+            "n": 2144,
+            "min": -0.1425495147705078,
+            "max": 0.142791748046875,
+            "mean": -0.0023188608795849247,
+            "median": 0.0,
+            "p95": 0.029912948608398438,
+            "unique": 1726
+          },
+          "rel_y": {
+            "n": 2144,
+            "min": 0.7095413208007812,
+            "max": 0.9881649017333984,
+            "mean": 0.8877806592343459,
+            "median": 0.8977956771850586,
+            "p95": 0.9364452362060547,
+            "unique": 2103
+          },
+          "rel_z": {
+            "n": 2144,
+            "min": -0.13549232482910156,
+            "max": 0.08971786499023438,
+            "mean": 0.0016128225113028912,
+            "median": 0.0,
+            "p95": 0.03743934631347656,
+            "unique": 1771
+          },
+          "quat_norm": {
+            "n": 2144,
+            "min": 0.9999998604844427,
+            "max": 1.0000002953927316,
+            "mean": 1.000000046206608,
+            "median": 1.00000004458522,
+            "p95": 1.0000001447607871,
+            "unique": 2144
+          }
+        },
+        "Spine_2": {
+          "count": 2144,
+          "status": {
+            "read": 2144
+          },
+          "layer_joint_index": {
+            "17": 2144
+          },
+          "weight": null,
+          "world_x": {
+            "n": 2144,
+            "min": -24.114383697509766,
+            "max": -16.84368133544922,
+            "mean": -19.812028906238613,
+            "median": -19.420411109924316,
+            "p95": -17.042022705078125,
+            "unique": 2132
+          },
+          "world_y": {
+            "n": 2144,
+            "min": 17.82886505126953,
+            "max": 18.097869873046875,
+            "mean": 18.01832097412935,
+            "median": 18.03406047821045,
+            "p95": 18.070798873901367,
+            "unique": 2108
+          },
+          "world_z": {
+            "n": 2144,
+            "min": 21.658340454101562,
+            "max": 24.555625915527344,
+            "mean": 23.31440598128447,
+            "median": 23.4899320602417,
+            "p95": 23.826873779296875,
+            "unique": 2125
+          },
+          "rel_x": {
+            "n": 2144,
+            "min": -0.23649978637695312,
+            "max": 0.2222137451171875,
+            "mean": 0.0040888982032662,
+            "median": 0.009485244750976562,
+            "p95": 0.13057327270507812,
+            "unique": 2103
+          },
+          "rel_y": {
+            "n": 2144,
+            "min": 1.0488948822021484,
+            "max": 1.3178997039794922,
+            "mean": 1.2383512783406385,
+            "median": 1.2540903091430664,
+            "p95": 1.2908287048339844,
+            "unique": 2108
+          },
+          "rel_z": {
+            "n": 2144,
+            "min": -0.22429275512695312,
+            "max": 0.171661376953125,
+            "mean": 0.013754663182728326,
+            "median": 0.01549530029296875,
+            "p95": 0.09225273132324219,
+            "unique": 2101
+          },
+          "quat_norm": {
+            "n": 2144,
+            "min": 0.9999997192239716,
+            "max": 1.0000006268291919,
+            "mean": 1.0000001363192275,
+            "median": 1.000000135725762,
+            "p95": 1.0000003221364289,
+            "unique": 2144
+          }
+        },
+        "L_Arm_Hand": {
+          "count": 2144,
+          "status": {
+            "read": 2144
+          },
+          "layer_joint_index": {
+            "42": 2144
+          },
+          "weight": null,
+          "world_x": {
+            "n": 2144,
+            "min": -24.348228454589844,
+            "max": -16.485383987426758,
+            "mean": -20.014434740614536,
+            "median": -19.926413536071777,
+            "p95": -16.942058563232422,
+            "unique": 2144
+          },
+          "world_y": {
+            "n": 2144,
+            "min": 17.76506805419922,
+            "max": 18.23379135131836,
+            "mean": 18.10991629468861,
+            "median": 18.133418083190918,
+            "p95": 18.226648330688477,
+            "unique": 2132
+          },
+          "world_z": {
+            "n": 2144,
+            "min": 21.23312759399414,
+            "max": 24.997114181518555,
+            "mean": 23.14214139998849,
+            "median": 23.180907249450684,
+            "p95": 23.97474479675293,
+            "unique": 2131
+          },
+          "rel_x": {
+            "n": 2144,
+            "min": -0.6233196258544922,
+            "max": 0.5737628936767578,
+            "mean": -0.19831693617265617,
+            "median": -0.2293682098388672,
+            "p95": 0.4355907440185547,
+            "unique": 2140
+          },
+          "rel_y": {
+            "n": 2144,
+            "min": 0.9850978851318359,
+            "max": 1.4538211822509766,
+            "mean": 1.3299465988998982,
+            "median": 1.3534479141235352,
+            "p95": 1.4466781616210938,
+            "unique": 2132
+          },
+          "rel_z": {
+            "n": 2144,
+            "min": -0.5452156066894531,
+            "max": 0.6006793975830078,
+            "mean": -0.15850991811325302,
+            "median": -0.2475566864013672,
+            "p95": 0.32123374938964844,
+            "unique": 2126
+          },
+          "quat_norm": {
+            "n": 2144,
+            "min": 0.9999995884089233,
+            "max": 1.0000010009405522,
+            "mean": 1.000000225995075,
+            "median": 1.0000002248540274,
+            "p95": 1.0000005206400053,
+            "unique": 2144
+          }
+        },
+        "R_Arm_Hand": {
+          "count": 2144,
+          "status": {
+            "read": 2144
+          },
+          "layer_joint_index": {
+            "21": 2144
+          },
+          "weight": null,
+          "world_x": {
+            "n": 2144,
+            "min": -24.31024932861328,
+            "max": -16.517431259155273,
+            "mean": -19.984526889537698,
+            "median": -19.907580375671387,
+            "p95": -16.810489654541016,
+            "unique": 2139
+          },
+          "world_y": {
+            "n": 2144,
+            "min": 17.796091079711914,
+            "max": 18.241127014160156,
+            "mean": 18.12483686742498,
+            "median": 18.14986801147461,
+            "p95": 18.233171463012695,
+            "unique": 2130
+          },
+          "world_z": {
+            "n": 2144,
+            "min": 21.340761184692383,
+            "max": 24.969654083251953,
+            "mean": 23.13177519147076,
+            "median": 23.164626121520996,
+            "p95": 24.044422149658203,
+            "unique": 2138
+          },
+          "rel_x": {
+            "n": 2144,
+            "min": -0.5873069763183594,
+            "max": 0.5552864074707031,
+            "mean": -0.16840908509581837,
+            "median": -0.18815040588378906,
+            "p95": 0.41028404235839844,
+            "unique": 2135
+          },
+          "rel_y": {
+            "n": 2144,
+            "min": 1.0161209106445312,
+            "max": 1.4611568450927734,
+            "mean": 1.3448671716362683,
+            "median": 1.3698978424072266,
+            "p95": 1.4532012939453125,
+            "unique": 2130
+          },
+          "rel_z": {
+            "n": 2144,
+            "min": -0.5164108276367188,
+            "max": 0.5818309783935547,
+            "mean": -0.16887612663098236,
+            "median": -0.2696533203125,
+            "p95": 0.3303661346435547,
+            "unique": 2133
+          },
+          "quat_norm": {
+            "n": 2144,
+            "min": 0.9999996143981178,
+            "max": 1.0000009396213962,
+            "mean": 1.0000002376092276,
+            "median": 1.0000002366255296,
+            "p95": 1.000000527875738,
+            "unique": 2144
+          }
+        },
+        "L_Leg_Toes": {
+          "count": 2144,
+          "status": {
+            "read": 2144
+          },
+          "layer_joint_index": {
+            "80": 2144
+          },
+          "weight": null,
+          "world_x": {
+            "n": 2144,
+            "min": -24.450204849243164,
+            "max": -16.671621322631836,
+            "mean": -19.963061878930276,
+            "median": -19.832426071166992,
+            "p95": -17.071727752685547,
+            "unique": 1976
+          },
+          "world_y": {
+            "n": 2144,
+            "min": 16.7913761138916,
+            "max": 17.266904830932617,
+            "mean": 16.85122420983528,
+            "median": 16.82157325744629,
+            "p95": 16.965557098388672,
+            "unique": 1828
+          },
+          "world_z": {
+            "n": 2144,
+            "min": 21.385684967041016,
+            "max": 24.881393432617188,
+            "mean": 23.3790365466431,
+            "median": 23.5704288482666,
+            "p95": 23.869247436523438,
+            "unique": 1965
+          },
+          "rel_x": {
+            "n": 2144,
+            "min": -0.7219867706298828,
+            "max": 0.6698780059814453,
+            "mean": -0.14694407448839786,
+            "median": -0.2641754150390625,
+            "p95": 0.41419029235839844,
+            "unique": 1971
+          },
+          "rel_y": {
+            "n": 2144,
+            "min": 0.01140594482421875,
+            "max": 0.4869346618652344,
+            "mean": 0.07125451404656936,
+            "median": 0.04160308837890625,
+            "p95": 0.18558692932128906,
+            "unique": 1826
+          },
+          "rel_z": {
+            "n": 2144,
+            "min": -0.6666717529296875,
+            "max": 0.654632568359375,
+            "mean": 0.07838522854135997,
+            "median": 0.11162090301513672,
+            "p95": 0.3318824768066406,
+            "unique": 1958
+          },
+          "quat_norm": {
+            "n": 2144,
+            "min": 0.9999996952487111,
+            "max": 1.0000006889606687,
+            "mean": 1.0000002005830118,
+            "median": 1.0000001998788703,
+            "p95": 1.0000004206731465,
+            "unique": 2144
+          }
+        },
+        "R_Leg_Toes": {
+          "count": 2144,
+          "status": {
+            "read": 2144
+          },
+          "layer_joint_index": {
+            "6": 2144
+          },
+          "weight": null,
+          "world_x": {
+            "n": 2144,
+            "min": -23.829866409301758,
+            "max": -16.730632781982422,
+            "mean": -19.745721494083973,
+            "median": -19.259224891662598,
+            "p95": -16.907184600830078,
+            "unique": 1981
+          },
+          "world_y": {
+            "n": 2144,
+            "min": 16.78434944152832,
+            "max": 17.143068313598633,
+            "mean": 16.84544475220922,
+            "median": 16.820419311523438,
+            "p95": 16.96592903137207,
+            "unique": 1852
+          },
+          "world_z": {
+            "n": 2144,
+            "min": 21.820934295654297,
+            "max": 24.62533187866211,
+            "mean": 23.18754181310312,
+            "median": 23.206539154052734,
+            "p95": 23.895790100097656,
+            "unique": 1971
+          },
+          "rel_x": {
+            "n": 2144,
+            "min": -0.6605129241943359,
+            "max": 0.70953369140625,
+            "mean": 0.07039631035790514,
+            "median": 0.1361856460571289,
+            "p95": 0.39606285095214844,
+            "unique": 1981
+          },
+          "rel_y": {
+            "n": 2144,
+            "min": 0.0043792724609375,
+            "max": 0.36309814453125,
+            "mean": 0.06547505642051127,
+            "median": 0.04044914245605469,
+            "p95": 0.1859588623046875,
+            "unique": 1852
+          },
+          "rel_z": {
+            "n": 2144,
+            "min": -0.6869163513183594,
+            "max": 0.6622161865234375,
+            "mean": -0.11310950499861988,
+            "median": -0.1607799530029297,
+            "p95": 0.3107109069824219,
+            "unique": 1969
+          },
+          "quat_norm": {
+            "n": 2144,
+            "min": 0.9999997543199695,
+            "max": 1.0000006870799758,
+            "mean": 1.0000001909125733,
+            "median": 1.0000001917823165,
+            "p95": 1.000000392136227,
+            "unique": 2144
+          }
+        }
+      },
+      "weight_fields_present": 0
+    },
+    "input": {
+      "has_input": false,
+      "edge_count": 0,
+      "edges_by_control": {},
+      "edges_first": [],
+      "key_state_combinations": [],
+      "menu_open": {
+        "None": 2144
+      },
+      "has_ammo": false,
+      "has_action_acceptance": false,
+      "action_acceptance_status": {
+        "None": 2144
+      },
+      "ammo_status": {
+        "None": 2144
+      },
+      "has_render_view": false
+    }
+  }
+}

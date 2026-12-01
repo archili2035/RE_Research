@@ -1,0 +1,1407 @@
+{
+  "file": "re9_3c_capture_20261130T163608Z_1.json",
+  "version": "0.2.0",
+  "availability": {
+    "top": [
+      {
+        "field": "clock",
+        "present": 1,
+        "total": 1,
+        "types": {
+          "str": 1
+        },
+        "numeric": null,
+        "top": [
+          [
+            "sample_index: on_frame callback; unix_seconds: coarse wall clock; no latency measurement",
+            1
+          ]
+        ],
+        "distinct": 1
+      },
+      {
+        "field": "field_status",
+        "present": 1,
+        "total": 1,
+        "types": {
+          "dict": 1
+        },
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "input_bindings",
+        "present": 0,
+        "total": 1,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "samples",
+        "present": 1,
+        "total": 1,
+        "types": {
+          "list": 1
+        },
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "schema",
+        "present": 1,
+        "total": 1,
+        "types": {
+          "str": 1
+        },
+        "numeric": null,
+        "top": [
+          [
+            "re9-3c-capture/1",
+            1
+          ]
+        ],
+        "distinct": 1
+      },
+      {
+        "field": "started_utc",
+        "present": 1,
+        "total": 1,
+        "types": {
+          "str": 1
+        },
+        "numeric": null,
+        "top": [
+          [
+            "2026-11-30T16:36:08Z",
+            1
+          ]
+        ],
+        "distinct": 1
+      },
+      {
+        "field": "timing",
+        "present": 1,
+        "total": 1,
+        "types": {
+          "dict": 1
+        },
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "version",
+        "present": 1,
+        "total": 1,
+        "types": {
+          "str": 1
+        },
+        "numeric": null,
+        "top": [
+          [
+            "0.2.0",
+            1
+          ]
+        ],
+        "distinct": 1
+      }
+    ],
+    "sample": [
+      {
+        "field": "action_acceptance",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "action_acceptance_status",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "ammo",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "ammo_status",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "camera",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "dict": 2104
+        },
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "camera_type",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "str": 2104
+        },
+        "numeric": null,
+        "top": [
+          [
+            "app.PlayerTPSCameraController",
+            2104
+          ]
+        ],
+        "distinct": 1
+      },
+      {
+        "field": "character_hint",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "str": 2104
+        },
+        "numeric": null,
+        "top": [
+          [
+            "Leon_candidate",
+            2104
+          ]
+        ],
+        "distinct": 1
+      },
+      {
+        "field": "error",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "game_delta",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "float": 2104
+        },
+        "numeric": {
+          "n": 2104,
+          "min": 0.011498499661684036,
+          "max": 0.06666667014360428,
+          "mean": 0.016699230502458723,
+          "median": 0.016647099517285824,
+          "p95": 0.01843320205807686,
+          "unique": 2067
+        },
+        "top": [],
+        "distinct": 2067
+      },
+      {
+        "field": "input_raw",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "layer_count",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "int": 2104
+        },
+        "numeric": {
+          "n": 2104,
+          "min": 9.0,
+          "max": 9.0,
+          "mean": 9.0,
+          "median": 9.0,
+          "p95": 9.0,
+          "unique": 1
+        },
+        "top": [],
+        "distinct": 1
+      },
+      {
+        "field": "layer_count_status",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "str": 2104
+        },
+        "numeric": null,
+        "top": [
+          [
+            "read",
+            2104
+          ]
+        ],
+        "distinct": 1
+      },
+      {
+        "field": "layer_limit",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "int": 2104
+        },
+        "numeric": {
+          "n": 2104,
+          "min": 16.0,
+          "max": 16.0,
+          "mean": 16.0,
+          "median": 16.0,
+          "p95": 16.0,
+          "unique": 1
+        },
+        "top": [],
+        "distinct": 1
+      },
+      {
+        "field": "layer_truncated",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "bool": 2104
+        },
+        "numeric": null,
+        "top": [
+          [
+            "False",
+            2104
+          ]
+        ],
+        "distinct": 1
+      },
+      {
+        "field": "layers",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "list": 2104
+        },
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "position",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "dict": 2104
+        },
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "primary_camera",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "render_view",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "root_rotation",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "sample_index",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "int": 2104
+        },
+        "numeric": {
+          "n": 2104,
+          "min": 1.0,
+          "max": 2104.0,
+          "mean": 1052.5,
+          "median": 1052.5,
+          "p95": 1999.0,
+          "unique": 2104
+        },
+        "top": [],
+        "distinct": 2104
+      },
+      {
+        "field": "status",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "str": 2104
+        },
+        "numeric": null,
+        "top": [
+          [
+            "player_found",
+            2104
+          ]
+        ],
+        "distinct": 1
+      },
+      {
+        "field": "unix_seconds",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "int": 2104
+        },
+        "numeric": {
+          "n": 2104,
+          "min": 1796056568.0,
+          "max": 1796056604.0,
+          "mean": 1796056585.9762356,
+          "median": 1796056586.0,
+          "p95": 1796056602.0,
+          "unique": 37
+        },
+        "top": [],
+        "distinct": 37
+      },
+      {
+        "field": "updater_type",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "str": 2104
+        },
+        "numeric": null,
+        "top": [
+          [
+            "app.Cp_A000Updater",
+            2104
+          ]
+        ],
+        "distinct": 1
+      }
+    ],
+    "camera": [
+      {
+        "field": "fov",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "float": 2104
+        },
+        "numeric": {
+          "n": 2104,
+          "min": 25.0,
+          "max": 44.43034744262695,
+          "mean": 38.79811773554,
+          "median": 40.08438682556152,
+          "p95": 43.01250076293945,
+          "unique": 1507
+        },
+        "top": [],
+        "distinct": 1507
+      },
+      {
+        "field": "fov_getter",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "str": 2104
+        },
+        "numeric": null,
+        "top": [
+          [
+            "get_FOV",
+            2104
+          ]
+        ],
+        "distinct": 1
+      },
+      {
+        "field": "object_type",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "str": 2104
+        },
+        "numeric": null,
+        "top": [
+          [
+            "via.Camera",
+            2104
+          ]
+        ],
+        "distinct": 1
+      },
+      {
+        "field": "position",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "dict": 2104
+        },
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "primary_match",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "bool": 2104
+        },
+        "numeric": null,
+        "top": [
+          [
+            "False",
+            2104
+          ]
+        ],
+        "distinct": 1
+      },
+      {
+        "field": "projection_matrix",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "projection_source",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "projection_status",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "rotation",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "dict": 2104
+        },
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "source",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "status",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "str": 2104
+        },
+        "numeric": null,
+        "top": [
+          [
+            "read",
+            2104
+          ]
+        ],
+        "distinct": 1
+      },
+      {
+        "field": "transform_source",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      }
+    ],
+    "primary_camera": [
+      {
+        "field": "fov",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "fov_getter",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "object_type",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "position",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "primary_match",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "projection_matrix",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "projection_source",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "projection_status",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "rotation",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "source",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "status",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "transform_source",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      }
+    ],
+    "layer": [
+      {
+        "field": "get_ActiveJointMaskID",
+        "present": 0,
+        "total": 18936,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_AppendBlendMode",
+        "present": 0,
+        "total": 18936,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_AppendBlendRate",
+        "present": 0,
+        "total": 18936,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_BaseLayerNo",
+        "present": 0,
+        "total": 18936,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_BlendMode",
+        "present": 0,
+        "total": 18936,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_BlendRate",
+        "present": 18936,
+        "total": 18936,
+        "types": {
+          "float": 18936
+        },
+        "numeric": {
+          "n": 18936,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.8888888888888888,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 2
+        },
+        "top": [],
+        "distinct": 2
+      },
+      {
+        "field": "get_EndFrame",
+        "present": 18936,
+        "total": 18936,
+        "types": {
+          "float": 18936
+        },
+        "numeric": {
+          "n": 18936,
+          "min": 0.0,
+          "max": 310.0,
+          "mean": 21.50705562103233,
+          "median": 0.0,
+          "p95": 211.0,
+          "unique": 288
+        },
+        "top": [],
+        "distinct": 288
+      },
+      {
+        "field": "get_Frame",
+        "present": 18936,
+        "total": 18936,
+        "types": {
+          "float": 18936
+        },
+        "numeric": {
+          "n": 18936,
+          "min": 0.0,
+          "max": 310.0,
+          "mean": 7.4688584170873575,
+          "median": 0.0,
+          "p95": 39.79848861694336,
+          "unique": 4388
+        },
+        "top": [],
+        "distinct": 4388
+      },
+      {
+        "field": "get_JointCount",
+        "present": 0,
+        "total": 18936,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_JointMaskID",
+        "present": 0,
+        "total": 18936,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_JointMaskIDMode",
+        "present": 0,
+        "total": 18936,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_MotionBankID",
+        "present": 18936,
+        "total": 18936,
+        "types": {
+          "int": 18936
+        },
+        "numeric": {
+          "n": 18936,
+          "min": 0.0,
+          "max": 100.0,
+          "mean": 13.621144909167723,
+          "median": 0.0,
+          "p95": 100.0,
+          "unique": 3
+        },
+        "top": [],
+        "distinct": 3
+      },
+      {
+        "field": "get_MotionID",
+        "present": 18936,
+        "total": 18936,
+        "types": {
+          "int": 18936
+        },
+        "numeric": {
+          "n": 18936,
+          "min": 1.0,
+          "max": 4294967295.0,
+          "mean": 2697964785.6475496,
+          "median": 4294967295.0,
+          "p95": 4294967295.0,
+          "unique": 28
+        },
+        "top": [],
+        "distinct": 28
+      },
+      {
+        "field": "get_Speed",
+        "present": 18936,
+        "total": 18936,
+        "types": {
+          "float": 18936
+        },
+        "numeric": {
+          "n": 18936,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "top": [],
+        "distinct": 1
+      },
+      {
+        "field": "get_Weight",
+        "present": 0,
+        "total": 18936,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_WorldRotationBlend",
+        "present": 0,
+        "total": 18936,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "index",
+        "present": 18936,
+        "total": 18936,
+        "types": {
+          "int": 18936
+        },
+        "numeric": {
+          "n": 18936,
+          "min": 0.0,
+          "max": 8.0,
+          "mean": 4.0,
+          "median": 4.0,
+          "p95": 8.0,
+          "unique": 9
+        },
+        "top": [],
+        "distinct": 9
+      },
+      {
+        "field": "joints",
+        "present": 0,
+        "total": 18936,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "status",
+        "present": 18936,
+        "total": 18936,
+        "types": {
+          "str": 18936
+        },
+        "numeric": null,
+        "top": [
+          [
+            "found",
+            18936
+          ]
+        ],
+        "distinct": 1
+      },
+      {
+        "field": "type",
+        "present": 0,
+        "total": 18936,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      }
+    ],
+    "layer7": [
+      {
+        "field": "get_ActiveJointMaskID",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_AppendBlendMode",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_AppendBlendRate",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_BaseLayerNo",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_BlendMode",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_BlendRate",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "float": 2104
+        },
+        "numeric": {
+          "n": 2104,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "top": [],
+        "distinct": 1
+      },
+      {
+        "field": "get_EndFrame",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "float": 2104
+        },
+        "numeric": {
+          "n": 2104,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.12452471482889733,
+          "median": 0.0,
+          "p95": 1.0,
+          "unique": 2
+        },
+        "top": [],
+        "distinct": 2
+      },
+      {
+        "field": "get_Frame",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "float": 2104
+        },
+        "numeric": {
+          "n": 2104,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.12449108180324388,
+          "median": 0.0,
+          "p95": 1.0,
+          "unique": 5
+        },
+        "top": [],
+        "distinct": 5
+      },
+      {
+        "field": "get_JointCount",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_JointMaskID",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_JointMaskIDMode",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_MotionBankID",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "int": 2104
+        },
+        "numeric": {
+          "n": 2104,
+          "min": 0.0,
+          "max": 100.0,
+          "mean": 12.452471482889734,
+          "median": 0.0,
+          "p95": 100.0,
+          "unique": 2
+        },
+        "top": [],
+        "distinct": 2
+      },
+      {
+        "field": "get_MotionID",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "int": 2104
+        },
+        "numeric": {
+          "n": 2104,
+          "min": 6001.0,
+          "max": 4294967295.0,
+          "mean": 3760138464.663498,
+          "median": 4294967295.0,
+          "p95": 4294967295.0,
+          "unique": 2
+        },
+        "top": [],
+        "distinct": 2
+      },
+      {
+        "field": "get_Speed",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "float": 2104
+        },
+        "numeric": {
+          "n": 2104,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "p95": 1.0,
+          "unique": 1
+        },
+        "top": [],
+        "distinct": 1
+      },
+      {
+        "field": "get_Weight",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "get_WorldRotationBlend",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "index",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "int": 2104
+        },
+        "numeric": {
+          "n": 2104,
+          "min": 7.0,
+          "max": 7.0,
+          "mean": 7.0,
+          "median": 7.0,
+          "p95": 7.0,
+          "unique": 1
+        },
+        "top": [],
+        "distinct": 1
+      },
+      {
+        "field": "joints",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "status",
+        "present": 2104,
+        "total": 2104,
+        "types": {
+          "str": 2104
+        },
+        "numeric": null,
+        "top": [
+          [
+            "found",
+            2104
+          ]
+        ],
+        "distinct": 1
+      },
+      {
+        "field": "type",
+        "present": 0,
+        "total": 2104,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      }
+    ],
+    "joint": [
+      {
+        "field": "getJointBlendRate",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "layer_joint_index",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "name",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "position",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "rotation",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "status",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      }
+    ],
+    "render_view": [
+      {
+        "field": "aspect",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "height_px",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "source",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "status",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "width_px",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      }
+    ],
+    "input_raw": [
+      {
+        "field": "edges",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "keys",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "menu_open",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "source",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "status",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      }
+    ],
+    "ammo": [
+      {
+        "field": "equipped_weapon_id",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "magazine",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "raw",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "reserve",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "unit",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      },
+      {
+        "field": "validation",
+        "present": 0,
+        "total": 0,
+        "types": {},
+        "numeric": null,
+        "top": [],
+        "distinct": 0
+      }
+    ]
+  }
+}

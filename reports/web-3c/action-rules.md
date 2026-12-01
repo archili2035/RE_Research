@@ -129,7 +129,7 @@ node runtime/web-3c-leon-stability.tmp/record.mjs after
 | 1437–1488 | 第 0 层切到站立持枪树 `10/4`。水平位置在 1453 后稳定，第 8 层在 1458–1487 播放 `100/1100`，第 0 层继续推进。 | 固定步减速后，步态权重归零，`160` 循环接管持枪姿态，并保留原地转向混合。单发叠到同一步的站立姿态，恢复后继续站立持枪。 |
 | 1489–1803 | 第 0 层为 `0/1`。第 3 层 1489–1494 为 `100/161`，帧值约 0.994–5.895，1495 起由同层 `100/1200` 接管，1803 读到第 310 帧。第 8 层在 1774–1803 另有 `0/6040`。 | 松开瞄准后先取样 `161`。受理普通换弹时冻结最后一次 `161` 采样，在原有换弹淡入窗口内淡掉；由 `1200`（Mask 2）与现有躯干增量（Mask 11）接管，换弹恢复后回到低枪。 |
 
-第 7 层 `100/6001` 在 1287 取样约为 0.950 帧，1288–1372 和 1437–1488 固定在第 1 帧，1489–1803 未读到该轨。两段持枪样本中候选读数 `get_BlendRate` 均为 1。待确认 `6001` 的骨骼作用范围后，再用来校准上身混合。`6040` 的用途也待确认。
+第 7 层 `100/6001` 在 1287 取样约为 0.950 帧，1288–1372 和 1437–1488 固定在第 1 帧，1489–1803 未读到该轨。两段持枪样本中候选读数 `get_BlendRate` 均为 1。待确认 `6001` 的骨骼作用范围后，再用来校准上身混合。 [6040 呼吸接入与换弹交接](#低枪呼吸与动作交接)
 
 改前 `161` 在换弹开始后仍随固定步推进，Mask 2 未覆盖的脊柱仍会混入收枪姿态。本轮只调整收枪轨的采样交接。移动瞄准的 38% 上身权重、0.25 s 开火门槛、受理后第 4 步开火与扣弹、第 44 步补弹均沿用原型参数。碰撞、镜头、动作受理顺序和回放事件契约沿用现有实现。 [动作采样状态](../../web-3c/src/actions.ts) · [里昂分层](../../web-3c/src/leon-view.ts)
 
@@ -164,6 +164,36 @@ $env:LEON_IDLE_EVIDENCE = Join-Path $PWD 'runtime/web-3c-leon-idle.tmp/bones.jso
 node --test --test-name-pattern="Leon low-gun idle" web-3c/tests/v6.test.ts
 node runtime/web-3c-leon-idle.tmp/capture.mjs
 npm.cmd --prefix web-3c test
+```
+
+## 低枪呼吸与动作交接
+
+M2 回读确认 `6040 idle_Loop_Add_VerA` 为 274 帧（60 Hz，4.567 s）的局部增量，首尾闭合，根轨全段无位移。网页额外动作包导出为 `200/6040`，标为增量。实机 v0.2 的第 8 层在样本 1774–1803 与第 3 层 `100/1200` 同时出现。采集序号定位证据，网页按固定步与自身动作进度验收。 [M2 回读](handgun00m-m2-audit.md) · [v0.2 采集](../../web-3c/captures/re9_3c_capture_20261130T163608Z_1.json) · [导出器](../../scripts/web-3c/Leon3CExport/Program.cs)
+
+静态状态机的 `NormalBreath` 与 `NoArmNormalBreath` 分别使用 JointMap `1100` 和 `1101`。本机数据读到 27 与 19 个关节，各条目 `Weight=1`。`1101` 去掉双侧锁骨、上臂、下臂和手，仍覆盖髋与腿。网页原型用 `1101` 中的 `Spine_0/1/2`，按 35% 将源四元数增量右乘到以 `200/1` 为基准的姿态。作用范围与权重是网页原型参数，实际命中的原作遮罩与叠加权重待同步骨骼证据确认。 [JointMap 1100](../phase2/parsed/cp_a0jointmap.jmap.28.json#L4802) · [JointMap 1101](../phase2/parsed/cp_a0jointmap.jmap.28.json#L6093) · [静态状态机](../phase2/full/tpsadd.motfsm2.45.json#L7603)
+
+呼吸相位取固定步模拟时钟对片长的余数，渲染复用现有时钟插值。起步和停步沿用当前步态与过渡，举枪时随 `lift` 淡出，收枪由现有 `161` 混合交还低枪底姿。普通换弹使用现有动作包络的反向权重，呼吸在换弹淡入时减弱，在最后 10% 渐入。换弹的手部 Mask 2 和躯干 Mask 11 继续按原顺序合成。缺少 `6040` 的额外包沿用低枪基础姿态。 [姿态合成](../../web-3c/src/leon-view.ts) · [固定步回归](../../web-3c/tests/v6.test.ts)
+
+两组对照共用固定步输入、里昂灰模、`wp0100` 和同一观察机位。路线依次覆盖两轮呼吸、起步、停稳、举枪、单发、收枪和普通换弹。1106 个固定步中，根骨、髋和双脚趾的世界矩阵逐步一致。左右手相对角差峰值低于 0.000004°，`R_Wep` 相对右手矩阵的最大分量误差约为 1.33e-15。
+
+| 测点 | 读数 |
+| --- | --- |
+| 站稳三节脊柱的最大局部角差 | 0.831°／0.718°／1.094° |
+| 第 274、548 步附近的循环接缝 | 两次相邻步脊柱最大角差均约 0.027° |
+| 独立换弹用例 129、161–168 步 | 中段呼吸权重为 0。尾段 `Spine_1` 角差从 0.005° 增至 0.162°，同时仍在换弹状态 |
+| 独立换弹用例第 169 步恢复 | `Spine_1` 的呼吸差为 0.195°，恢复这一步相较改前增加约 0.033° |
+
+本机证据位于 `runtime/web-3c-leon-breath.tmp/`。 `cycles-and-walk.png` 与 `action-handoffs.png` 共十组同机位关键帧，机位矩阵在 `keyframes.json`。 `bones.json` 保存逐步的 12 个关节矩阵，`reload-overlap.json` 保存独立换弹用例，`summary.json` 汇总读数。全量 **56/56**，Chromium 的 31 条正式路线事件和门廊检查点通过。正式固定步回放 854 步，第 523 步开火、扣至 `7/16`、命中，第 591 步补至 `8/15`。本地生产构建号 `21b5f3370ce9`。
+
+```powershell
+$out = Join-Path $PWD 'runtime/web-3c-leon-breath.tmp'
+$env:LEON_BREATH_EVIDENCE = Join-Path $out 'bones.json'
+$env:LEON_BREATH_OVERLAP = Join-Path $out 'reload-overlap.json'
+node --test --test-name-pattern="M5 6040" web-3c/tests/v6.test.ts
+node runtime/web-3c-leon-breath.tmp/capture.mjs
+node runtime/web-3c-leon-breath.tmp/summarize.cjs
+npm.cmd --prefix web-3c test
+npm.cmd --prefix web-3c run build
 ```
 
 ## 验证与复现

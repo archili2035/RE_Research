@@ -1,5 +1,7 @@
 # M4 实机相机候选曲线对照
 
+v0.3 已读取主相机，逐帧核对两路的 XYZ、XYZW 和 FOV，并复跑修复后的网页结构档。 [主相机新版对照](m4-primary-camera-comparison.md)
+
 2026-12-01。控制器相机的候选档为 **40 → 25**，四段举枪达到 25 附近用时 **0.488–0.495 s**。相机来源是 `app.PlayerTPSCameraController.get_Camera()` 返回的 `via.Camera`，Transform 提供 XYZ、XYZW，FOV 来自 `get_FOV`。2,104 条读数均完整，`primary_match` 2,104/2,104 为 `false`。默认仍使用 `FeelConfig v6` 中的网页视频拟合档，候选值待主相机证据验证。 [原始采集](../../web-3c/captures/re9_3c_capture_20261130T163608Z_1.json) · [采集字段说明](../../runtime/README_zh.md)
 
 ## 实机候选曲线

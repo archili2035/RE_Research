@@ -99,7 +99,7 @@ var starts = Enumerable.Range(2000, 8).Concat(Enumerable.Range(2020, 8));
 var ends = Enumerable.Range(2500, 8).Concat(Enumerable.Range(2520, 8));
 var wanted = new Dictionary<string, (int bank, HashSet<int> ids)> {
   ["ch0100_handgun00h.motlist.1047"] = (100, [141, 145, 158, 159, 1040, 5000, 5001, 5002, 5003, 5004]),
-  ["ch0100_handgun00m.motlist.1047"] = (200, [0, 1, 310, 311, 312, 313, 314, 315, 2200, 2201, 2202, 2203, 2270, 5100, 5101, 5102, 5103, 5104,
+  ["ch0100_handgun00m.motlist.1047"] = (200, [0, 1, 310, 311, 312, 313, 314, 315, 2200, 2201, 2202, 2203, 2270, 5100, 5101, 5102, 5103, 5104, 6040,
     .. starts, .. ends]),
   // Weapon wp0100 (arm0000) own clips, bank 9100 in the web data: default, shoot, reload.
   ["wp0100.motlist.1047"] = (9100, [0, 1100, 1200]),
@@ -123,7 +123,8 @@ foreach (var (list, (bank, ids)) in wanted) {
     }).ToArray();
     var duration = m.Header.frameCount / Math.Max(1f, m.Header.FrameRate);
     clips.Add(new {
-      id = entry.motNumber, bank, name = m.Header.motName, additive = false, frames = m.Header.frameCount, fps = m.Header.FrameRate,
+      id = entry.motNumber, bank, name = m.Header.motName, additive = bank == 200 && entry.motNumber == 6040,
+      frames = m.Header.frameCount, fps = m.Header.FrameRate,
       duration, source = list.StartsWith("wp0100") ? "natives/stm/animation/wp/wp01/wp0100/motlist/" + list : Motlist + list,
       bones = bones.Select(b => new { name = b.boneName, parent = b.Parent == null ? -1 : bones.IndexOf(b.Parent), position = V(b.translation), rotation = Q(b.quaternion) }).ToArray(),
       tracks,

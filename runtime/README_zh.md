@@ -1,43 +1,53 @@
-# RE9 3C 运行时采集器 v0.3
+# RE9 3C 运行时采集器 v0.4
 
-采集器在 REFramework 的 `on_frame` 回调查询玩家、动画层和两路相机，最多记录 3600 份样本。两路相机共享同一个 `sample_index`。游戏对象只读，probe 和 capture JSON 写入 `reframework\data\`。
+采集器在 REFramework 的 `re.on_frame` 中查询玩家、动画层、两路相机、画幅和键鼠状态，最多记录 3600 份样本。游戏对象只读。probe 与 capture 写入 `reframework\data\`。
 
-## 实机证据
+## 已有实机证据
 
-[v0.2 实录](../web-3c/captures/re9_3c_capture_20261130T163608Z_1.json)的 2104 份样本均读到 9 层，索引 0–8。控制器相机均读到 `get_FOV` 且 `primary_match = false`。第 7 层有 262 份样本读到 Bank 100／Motion 6001，另外 1842 份为 Bank 0／Motion 4294967295。两组 `get_BlendRate` 均为 1。遮罩、合成模式与这些数值的运行时关系仍待核对。
+- v0.2 的 2104 份样本和 v0.3 的 2144 份样本均报告 9 层。v0.3 的两路相机均读到 `get_FOV`，且对象身份不同。 [v0.2 实录](../web-3c/captures/re9_3c_capture_20261130T163608Z_1.json) · [v0.3 实录](../web-3c/captures/re9_3c_capture_20261130T170327Z_2.json)
+- v0.3 第 7 层的 `100/6001` 共出现 301 个样本，活动掩码均为 20。另有 544 个样本在 Motion ID 为 `4294967295` 时仍报告活动掩码 20。已保存的逐骨 `getJointBlendRate` 全空。判断 `6001` 是否还在播放时，同时查 Bank、Motion 和帧。
+- Leon 的 `cp_a0jointmap.jmap.28` 静态组 20 有 32 项，覆盖双掌和双手 30 个手指关节。各项配置 `Weight` 均为 1，原始 `Mask` 均为 3。清单可用于对照运行时，同名关节的实际生效权重与标志位含义待实机验证。 [静态骨骼清单及权重](../reports/phase2/parsed/cp_a0jointmap.jmap.28.json#L4969)
 
-首批 v0.1 探针列出了 `getLayerCount()`、`getLayer(index)`、`get_JointMaskID`、`get_ActiveJointMaskID`、`get_BlendMode` 和逐关节 blend getter。v0.3 在实际第 7 层对象上复查这些接口。探针还为控制器相机、引擎主相机及各自 Transform 保存类型和方法列表。
+### 收枪窗口
 
-## 安装与实机复测
+| 实录 | 第 3 层 `100/161` 样本 | 最后读到的帧／结束帧 | 累计游戏 delta 候选 |
+| --- | --- | --- | --- |
+| v0.2 | 134–153、223–243、1373–1393 | 20.40、20.77、20.38／109 | 0.340、0.346、0.340 秒 |
+| v0.3 | 1601–1710 | 109／109 | 1.831 秒 |
 
-1. 将 [re9_3c_collector.lua](re9_3c_collector.lua) 复制到游戏的 `reframework\autorun\`，或从仓库根目录运行 `powershell -ExecutionPolicy Bypass -File .\runtime\install.ps1` 备份并替换。安装脚本会自动检测 Steam 游戏目录。 [REFramework 官方发布页](https://github.com/praydog/REFramework/releases)
-2. 进入可操控 Leon 的场景，打开 **Script Generated UI → RE9 3C Collector v0.3.0**，先点 **Probe interfaces**。以下两段分别采集，每段用一份 capture 和同一次操作的原始录像。录像从点击 **Start capture** 前开始，录到点击 **Stop and save** 后，保留这两个画面作为对齐参考。看到 `Saved:` 后登记对应的 JSON 和录像文件名。写入失败时点击 **Retry save**。
-3. **第一段**：站立约两秒 → 举枪 → 保持瞄准左移约一秒 → 右移约一秒 → 停步约一秒 → 收枪。按同一 `sample_index` 对比两路相机的状态、位置、旋转和 FOV，核对哪些变化跟随画面。确认索引 0–8 仍可读，抽查髋、脊柱、手和脚的读数。
-4. **第二段**：举枪 → 单发 → 换弹。原始录像中加可见的按键显示，保留游戏弹量 HUD，覆盖开火前、扣弹后和换弹后的数字。记录相应画面帧或 PTS，对照第 7 层的 Bank／Motion、帧、配置与活动掩码 ID、合成模式候选及关键骨骼变化。
+累计范围从各段第一个 `161` 样本加到最后一个 `161` 样本。v0.2 另有一次 `161` 只出现在 1489–1494，1495 已切换到 `100/1200`。这些记录给出动画交接的观察窗口，按键、动作受理与弹量变化的时刻需要同次录像对齐。
 
-回收每段的 capture JSON、原始录像、帧率和画面中的起止锚点，以及本轮 probe JSON。动画、相机和按键按各自时基核对。按键显示记录输入画面，弹量取自录像 HUD。游戏 delta 的单位和累计行为仍待验证，输入到游戏事件的时差需要独立同步证据。
+## 安装与两段实机验收
 
-## 数据解释
+1. 将 [re9_3c_collector.lua](re9_3c_collector.lua) 复制到游戏的 `reframework\autorun\`，或从仓库根目录运行 `powershell -ExecutionPolicy Bypass -File .\runtime\install.ps1` 备份并替换。进入可操作 Leon 的场景，打开 **Script Generated UI → RE9 3C Collector v0.4.0**，先点 **Probe interfaces**。 [REFramework 官方发布页](https://github.com/praydog/REFramework/releases)
+2. **第一段，单独收枪。** 站定，举枪并保持姿态稳定，单独松开瞄准，等待姿态稳定。松开瞄准后留出至少两秒，核对 `161` 是提前交接还是走到结束帧。用同一 `sample_index` 核对主相机投影、实际画幅、角色根转向及相机朝向。录制结束后可趁活动掩码仍为 20 再做一次 Probe，保留当时的 Motion ID。
+3. **第二段，收枪后立即换弹。** 先确认当前手枪弹匣有缺弹且有备用弹。站定瞄准，松开瞄准后立即按换弹。对照松开瞄准、换弹键按下、`161` 退出、`1200` 进入和 HUD 变化。如需核对 `ammo_probe.raw`，在换弹前后各取一次 Probe，并分别对照当时 HUD 上的弹匣和备用弹量。
 
-| 字段 | 含义 |
+两段分别保存一份 capture JSON 和同次原始录像。每份录像都加入可见的键鼠按键显示，保留换弹前、动作中和补弹后的 HUD 弹量。从点击 **Start capture** 前录到 **Stop and save** 后，保留起止画面、原始帧率和分辨率。用起止画面对齐 JSON 和录像，再用录像帧号或 PTS 标记动作。看到 `Saved:` 后登记文件对应关系，写入失败时点击 **Retry save**。
+
+## 字段与证据等级
+
+| 字段 | 读法 |
 | --- | --- |
-| `camera`、`primary_camera` | `camera` 沿用旧字段，来自 `getPlayerCameraController().get_Camera()`。`primary_camera` 来自 `sdk.get_primary_camera()`。每路独立记录 `source`、对象类型、Transform 来源、XYZ、XYZW、原始 FOV 和 `fov_getter`。优先调用 v0.2 实录读通的 `get_FOV`。 [REFramework SDK](https://refdocs.praydog.com/api/sdk.html#sdkget_primary_camera) |
-| `camera.status`、`primary_camera.status` | `read` 表示位置、旋转和 FOV 都可读，`partial` 表示部分可读，`values_unavailable` 表示对象存在但无这三类读数，`unavailable` 表示读不到对象。`camera.primary_match` 保存可比较时的对象身份结果。实际渲染时点和 FOV 轴向及单位待复核。 |
-| `layer_count`、`layer_limit`、`layer_count_status`、`layer_truncated` | `getLayerCount()` 返回的层数和 16 层采样上限。`read` 包含合法零层。`read_failed` 仅试读第 0 层，层数和截断标记留空。`motion_unavailable` 跳过读取。每层保留索引、可读状态及原始 Bank、Motion、帧、速度和 `get_BlendRate`。 |
-| 第 7 层原始 getter | `get_JointMaskID`、`get_ActiveJointMaskID`、`get_JointMaskIDMode` 分别记录掩码候选。`get_BlendMode`、`get_AppendBlendMode`、`get_AppendBlendRate`、`get_BaseLayerNo`、`get_WorldRotationBlend` 和 `get_JointCount` 保留原始读数。枚举映射、掩码含义与动作树方向权重仍待验证。 |
-| 第 7 层的 `joints` | 定长采样名单为 `Hip`、`Spine_2`、左右 `Arm_Hand` 与左右 `Leg_Toes`。位置和旋转来自玩家骨架的 `getJointByName`，是当次回调的合成姿态候选。`layer_joint_index` 按该层的名称哈希查找并验证范围，成功后才读取独立的 `getJointBlendRate` 候选。用这些值核对掩码影响时需结合实机画面。 |
-| `sample_index`、`unix_seconds`、`game_delta` | 保留回调序号、系统整秒和玩家 updater 的 `get_DeltaSecond()`。来源、单位和验证状态见 `timing`。delta 的候选单位为秒，状态为 `unverified`。字段读不到时留空，真实零值与 `false` 原样保留。 |
+| `camera`、`primary_camera` | 控制器相机与 `sdk.get_primary_camera()` 返回的主相机。分别保留位置、旋转、FOV、来源及可读状态，`camera.primary_match` 表示可比较时的对象身份。 [REFramework SDK](https://refdocs.praydog.com/api/sdk.html#sdkget_primary_camera) |
+| `primary_camera.projection_matrix`、`render_view` | 使用主相机 `get_ProjectionMatrix()` 的原始 4×4 数据，按 REFramework 索引 0–3 保存，每项依次为 x、y、z、w。只接受 16 项有限数值。画幅来自 `via.SceneManager.get_MainView().get_Size()` 的正整数宽高，单位为像素，附宽高比和来源。用录像核对主视图与最终画面范围。原始 FOV 的轴向和单位仍待验证。 [Matrix4x4f 索引](https://refdocs.praydog.com/api/types/Matrix4x4f.html) · [主视图尺寸接口](https://github.com/praydog/REFramework/wiki/Home/2275097f37a7a917ab1c0552c8711cd3aa192d7e#example-of-using-native-sdk-functionality) |
+| `position`、`root_rotation` | 同一样本中玩家 GameObject Transform 的原始 XYZ 与 XYZW，分别来自 `get_Position()` 和 `get_Rotation()`。 |
+| `input_raw`、`action_acceptance_status` | 通过 `reframework:is_key_down` 观察右键瞄准、左键开火、R 换弹和 WASD。默认键位映射随 capture 保存。按下和松开由相邻两次有效观察判定，首样本和每键缺失后的首样本只建立基线。菜单状态单列，失焦或两次回调之间的短按需要录像辅助。受理单列状态，本批探针尚无可验证的受理字段。Probe 保存 InputDriver、InputUnit 和 StateUnit 的候选方法。 [REFramework 键位 API](https://refdocs.praydog.com/api/reframework.html#reframeworkis_key_downkey) |
+| `ammo_status`、`ammo_probe` | 尚无经同次 HUD 验证的弹匣、备用弹 getter，capture 标记 `hud_required`，数值留空。Probe 保存装备对象、库存装备对象的方法签名及 `getAmmoLoadingCount()` 原始候选值，单位待 HUD 核实。 |
+| `layer_count`、`layers` | 保留原 16 层采样上限、实际层数及索引。九层时索引为 0–8。合法零层直接保留，层数读取失败时仅试读第 0 层。第 7 层保留掩码、合成模式和原有六个骨骼姿态，另采双掌与左右食指根。 |
+| Probe 的 `mask20` | 查询 Motion 的 `get_JointMaskIdTbl()` 类型、可读大小及首个表项类型。第 7 层活动掩码为 20 时，记录当时的 Motion ID，最多枚举 128 个玩家骨骼。按名称哈希映射第 7 层索引。索引在范围内且 `getJointBlendRate` 确认接受整数并返回浮点数时才尝试读取。可读候选值、静态配置权重和骨架姿态分别解释。 |
+| `sample_index`、`unix_seconds`、`game_delta` | 分别为回调序号、系统整秒时间、玩家 updater 的游戏 delta 候选值。按键边沿以所在回调为时基，随该样本保存整秒时间和可读的 delta。来源、单位和验证状态见 `timing`。高精度按键时间待独立采集与同步。 |
 
-## CSV 与本地验证
+## CSV 与回归
 
-CSV 继续接收 v0.1、v0.2 和 v0.3 的 `re9-3c-capture/1`，保留旧列顺序。新增 `primary_camera_*`、相机来源和 `layer7_*` 列。`layer7_joints_json` 只在第 7 层行输出。同一 `sample_index` 的各层行会重复样本级相机与时基数据。零层样本仍有一行。
+CSV 保留 v0.1–v0.3 的列和值，继续接受 `re9-3c-capture/1`。新增投影矩阵、主视图画幅、根旋转、原始按键状态及边沿、独立的受理与弹量列。样本级字段在每层行重复，投影与按键结构用 JSON 单元格保存，缺失值保持空白。Probe 的 Mask 20 骨骼读数和弹量候选保存在 probe JSON。
 
-从仓库根目录运行。转换器可接收第二个参数作为输出路径，已有输出文件时拒绝覆盖。
+从仓库根目录运行。
 
 ```powershell
-.\tools\lua-test\node_modules\.bin\fengari.cmd runtime/tests/collector_test.lua
+.\tools\lua-test\node_modules\.bin\fengari.cmd -e "local ok, err = pcall(dofile, 'runtime/tests/collector_test.lua'); if not ok then print(err); os.exit(1) end"
 node runtime/tests/csv_test.cjs
-node runtime/capture_to_csv.cjs web-3c/captures/re9_3c_capture_20261130T163608Z_1.json .\capture-v02.csv
+node runtime/capture_to_csv.cjs web-3c/captures/re9_3c_capture_20261130T170327Z_2.json .\capture-v03.csv
 ```
 
-本地 Lua 模拟覆盖 9 层、合法零层、失效 getter、相机双路独立缺失、掩码候选、有限骨骼和只查询有效的层内索引。CSV 测试覆盖旧列兼容、相机双路、骨骼 JSON 与空值。v0.3 的新增读数仍待上述两段实机验收。
+Lua 与 CSV 模拟回归已通过，覆盖九层、双相机、投影与画幅验证、根旋转、按键边沿、跨缺失样本的处理，以及 Mask 20 的有界读取。v0.4 新增字段仍待上述两段实机验收。

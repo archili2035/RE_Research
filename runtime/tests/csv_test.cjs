@@ -122,6 +122,49 @@ assert.deepEqual(JSON.parse(masked.layer7_joints_json), joints);
 assert.deepEqual([dual.rows[9].layer_index, dual.rows[9].camera_status, dual.rows[9].primary_camera_status,
   dual.rows[9].primary_camera_x, dual.rows[9].primary_camera_fov], ['', 'unavailable', 'partial', '6', '']);
 
+const projection = [[1.1, 0, 0, 0], [0, 1.8, 0, 0], [0, 0, 1, 1], [0, 0, -0.1, 0]];
+const rawKeys = { aim: false, reload: true };
+const edges = [{ control: 'aim', edge: 'released' }, { control: 'reload', edge: 'pressed' }];
+const v4 = readRows(convert({ schema, version: '0.4.0',
+  timing: { input_edges: { source: 'test poll', unit: 'callback', validation: 'polled_state_transition' } },
+  field_status: { root_rotation: 'player root transform' },
+  samples: [
+    {
+      sample_index: 1, root_rotation: { x: 0, y: 1, z: 0, w: 0 },
+      primary_camera: { fov: 25, projection_status: 'read', projection_source: 'get_ProjectionMatrix',
+        projection_matrix: projection },
+      render_view: { source: 'get_MainView.get_Size', status: 'read', width_px: 2560, height_px: 1080, aspect: 2560 / 1080 },
+      input_raw: { source: 'test VK', status: 'read', menu_open: false, keys: rawKeys, edges },
+      action_acceptance_status: 'unavailable', ammo_status: 'hud_required',
+      layers: [{ index: 0 }, { index: 7, get_ActiveJointMaskID: 20, joints }],
+    },
+    { sample_index: 2, primary_camera: { projection_status: 'unavailable' }, render_view: { status: 'unavailable' },
+      input_raw: { status: 'unavailable' }, action_acceptance_status: 'unavailable', ammo_status: 'hud_required', layers: [] },
+  ],
+}));
+assert.deepEqual(v4.header.slice(0, v4.header.indexOf('root_rotation_x')),
+  dual.header.slice(0, dual.header.indexOf('root_rotation_x')));
+for (const row of v4.rows.slice(0, 2)) {
+  assert.deepEqual([row.root_rotation_x, row.root_rotation_y, row.root_rotation_z, row.root_rotation_w,
+    row.root_rotation_source], ['0', '1', '0', '0', 'player root transform']);
+  assert.deepEqual([row.primary_camera_projection_status, row.primary_camera_projection_source], ['read', 'get_ProjectionMatrix']);
+  assert.deepEqual(JSON.parse(row.primary_camera_projection_matrix_json), projection);
+  assert.deepEqual([row.render_view_status, row.render_view_source, row.render_width_px, row.render_height_px, row.render_aspect],
+    ['read', 'get_MainView.get_Size', '2560', '1080', String(2560 / 1080)]);
+  assert.deepEqual([row.input_raw_source, row.input_menu_open, row.input_edges_source, row.input_edges_unit, row.input_edges_validation],
+    ['test VK', 'false', 'test poll', 'callback', 'polled_state_transition']);
+  assert.deepEqual(JSON.parse(row.input_keys_json), rawKeys);
+  assert.deepEqual(JSON.parse(row.input_edges_json), edges);
+  assert.deepEqual([row.action_acceptance_status, row.action_acceptance_json, row.ammo_status, row.ammo_magazine, row.ammo_reserve],
+    ['unavailable', '', 'hud_required', '', '']);
+}
+assert.equal(v4.rows[1].layer7_get_ActiveJointMaskID, '20');
+assert.deepEqual(JSON.parse(v4.rows[1].layer7_joints_json), joints);
+assert.deepEqual([v4.rows[2].root_rotation_source, v4.rows[2].primary_camera_projection_matrix_json,
+  v4.rows[2].render_width_px, v4.rows[2].input_keys_json, v4.rows[2].input_edges_json], ['', '', '', '', '']);
+assert.equal(dual.rows[0].input_edges_json, '');
+assert.equal(dual.rows[0].root_rotation_w, '');
+
 assert.throws(() => convert({}));
 assert.ok(convert({ schema, samples: [{ status: 'a,"b"' }] }).includes('"a,""b"""'));
-console.log('PASS: CSV preserves v0.1/v0.2 columns and exports dual cameras, layer 7, joints, and missing versus zero/false');
+console.log('PASS: CSV preserves old columns and exports v0.4 camera, root, raw input and separate evidence gaps');

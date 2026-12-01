@@ -43,6 +43,7 @@ flowchart TD
   Move["Rapier 修正后的方向、速度与着地状态"] --> Walk["WalkPose：两组相位、四向圆周权重、持枪比例、跑步比例"]
   Walk --> Base["举枪组 100/120、122、124、126；低枪组 200/2202、2203、2200、2201 与跑步 200/5102（需附加轨）"]
   Rest["站姿：200/1 待机，回退到 200/0 或 100/140 首帧"] --> Base
+  Breath["低枪呼吸：200/6040，三节脊柱的局部旋转增量"] --> Base
   State["ActionPose：当前动作、进度、举枪比例"] --> Aim["举枪或持枪姿态，Mask 4"]
   Camera["固定步相机偏航差"] --> AimMotion["站立循环与左右转向权重"] --> Aim
   Base --> AimedBase["同相位方向轨：上身稳枪、支撑脚约束"]
@@ -117,6 +118,7 @@ Mask 4 和 Mask 2 取自播放器的遮罩数据。Mask 4 含脊柱、肩臂、�
 | `200/5102` | `ch0100_Handgun00M_5102_run_F_Loop` | 1.67 s | **需要附加轨**。低枪跑步循环，根速度 3.59 m/s。 |
 | `200/1` | `ch0100_Handgun00M_0001_Idle_Loop_VerB` | 1 帧 | **需要附加轨**。低枪站立基准，使用解码后的静态姿态。 |
 | `200/0` | `ch0100_Handgun00M_0000_Idle_caution` | 12.17 s | **需要附加轨**。旧动作包的低枪待机回退，按模拟时钟循环。 |
+| `200/6040` | `ch0100_Handgun00M_6040_idle_Loop_Add_VerA` | 4.567 s | **需要附加轨**。基于模拟时钟取样，按原型 35% 权重把局部旋转增量叠到三节脊柱。 |
 
 额外轨由 [Leon3CExport](../scripts/web-3c/Leon3CExport/Program.cs) 从本地解包导出到 [docs/player/motions-extra.js](../docs/player/motions-extra.js)，本机 Vite 与同源门户在文件可用时均可加载。下表列出 v6 接入的额外层。
 

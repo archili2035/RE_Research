@@ -54,9 +54,9 @@ export interface LeonViewOptions {
    */
   readonly upperBodyPitch?: boolean;
   /**
-   * FeelConfig v6 的原始动画层包含持枪起步、停步和原地转身、带转向的举枪、1040 HoldStartShoot、161 Hold_End、换弹时的 2100/1200 躯干叠加层，以及 wp0100 武器剪辑。原始姿势的回归测试会禁用这些层，以对照早期的动画层组合。
+   * FeelConfig v6 的原始动画层包含持枪起步、停步和原地转身、6040 低枪呼吸、带转向的举枪、1040 HoldStartShoot、161 Hold_End、换弹时的 2100/1200 躯干叠加层，以及 wp0100 武器剪辑。原始姿势的回归测试会禁用这些层，以对照早期的动画层组合。
    *
-   * FeelConfig v6 source layers: carry starts, stops and in-place turns, angled raises, 1040 HoldStartShoot,
+   * FeelConfig v6 source layers: carry starts, stops and in-place turns, 6040 breathing, angled raises, 1040 HoldStartShoot,
    * 161 Hold_End, the 2100/1200 torso additive during reload and the wp0100 weapon clips. Source-pose
    * regression tests turn them off to compare against the earlier layer stack.
    */
@@ -162,6 +162,10 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
   const angledRaise = raiseSet.every(Boolean) ? raiseSet as ClipIndex[] : undefined;
   const holdStart = extra(100, 1040)?.clip;
   const holdEnd = extra(100, 161)?.clip;
+  const breath = carry && extra(200, 6040)?.clip;
+  // JointMap 1101 也包含腿。原型只使用其中三节脊柱，叠加权重为 35%。
+  // JointMap 1101 includes the legs. The prototype uses its three spine joints at 35%.
+  const breathSpine = new Set(['Spine_0', 'Spine_1', 'Spine_2']);
   const reloadAdd = v6 ? MOTION_DATA.clips.find((c) => c.bank === 2100 && c.id === 1200) : undefined;
   const reloadAddClip = reloadAdd && index(reloadAdd);
   const weaponFire = extra(9100, 1100);
@@ -336,6 +340,10 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
     const reloadFadeIn = Math.min(1, 10 * pose.progress);
     const actionWeight = action === reload ? Math.min(reloadFadeIn, 10 * (1 - pose.progress)) : 1;
     const actionMask = action === reload ? reloadMask : holdMask;
+    const breathTimeS = breath ? pose.clockS % breath.duration : 0;
+    // Fade to the carrying motion or aim. During reload, fade back in with its existing exit envelope.
+    const breathWeight = breath ? 0.35 * (1 - walkWeight) * (1 - THREE.MathUtils.smoothstep(pose.lift, 0, 0.4)) *
+      (action === reload ? 1 - actionWeight : 1) : 0;
 
     const carryMoving = moveShare > 0 ? movingClips.filter(({ clip }) => carryClips.has(clip)) : [];
     const basePose = (bone: BonePose) => {
@@ -381,8 +389,11 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
     const stabilize = (name: string, value: LocalPose, compensation: THREE.Quaternion): LocalPose => name === 'Spine_0' ? {
       ...value, rotation: spineRotation.fromArray(value.rotation).premultiply(compensation).normalize().toArray(),
     } : value;
-    const fireRotation = new THREE.Quaternion();
-    const fireDelta = new THREE.Quaternion();
+    const layerRotation = new THREE.Quaternion();
+    const layerDelta = new THREE.Quaternion();
+    const rotationDelta = (value: LocalPose, delta: Values): LocalPose => ({
+      ...value, rotation: layerRotation.fromArray(value.rotation).multiply(layerDelta.fromArray(delta)).normalize().toArray(),
+    });
 
     // 持枪起步、停步和原地转身使用瞄准层之下的全身剪辑。角色由 Rapier 移动，因此忽略根运动。
     // Carry start, stop and in-place turn: full-body clips under the aim layers, root ignored (Rapier moves the body).
@@ -431,6 +442,11 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
       if (!raise.tracks.has(bone.name) && !(walkWeight && (walk.tracks.has(bone.name) || lowerBody(bone.name))) &&
           !aimJointWeight && !actionJointWeight && !aimedWalkJoint && !(carry?.idle.tracks.has(bone.name))) return;
       let value = bone.name === 'Hip' ? hipPose : locomotion(bone);
+      const breathTrack = breathWeight > 0 && breathSpine.has(bone.name) && breath?.tracks.get(bone.name)?.rotation;
+      if (breathTrack) {
+        const delta = MotionMath.sample(breathTrack, breathTimeS, [0, 0, 0, 1], true);
+        value = blend(value, rotationDelta(value, delta), breathWeight);
+      }
       for (const { clip, time, weight } of overlays) {
         if (weight > 0 && clip.tracks.has(bone.name)) value = blend(value, sample(clip, time, bone), weight * carryShare);
       }
@@ -456,8 +472,7 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
         // Compose the 1100 delta over the base pose sampled for this frame.
         const offset = MotionMath.sample(actionTrack.position, actionTimeS, [0, 0, 0]);
         const delta = MotionMath.sample(actionTrack.rotation, actionTimeS, [0, 0, 0, 1], true);
-        const target = { ...value, position: value.position.map((x, i) => x + offset[i]),
-          rotation: fireRotation.fromArray(value.rotation).multiply(fireDelta.fromArray(delta)).normalize().toArray() };
+        const target = rotationDelta({ ...value, position: value.position.map((x, i) => x + offset[i]) }, delta);
         value = actionJointWeight === 1 ? target : blend(value, target, actionJointWeight);
       } else if (actionTrack && action === reload) {
         const target = stabilize(bone.name, sample(reload, actionTimeS, bone), referenceHip);
@@ -469,8 +484,7 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
         // 2100/1200 是真正的叠加剪辑（第 0 帧为单位旋转），将局部旋转差量应用于当前姿势。
         // 2100/1200 is a true additive (identity at frame 0): local rotation delta on the current pose.
         const delta = MotionMath.sample(addTrack.rotation, actionTimeS, [0, 0, 0, 1], true);
-        const target = { ...value, rotation: fireRotation.fromArray(value.rotation).multiply(fireDelta.fromArray(delta)).normalize().toArray() };
-        value = blend(value, target, torsoWeight);
+        value = blend(value, rotationDelta(value, delta), torsoWeight);
       }
       return value;
     };
