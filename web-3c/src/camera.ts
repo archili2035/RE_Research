@@ -247,7 +247,9 @@ export function createCamera(
       : reDamping(mixPair(N.collision.returnSpeed as Pair, H.collision.returnSpeed as Pair));
     st.boomM = Math.min(hard.allowedM, current + (target - current) * rate);
     const position = interpolatePosition(origin, desired, hard.lengthM > 0 ? st.boomM / hard.lengthM : 0);
-    const obstructed = hard.hit !== null || st.boomM < hard.lengthM - SETTLE_DISTANCE_M;
+    // 球扫接触决定遮挡，镜头臂继续按原有阻尼回位。
+    // Sweep contacts drive obstruction while the boom follows its existing damping.
+    const obstructed = hard.hit !== null || Boolean(preliminary?.hit);
     // 镜头受阻被推近时，调整视场角和近裁剪面，仅适用于 Normal。
     // FOV and near-clip avoidance while the camera is pushed in (Normal only).
     const avoidTarget = obstructed ? 1 : 0;

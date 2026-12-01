@@ -133,7 +133,9 @@ export function createLeonView(assets: LeonAssets, weaponModel?: THREE.Object3D,
   // Carry-gun locomotion (Handgun00M) and idle, available only with the local extra clips.
   const moveSources = LEON_MOVE_WALK.map(({ id }) => findExtra(200, id));
   const runSource = findExtra(200, LEON_MOVE_RUN.id);
-  const idleSource = findExtra(200, 0);
+  // 低枪站立采用 Idle_Loop_VerB，旧附加包回退到 Idle_caution。
+  // Use Idle_Loop_VerB for low-gun standing, with Idle_caution for older extra packs.
+  const idleSource = findExtra(200, 1) ?? findExtra(200, 0);
   const carry = moveSources.every(Boolean) && runSource && idleSource ? {
     walk: (moveSources as Motion[]).map(index), run: index(runSource), idle: index(idleSource),
   } : undefined;

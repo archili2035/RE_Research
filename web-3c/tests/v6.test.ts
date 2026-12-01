@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { test } from 'node:test';
 import { createContext, runInContext } from 'node:vm';
-import { Quaternion } from 'three';
+import { Quaternion, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import manifest from '../public/assets/clips.json' with { type: 'json' };
 import routeJson from '../fixtures/route.replay.json' with { type: 'json' };
@@ -15,6 +16,7 @@ import { LEON_START_TRAVEL_M, raiseWeights, startLeg } from '../src/leon-locomot
 import { createLeonView } from '../src/leon-view.ts';
 import type { LeonAssets } from '../src/leon-view.ts';
 import { createRoutePlayback } from '../src/m7-replay.ts';
+import { createPlayerView } from '../src/player-view.ts';
 import { createSimulation } from '../src/simulation.ts';
 import type { SimulationState } from '../src/simulation.ts';
 
@@ -190,12 +192,102 @@ test('source camera profile keeps clearance, times the Hold curve and widens the
 });
 
 const extraMotions = new URL('../../docs/player/motions-extra.js', import.meta.url);
-test('v6 Leon layers: starts, stops, angled raise, 161, reload torso add and weapon clips', { skip: !existsSync(extraMotions) }, async () => {
-  const context = createContext({ window: {} }) as unknown as Record<string, unknown> & { window: Record<string, unknown> };
-  for (const file of ['model.js', 'motions.js', 'masks.js', 'math.js', 'skinning.js', 'motions-extra.js']) {
+function loadLeonAssets() {
+  const context = createContext({ window: {} }) as unknown as LeonAssets & { window: LeonAssets };
+  const files = ['model.js', 'motions.js', 'masks.js', 'math.js', 'skinning.js'];
+  if (existsSync(extraMotions)) files.push('motions-extra.js');
+  for (const file of files) {
     runInContext(readFileSync(new URL(`../../docs/player/${file}`, import.meta.url), 'utf8'), context, { filename: file });
   }
-  const assets = { ...context.window, MotionMath: context.MotionMath, LeonSkinning: context.LeonSkinning } as unknown as LeonAssets;
+  return { ...context.window, MotionMath: context.MotionMath, LeonSkinning: context.LeonSkinning };
+}
+
+test('Leon low-gun idle uses VerB and retains the older and no-extra fallbacks', async () => {
+  const assets = loadLeonAssets();
+  const idleSteps = 48, walkSteps = 120, stopSteps = 228, settledSteps = 24, raiseSteps = 40;
+  const start = idleSteps + 1;
+  const stop = idleSteps + walkSteps + 1;
+  const raise = stop + stopSteps + settledSteps;
+  const course = Array.from({ length: raise + raiseSteps - 1 }, (_, i) => ({
+    moveY: i + 1 >= start && i + 1 < stop ? 1 : 0,
+    aimHeld: i + 1 >= raise,
+  }));
+  const { run } = await drive(flat, course);
+  const at = (tick: number) => run[tick - 1];
+  const localHip = (view: ReturnType<typeof createLeonView>) =>
+    view.readJoint('root')!.invert().multiply(view.readJoint('Hip')!);
+  type Motion = LeonAssets['MOTION_DATA']['clips'][number];
+  const expectHip = (view: ReturnType<typeof createLeonView>, clip: Motion, tick: number, time: number) => {
+    view.draw(at(tick).pose);
+    const index = clip.bones.findIndex(({ name }) => name === 'Hip');
+    const track = clip.tracks.find(({ bone }) => bone === index)!;
+    const bone = clip.bones[index];
+    const actual = localHip(view);
+    const position = new Vector3().fromArray(assets.MotionMath.sample(track.position, time, bone.position));
+    const rotation = new Quaternion().fromArray(assets.MotionMath.sample(track.rotation, time, bone.rotation, true)).normalize();
+    assert.ok(new Vector3().setFromMatrixPosition(actual).distanceTo(position) < 1e-6, clip.name);
+    assert.ok(new Quaternion().setFromRotationMatrix(actual).normalize().angleTo(rotation) < 1e-6, clip.name);
+  };
+  const noExtras = createLeonView({ ...assets, MOTION_EXTRA_DATA: undefined });
+  const ready = assets.MOTION_DATA.clips.find(({ bank, id }) => bank === 100 && id === 140)!;
+  expectHip(noExtras, ready, idleSteps, 0);
+  for (const tick of [start + 30, stop + 20, raise + 27]) {
+    noExtras.draw(at(tick).pose);
+    assert.ok(noExtras.readSkin().bounds);
+  }
+
+  const extra = assets.MOTION_EXTRA_DATA;
+  if (!extra) return;
+  const idleB = extra.clips.find(({ bank, id }) => bank === 200 && id === 1);
+  const idleA = extra.clips.find(({ bank, id }) => bank === 200 && id === 0);
+  if (!idleB || !idleA) return;
+  const preferred = createLeonView(assets);
+  const fallback = createLeonView({
+    ...assets,
+    MOTION_EXTRA_DATA: { clips: extra.clips.filter((clip) => clip !== idleB) },
+  });
+  for (const tick of [idleSteps, raise - 1]) {
+    assert.equal(at(tick).pose.walk.transition, null);
+    expectHip(preferred, idleB, tick, 0);
+    expectHip(fallback, idleA, tick, at(tick).pose.clockS % idleA.duration);
+  }
+  assert.equal(at(start).pose.walk.transition?.kind, 'start');
+  assert.equal(at(stop).pose.walk.transition?.kind, 'stop');
+  assert.equal(at(raise).pose.clip, 'raise');
+  assert.equal(at(raise + 27).state.action.phase, 'aiming');
+  for (const view of [fallback, preferred]) {
+    view.draw(at(raise + 27).pose);
+  }
+  assert.deepEqual(preferred.readJoint('R_Arm_Hand')!.elements, fallback.readJoint('R_Arm_Hand')!.elements);
+
+  const out = process.env.LEON_IDLE_EVIDENCE;
+  if (out) {
+    const joints = ['Hip', 'L_Arm_Clavicle', 'R_Arm_Clavicle', 'L_Arm_Upper', 'R_Arm_Upper',
+      'L_Arm_Hand', 'R_Arm_Hand', 'L_Leg_Toes', 'R_Leg_Toes'];
+    const measure = (view: typeof preferred) => {
+      const player = createPlayerView(view);
+      return run.map(({ state, pose }) => {
+        const { character, camera, tick } = state;
+        player.draw(character.position, character.yawRad, pose, camera.position);
+        const inverseRoot = player.root.matrixWorld.clone().invert();
+        return {
+          tick, character, camera, lift: pose.lift, transition: pose.walk.transition,
+          joints: Object.fromEntries(joints.map((name) => {
+            const world = view.readJoint(name)!;
+            const local = inverseRoot.clone().multiply(world);
+            return [name, { position: new Vector3().setFromMatrixPosition(world).toArray(),
+              rotation: new Quaternion().setFromRotationMatrix(local).normalize().toArray() }];
+          })),
+        };
+      });
+    };
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, JSON.stringify({ start, stop, raise, idleCaution: measure(fallback), idleVerB: measure(preferred) }) + '\n');
+  }
+});
+
+test('v6 Leon layers: starts, stops, angled raise, 161, reload torso add and weapon clips', { skip: !existsSync(extraMotions) }, async () => {
+  const assets = loadLeonAssets();
   const glb = readFileSync(new URL('../../docs/player/wp0100.glb', import.meta.url));
   const { scene: weapon } = await new GLTFLoader().parseAsync(glb.buffer.slice(glb.byteOffset, glb.byteOffset + glb.byteLength), '');
   const leon = createLeonView(assets, weapon);
