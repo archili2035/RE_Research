@@ -1,12 +1,14 @@
 import type { InputSnapshot } from './contracts.ts';
 
-const controls = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ShiftLeft', 'ShiftRight', 'KeyR', 'KeyE']);
+const directionKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD']);
+const controls = new Set([...directionKeys, 'ShiftLeft', 'ShiftRight', 'KeyR', 'KeyE']);
 // 窗口重新聚焦或系统重定位光标时，指针锁定可能报告一次异常的大位移。丢弃此类事件。
 // Pointer-lock movement occasionally reports a single huge jump (window refocus, OS cursor warp). Drop such events.
 export const MAX_LOOK_EVENT_PX = 400;
 
 export function createInputBuffer() {
   const keys = new Set<string>();
+  const directionPresses = new Set<string>();
   let aimHeld = false;
   let fireHeld = false;
   let firePressed = false;
@@ -15,10 +17,17 @@ export function createInputBuffer() {
   let lookDeltaX = 0;
   let lookDeltaY = 0;
 
+  function direction(positive: string, negative: string) {
+    // Preserve a tap wholly between simulation steps when that axis has no held input.
+    const active = keys.has(positive) || keys.has(negative) ? keys : directionPresses;
+    return Number(active.has(positive)) - Number(active.has(negative));
+  }
+
   return {
     keyDown(code: string, repeat: boolean) {
       if (repeat || !controls.has(code) || keys.has(code)) return;
       keys.add(code);
+      if (directionKeys.has(code)) directionPresses.add(code);
       if (code === 'KeyR') reloadPressed = true;
       if (code === 'KeyE') interactPressed = true;
     },
@@ -39,14 +48,15 @@ export function createInputBuffer() {
     },
     clear() {
       keys.clear();
+      directionPresses.clear();
       aimHeld = fireHeld = firePressed = reloadPressed = interactPressed = false;
       lookDeltaX = lookDeltaY = 0;
     },
     sample(tick: number): InputSnapshot {
       const snapshot = Object.freeze({
         tick,
-        moveX: Number(keys.has('KeyD')) - Number(keys.has('KeyA')),
-        moveY: Number(keys.has('KeyW')) - Number(keys.has('KeyS')),
+        moveX: direction('KeyD', 'KeyA'),
+        moveY: direction('KeyW', 'KeyS'),
         lookDeltaX, lookDeltaY, firePressed, reloadPressed, interactPressed, aimHeld,
         sprintHeld: keys.has('ShiftLeft') || keys.has('ShiftRight'),
       });
@@ -54,6 +64,7 @@ export function createInputBuffer() {
 // Each sample consumes mouse deltas and press edges. Held state carries into the next tick.
       lookDeltaX = lookDeltaY = 0;
       firePressed = reloadPressed = interactPressed = false;
+      directionPresses.clear();
       return snapshot;
     },
   };

@@ -15,7 +15,7 @@ function groundDisplacement({ grounded, velocity }: CharacterState) {
 
 const shortestAngle = (radians: number) => Math.atan2(Math.sin(radians), Math.cos(radians));
 
-type MovementState = { turning: boolean; intended: { x: number; z: number } };
+type MovementState = { turning: boolean; intended: { x: number; z: number }; travelYawRad?: number };
 export type MovementStage = SimulationStages['move'] & {
   save(): MovementState;
   load(state: MovementState): void;
@@ -24,13 +24,14 @@ export type MovementStage = SimulationStages['move'] & {
 /**
  * 移动方向相对模拟已确定的镜头偏航角，角色朝向单独计算。
  * 瞄准或请求瞄准时，角色朝向转到镜头偏航加持枪偏移。静止且启用 aimChaseS 时，角色按该时间常数追随镜头，上半身扭转和转身步伐表现这段滞后。
- * 武器放低时，角色面向移动方向。启用 walkFacesCamera 后，行走时面向镜头方向，冲刺仍面向移动方向。静止时若镜头与角色朝向相差超过 60°，角色会原地转身并完成该动作。
+ * 武器放低时，角色转到最近一次方向输入指定的世界朝向，松键后完成剩余转角。启用 walkFacesCamera 后，行走时面向镜头方向，冲刺仍面向移动方向。静止时若镜头与角色朝向相差超过 60°，角色会原地转身并完成该动作。
  * accelS 与 decelS 控制平面速度的渐变。未设置 turnSpeedRadPerS 时（v4 回归参数），角色朝向保持与镜头偏航一致，速度即时改变。
  *
  * Travel is relative to the committed camera yaw; the heading is separate.
  * - Aiming (or aim requested): the heading turns to camera yaw plus the weapon hold offset. When stationary and
  *   aimChaseS is set, it chases with that time constant so the upper body twist and the wheel steps cover the lag.
- * - Lowered: the heading turns to the travel direction, or to the camera yaw when walkFacesCamera is set
+ * - Lowered: the heading finishes turning toward the last travel direction even after that input is released,
+ *   or turns to the camera yaw when walkFacesCamera is set
  *   (sprinting always faces travel). With walkFacesCamera, an idle body turns in place once the camera is more than
  *   60° away and finishes the turn.
  * - accelS and decelS ramp the planar speed. Without turnSpeedRadPerS (v4 regression parameters) the heading stays
@@ -49,6 +50,7 @@ export function createMovement(
   const chase = aimChaseS && aimChaseS.value > 0 ? -Math.expm1(-STEP_S / aimChaseS.value) : 1;
   const facesCamera = (walkFacesCamera?.value ?? 0) >= 0.5;
   let turning = false;
+  let travelYawRad: number | undefined;
   // 对碰撞修正前的目标平面速度做渐变，使跨台阶和沿墙滑动在碰撞修正后仍能继续。
   // Intended (pre-collision) planar velocity. Ramping it, not the collided velocity, keeps steps and wall slides moving.
   let intended = { x: 0, z: 0 };
@@ -95,15 +97,20 @@ export function createMovement(
     } else if (aimed) {
       targetYawRad = cameraYawRad + holdOffsetRad;
       turning = false;
+      travelYawRad = undefined;
       if (!moving) step = Math.min(turnStepRad, Math.abs(shortestAngle(targetYawRad - heading)) * chase);
     } else if (moving) {
       targetYawRad = facesCamera && !input.sprintHeld ? cameraYawRad : Math.atan2(-requestX, -requestZ);
+      if (!facesCamera) travelYawRad = targetYawRad;
       turning = false;
     } else if (facesCamera) {
       const diff = Math.abs(shortestAngle(cameraYawRad - heading));
       if (diff > IN_PLACE_TURN_START_RAD) turning = true;
       if (turning) targetYawRad = cameraYawRad;
       if (turning && diff < IN_PLACE_TURN_DONE_RAD) turning = false;
+    } else if (travelYawRad !== undefined) {
+      // A brief input picks a world-space heading. Braking can finish before the turn does.
+      targetYawRad = travelYawRad;
     }
     const turnRad = shortestAngle(targetYawRad - heading);
     const yawRad = headingFollowsCamera ? cameraYawRad : shortestAngle(heading + Math.max(-step, Math.min(step, turnRad)));
@@ -116,7 +123,11 @@ export function createMovement(
       grounded: motion.grounded,
     };
   }) as MovementStage;
-  move.save = () => ({ turning, intended: { ...intended } });
-  move.load = (state) => { turning = state.turning; intended = { ...state.intended }; };
+  move.save = () => ({ turning, intended: { ...intended }, travelYawRad });
+  move.load = (state) => {
+    turning = state.turning;
+    intended = { ...state.intended };
+    travelYawRad = state.travelYawRad;
+  };
   return move;
 }

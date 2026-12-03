@@ -69,6 +69,69 @@ test('movement ramps the intended speed with accelS/decelS and the stop predicts
   assert.ok(run[lastStart].pose.walk.transition!.distanceM < LEON_START_TRAVEL_M[start!.leg][0]);
 });
 
+test('a direction press and release between ticks is sampled once', () => {
+  const input = createInputBuffer();
+  input.keyDown('KeyW', false);
+  input.keyUp('KeyW');
+  assert.equal(input.sample(1).moveY, 1);
+  assert.equal(input.sample(2).moveY, 0);
+
+  input.keyDown('KeyA', false);
+  input.keyDown('KeyD', false);
+  input.keyUp('KeyD');
+  assert.equal(input.sample(3).moveX, -1, 'held input takes priority on the same axis');
+  input.keyUp('KeyA');
+  assert.equal(input.sample(4).moveX, 0);
+
+  input.keyDown('KeyS', false);
+  input.keyUp('KeyS');
+  input.clear();
+  assert.equal(input.sample(5).moveY, 0, 'clearing focus discards pending taps');
+});
+
+test('lowered WASD taps finish turning to the captured camera-relative heading', async () => {
+  const cases = [
+    { input: { moveY: 1 }, offset: 0, camera: Math.PI - 0.01 },
+    { input: { moveY: 1 }, offset: 0, camera: Math.PI + 0.01 },
+    { input: { moveX: -1 }, offset: Math.PI / 2, camera: Math.PI - 0.01 },
+    { input: { moveY: -1 }, offset: Math.PI, camera: 0.1 },
+    { input: { moveX: 1 }, offset: -Math.PI / 2, camera: Math.PI - 0.01 },
+  ];
+  const angle = (radians: number) => Math.atan2(Math.sin(radians), Math.cos(radians));
+  const lookRate = defaultFeel.camera.lookRadPerPx.value;
+
+  for (const { input, offset, camera } of cases) {
+    const course = [
+      ...Array.from({ length: 4 }, () => ({ lookDeltaX: -camera / (4 * lookRate) })),
+      input,
+      { lookDeltaX: 200 },
+      ...Array.from({ length: 35 }, () => ({})),
+    ];
+    const { run } = await drive(flat, course);
+    const before = run[3].state;
+    const end = run.at(-1)!.state;
+    const goal = angle(before.camera.yawRad + offset);
+    const side = Math.sign(angle(goal - before.character.yawRad));
+    const turnSteps = run.slice(4).map(({ state }, i) => angle(state.character.yawRad - run[i + 3].state.character.yawRad));
+    assert.ok(Math.abs(angle(end.character.yawRad - goal)) < 1e-7);
+    assert.ok(turnSteps.every((step) => side * step >= -1e-7), 'the turn keeps its direction after release');
+    assert.ok(Math.abs(turnSteps[1]) > 0.01, 'the body is still turning after release');
+    assert.ok(Math.abs(angle(end.camera.yawRad - before.camera.yawRad)) > 0.1, 'the camera moved after the tap');
+    const afterRelease = run[8].state.character.position;
+    assert.ok(Math.hypot(end.character.position.x - afterRelease.x, end.character.position.z - afterRelease.z) < 0.001,
+      'finishing the turn does not prolong travel');
+  }
+
+  const { run } = await drive(flat, [
+    ...Array.from({ length: 4 }, () => ({ lookDeltaX: -(Math.PI - 0.01) / (4 * lookRate) })),
+    { moveY: 1 }, {}, { moveX: -1 },
+    ...Array.from({ length: 35 }, () => ({})),
+  ]);
+  const lastGoal = run[5].state.camera.yawRad + Math.PI / 2;
+  assert.ok(Math.abs(angle(run.at(-1)!.state.character.yawRad - lastGoal)) < 1e-7,
+    'a new tap supersedes an unfinished turn');
+});
+
 test('walkFacesCamera keeps the heading on the camera, starts by local direction and turns in place past 60°', async () => {
   const feel = withMovement({ walkFacesCamera: 1 });
   const course: Partial<InputSnapshot>[] = [
